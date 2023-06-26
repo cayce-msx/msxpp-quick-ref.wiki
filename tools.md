@@ -1,0 +1,126 @@
+## What tools are available?
+
+### SD-BIOS Pack
+When you install SD-BIOS, the `TOOLS` folder will contain a great many programs. A summary of the purpose of all these.
+Note that these tools come from multiple sources; it's a bit of a mixed grab-bag.
+
+* `CFG8266.COM`: [command line tool](https://github.com/ducasp/MSX-Development/tree/master/MSX-SM/Wi-Fi/CFG8266) to configure ESP-8266 Wi-Fi
+* `CONCLUS.COM`: verify whether the specified file uses consecutive clusters on disk - useful for `OCM-BIOS.DAT`. Only works on Nextor.
+* `CPUSPEED.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ CPU speed (tPR & tMSD modes) 3.58MHz > 5.37MHz > 8.06MHz - see also F12 key
+* `DELALL.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#349-delall-the-partition-quick-format-tool) to quick format a partition
+* `DEVINFO.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#343-devinfo-the-device-information-tool) for device information
+* `DRIVERS.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#342-drivers-the-driver-information-tool) for driver information
+* `DRVINFO.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#344-drvinfo-the-drive-information-tool) for drive information, e.g., mapped partitions
+* `EMUFILE.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3412-emufile-the-disk-emulation-mode-tool) for full and multidisk emulation
+* `EP.COM`: ESE utils - FD emulate table setter for [MEGA-SCSI](https://www.msx.org/wiki/ESE_MegaSCSI)
+* `ESET.COM`: ESE utils - MEGA-SCSI setup utility
+* `ESPSETUP.COM`: interactive tool to configure ESP-8266 Wi-Fi
+* `EXTCLOCK.COM`: (see OCM-EXTRA Pack utils) show or change synchronisation of external bus clock to either CPU speed (variable 3.58~8.06MHz) or fixate at 3.58MHz
+* `EXTRAVER.BAT`: report version of 12 MSX++ tools
+* `FASTOUT.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#348-fastout-the-fast-strout-mode-tool) for fast text output
+* `FA_TIME.COM`: (see OCM-PLD msxtools) RTC SET Tool - unfortunately all documentation is in Japanese.
+  On my device, fails with 'SD Card read error:code=1'?!
+* `FDCOPY.COM`: ESE utils - Sector to Sector copy tool
+* `FDLOAD.COM`: ESE utils - File to Sector convert tool
+* `FDSAVE.COM`: ESE utils - Sector to File convert tool
+* `FIRMINFO.COM`: (see OCM-EXTRA Pack utils) show the OCM-PLD (MSX++) firmware version
+* `GETRESET.COM`: (see OCM-EXTRA Pack utils) without parameters, performs a warm reset. Can also lock reset button (!), cold reset or warm reset to 2, 4, 6 or 8MiB RAM.
+* `HOTKEY.COM`: show/edit hotkey related to `ROMLOAD.COM`
+* `KEYBOARD.COM`: (see OCM-EXTRA Pack utils) show or change keyboard layout: Japanese-106 keys or International-101 keys ("Non-Japanese")
+* `KMODE.COM`: (re)set [Kanji text mode](https://www.msx.org/wiki/KMODE)
+* `KONAMICC.BAT`: [load 2 KONAMI \[C\]artridges in \[C\]ombination](Howtos.md#how-to-load-2-konami-roms), i.e., load one into slot 1 and another into 2, using `ROMLOAD`.
+* `LDIR.COM`: (Nextor only) show long filenames, i.e., files and directories with name longer than 8.3 characters
+* `LOCK.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#345-lock-the-drive-lock-and-unlock-tool)
+  for drive (un)locking - speeds up file access for removable devices (read: μSD-card) that you don't actually remove.
+* `MAPDRV.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#341-mapdrv-the-drive-mapping-tool) to map a (μSD-card) partition or a disk image to a drive.<br/>
+  For disk images, can be combined with `MAPPER.COM` to run software that does not expect DOS2/Nextor.
+* `MAPPER.COM`: (see OCM-PLD msxtools) disable MSX-DOS2 memory mapper to enable running MSX-DOS1 software
+* `MC.COM`: (see OCM-PLD msxtools) [MSX Commander](https://www.msx.org/wiki/MSX_Commander), 'feels' like Norton Commander, Midnight Commander, etc. (v1.1.05)
+* `MGLOAD.COM`: ESE utils - MegaROM loader for MegaRAM/MegaSCC+
+* `MGLOCM.COM`: (see OCM-PLD msxtools) MGLunch MegaRAM loader for MSX++ (v2.3b)
+* `MGSAVE.COM`: ESE utils - MegaROM to File convert tool
+* `MIDPLAY.BAT`: (see OCM-PLD msxtools) play a MIDI file through joystick port 2 using `MIDRY.COM /i5 %1`
+* `MIDRY.COM`: (see OCM-PLD msxtools) MIDI player - unfortunately all documentation is in Japanese, and [hardly any information on the internet](https://www.msx.org/wiki/MIDI_Players)
+* `MORE.COM`: Displays output per screen. Type `HELP MORE` for usage information.
+* `MPCM.COM`: (see OCM-PLD msxtools) PCM wave sound player. Unfortunately all documentation is in Japanese. (v1.07)
+  See [OCM-PLD msxtools](#ocm-pld-msxtools) for an example, and question 'Does MSX++ support PCM output?' in the [Q&A](Q&A.md).
+* `NEXBOOT.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3411-nexboot-the-one-time-boot-keys-configuration-tool) for one-time boot key configuration
+* `NSYSVER.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3410-nsysver-the-nextorsys-version-changer) for specifying `DOSVER` output - to fix some tools that require (MSX-DOS) version 2.20
+* `PLDFLASH.COM`: (see OCM-EXTRA Pack utils) flash a PLD firmware. **USE WITH EXTREME CAUTION**!
+* `RALLOC.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#346-ralloc-the-reducedzero-allocation-information-mode-tool) to speedup free space calculation by providing a fake answer<br/>
+  Did not have a huge effect on my machine; counting up to 32KiB vs. (almost) 2GiB takes almost as long
+* `READSID.COM`: (see OCM-PLD msxtools) identify EPCS1, EPCS4, EPCS16 & EPCS64 devices in 1chipMSX, Zemmix Neo, SX-1, SM-X, Altera DE0, Altera DE1, etc.<br/>
+  Output on my device: `(EPCS4) SiliconID=b'00010010` - no idea what that means, but there you have it...
+* `ROMLOAD.COM`: [load ROMs into ESE-RAM](http://www.tni.nl/products/romload.html) (version 1.99w)
+* `RTCSAVE.COM`: (see OCM-PLD msxtools) [save RTC settings on SD card](Howtos.md#how-to-save-rtc-data) (v3.0)
+* `RUNIT.COM`: (see OCM-PLD msxtools) [RunIt](https://www.msx.org/forum/msx-talk/software-and-gaming/runit-floppy-emulator) emulates DOS1 diskrom, loading a disk image (.DSK)
+    * `EMUDSK.ROM`: (see OCM-PLD msxtools) floppy disk emulation ROM loaded by `RUNIT.COM`
+* `SAVEROM.COM`: Enables you to save your (EP-/SD-)BIOS ROMs to disk, or (more useful) the BIOS of your real MSX (v1.2 2009)
+* `SDBIOS.BTM`: switch SD-BIOS version, optionally rebooting. Requires OCM-PLD firmware v3.9.1.
+* `SETAUDIO.COM`: (see OCM-EXTRA Pack utils) show or set audio to mono or pseudo-stereo. Not for volume - neither master volume nor per device.
+* `SETSMART.COM`: (see OCM-EXTRA Pack utils) send SMART commands to MSX++ for live reconfiguring. See `switched io ports revision xx.pdf` for all commands.
+* `SLOTMODE.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ cartridge slot 1/2 mode - see also [Shft-F12/Shft-ScrLck keyboard mapping](dipswitches-keys-and-charsets.md#keyboard-mapping)
+* `SMXFLASH.COM`: (see OCM-EXTRA Pack utils) flash a PLD firmware. **USE WITH EXTREME CAUTION**!<br/>
+  Not sure how this differs from `PLDFLASH.COM`; the help output is the same. Probably _only_ for SM-X devices.
+* `SPLITIT.COM`: (see OCM-PLD msxtools) split/extract a file into disk images (no documentation - not sure how/when to use this)
+* `SWAPEIDI.COM`: (see OCM-PLD msxtools) speed up batch files by disabling the interrupt used by input peripherals. No further documentation; handle with care!
+* `TED.COM`: TED v2.66d (Text Editor)
+* `TEDC.BAS`: Control-key installer for TED v2.66d
+* `TIMEIS.BAT`: print time and date as set manually or by the Wi-Fi ROM using SNTP
+* `TPAMEM.COM`: [show the user's memory free (TPA) for MSX-DOS commands](https://www.msx.org/wiki/TPAMEM)
+* `TYPEWW.COM`: Displays data from a file. A variant of `TYPE` that features word wrap. Type `HELP TYPEWW` for usage information.
+* `UNDEL.COM`: Recovers a previously deleted file. Type `HELP UNDEL` for usage information.
+* `VDPSPEED.COM`: (see OCM-EXTRA Pack utils) show or change VDP mode: normal or fast (MSX2+ 9958 only)
+* `VGARATIO.COM`: (see OCM-EXTRA Pack utils) tool to help you adjust your LCD to get 1:1 pixel ratio on MSX++
+* `VGMPLAY.COM`: (see OCM-PLD msxtools) play [VGM and VGZ](https://www.msx.org/downloads/msx-vgm) music - supports many many sound chips
+* `VSFT.COM`: disk [Volume Size Fix Tool V1.0](https://github.com/Konamiman/MSX/blob/master/SRC/NEXTOR/VSFT.C) by Konamiman
+* `WAITWIFI.COM`: (from UNAPI tools) waits until Wi-Fi connection is available
+* `XCOPY.COM`: Copies files and directories from one disk to another. Type `HELP XCOPY` for usage information.
+* `XDIR.COM`: [MSX-DOS2 DIR extension](https://www.msx.org/wiki/XDIR_(MSX-DOS_2))
+* `XSYS.BAT`: exchange MSXDOS2.SYS and NEXTOR.SYS files on disk, then reboot
+* `YENSLASH.COM`: (see OCM-PLD msxtools) change Yen (Japanese) to backslash (other locales) character and vice versa
+
+Note:
+* all Nextor tools are included, except `Z80MODE.COM`; for Turbo-R only - (de)activate Z80 access mode for an MSX-DOS driver.
+* The same with OCM-PLD msxtools - also there, not all tools made it into this set.
+
+### OCM-PLD msxtools
+OCM-PLD Pack v3.9.1 contains a folder `msxtools` with another set of tools, partially overlapping with SD-BIOS Pack tools.
+All overlapping files are of the same version.
+
+Ignoring files ending in `txt|doc|1st|md|jpg|asc|src|zip|asm|lzh|mac|gen|mnu|hlp|pcm|nfo|his`,
+these are mostly also included in the SD-BIOS Pack.
+Only the 8 unique ones are described here.
+
+Note that these msxtools come _with_ documentation and a folder structure; SD-BIOS tools do not.
+
+* `eseutils/ep.com`
+* `eseutils/eset.com`
+* `eseutils/fdcopy.com`
+* `eseutils/fdload.com`
+* `eseutils/fdsave.com`
+* `eseutils/mgload.com`
+* `eseutils/mgsave.com`
+* `mapper/mapper.com`
+* `vgmplay/vgmplay.com`
+* `mc/mc.com`
+* `rtcsave/rtcsave.com`
+* `zexall/zexall.com`: Z80 instruction set exerciser - test tool for OCM-PLD developers. Seems to either halt or run (uninterruptably!) very long on my device.
+* `mpcm/aroid.bat`: `MPCM AROID.PCM /T /W1A`
+* `mpcm/mpcm.com`
+* `mglunch/mglcook.exe`: rom file scanner _for Windows_
+* `mglunch/mglocm.com`
+* `mglunch/mglunch.com`: MSX ROM launcher for MSX++ - requires a romlist file (from `mglcook.exe`) to run
+* `readsid/readsid.com`
+* `swapeidi/swapeidi.com`
+* `runit/adapt.com`: helper for `RunIt.com` - not sure why not included in SD-BIOS Pack. No further documentation.
+* `runit/emudsk.rom`
+* `runit/readit.com`: read floppy image to HDD - use this on an MSX with a physical floppy drive
+* `runit/runit.com`
+* `runit/splitit.com`
+* `midry/midplay.bat`
+* `midry/midry.com`
+* `flashair/fa_reg_v.com`: TODO FlashAIR - no documentation
+* `flashair/fa_time.com`
+* `flashair/fa_clock.com`: RTC Synchronize Tool - unfortunately all documentation is in Japanese
+* `yenslash/yenslash.com`
