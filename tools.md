@@ -46,7 +46,10 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
   See [OCM-PLD msxtools](#ocm-pld-msxtools) for an example, and question 'Does MSX++ support PCM output?' in the [Q&A](Q&A.md).
 * `NEXBOOT.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3411-nexboot-the-one-time-boot-keys-configuration-tool) for one-time boot key configuration
 * `NSYSVER.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3410-nsysver-the-nextorsys-version-changer) for specifying `DOSVER` output - to fix some tools that require (MSX-DOS) version 2.20
-* `PLDFLASH.COM`: (see OCM-EXTRA Pack utils) flash a PLD firmware. **USE WITH EXTREME CAUTION**!
+* `PLDFLASH.COM`: (see OCM-EXTRA Pack utils) flash a PLD firmware. 
+  * **USE WITH EXTREME CAUTION**!
+  * `SMXFLASH.COM`: For SM-X devices.
+  * See OCM-PLD Pack `firmware/howto.txt` & `firmware/details.txt` for details
 * `RALLOC.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#346-ralloc-the-reducedzero-allocation-information-mode-tool) to speedup free space calculation by providing a fake answer<br/>
   Did not have a huge effect on my machine; counting up to 32KiB vs. (almost) 2GiB takes almost as long
 * `READSID.COM`: (see OCM-PLD msxtools) identify EPCS1, EPCS4, EPCS16 & EPCS64 devices in 1chipMSX, Zemmix Neo, SX-1, SM-X, Altera DE0, Altera DE1, etc.<br/>
@@ -60,9 +63,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `SETAUDIO.COM`: (see OCM-EXTRA Pack utils) show or set audio to mono or pseudo-stereo. Not for volume - neither master volume nor per device.
 * `SETSMART.COM`: (see OCM-EXTRA Pack utils) send SMART commands to MSX++ for live reconfiguring. See `switched io ports revision xx.pdf` for all commands.
 * `SLOTMODE.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ cartridge slot 1/2 mode - see also [Shft-F12/Shft-ScrLck keyboard mapping](dipswitches-keys-and-charsets.md#keyboard-mapping)
-* `SMXFLASH.COM`: (see OCM-EXTRA Pack utils) flash a PLD firmware. **USE WITH EXTREME CAUTION**!<br/>
-  Not sure how this differs from `PLDFLASH.COM`; the help output is the same. Probably _only_ for SM-X devices.
-* `SPLITIT.COM`: (see OCM-PLD msxtools) split/extract a file into disk images (no documentation - not sure how/when to use this)
+* `SPLITIT.COM`: (see OCM-PLD msxtools) split/extract a file into disk images (no documentation)
 * `SWAPEIDI.COM`: (see OCM-PLD msxtools) speed up batch files by disabling the interrupt used by input peripherals. No further documentation; handle with care!
 * `TED.COM`: TED v2.66d (Text Editor)
 * `TEDC.BAS`: Control-key installer for TED v2.66d
@@ -72,7 +73,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `UNDEL.COM`: Recovers a previously deleted file. Type `HELP UNDEL` for usage information.
 * `VDPSPEED.COM`: (see OCM-EXTRA Pack utils) show or change VDP mode: normal or fast (MSX2+ 9958 only)
 * `VGARATIO.COM`: (see OCM-EXTRA Pack utils) tool to help you adjust your LCD to get 1:1 pixel ratio on MSX++
-* `VGMPLAY.COM`: (see OCM-PLD msxtools) play [VGM and VGZ](https://www.msx.org/downloads/msx-vgm) music - supports many many sound chips
+* `VGMPLAY.COM`: (see OCM-PLD msxtools) play [VGM and VGZ](https://www.msx.org/downloads/msx-vgm) music - supports many many sound chips (v1.3)
 * `VSFT.COM`: disk [Volume Size Fix Tool V1.0](https://github.com/Konamiman/MSX/blob/master/SRC/NEXTOR/VSFT.C) by Konamiman
 * `WAITWIFI.COM`: (from UNAPI tools) waits until Wi-Fi connection is available
 * `XCOPY.COM`: Copies files and directories from one disk to another. Type `HELP XCOPY` for usage information.

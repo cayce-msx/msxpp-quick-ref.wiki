@@ -28,21 +28,25 @@ A * marks ROMs included in EP-BIOS.
 
 The resulting MSX slot/subslot layout is the following:
 ```
-pg 0-0  0-1 0-2 0-3    1   2   3-0 3-1 3-2 3-3
-  |----|---|---|----| |-| |-| |---|---|---|---|
-3 |    |   |   |    | | | | | |RAM|   |   |   |
-2 |    |   |   |    | | | | | |RAM|Kan|Dsk|   |
-1 |BASC|   |FM |WiFi| | | | | |RAM|Kan|Dsk|Kun|
-0 |BIOS|   |   |    | | | | | |RAM| 2+|   |   |
-  |----|---|---|----| |-| |-| |---|---|---|---|
-mapper                        |2MiB   |A8 |   |   
-                              |128p.  |16p|   |   
+pg 0-0  0-1  0-2 0-3    1   2   3-0 3-1  3-2 3-3
+  |----|----|---|----| |-| |-| |---|----|---|---|
+3 |    |RAM*|   |    | | | | | |RAM|    |   |   |
+2 |    |RAM*|   |    | | | | | |RAM|Kan |Dsk|   |
+1 |BASC|RAM*|FM |WiFi| | | | | |RAM|Kan |Dsk|Kun|
+0 |BIOS|RAM*|   |    | | | | | |RAM| 2+ |   |   |
+  |----|----|---|----| |-| |-| |---|----|---|---|
+mapper |4MiB                   |2/4MiB  |A8 |   |   
+       |256p.                  |128/256p|16p|   |   
 ```
 
 EP-BIOS is the same, except the ESP8266 Wi-Fi ROM; that's not present.
 
-Note that slot 0 can be set to unexpanded using `SETSMART -F9` (will be effective after reboot)
-which makes the Wi-Fi ROM inaccessible; Kanji is replaced by FM, i.e., MSX-MUSIC.
+Since OCM-PLD 3.9.1, it is possible to enable a 4MiB "Extra-Mapper" which will appear in slot 0-1.
+
+Note that slot 0 can instead be set to unexpanded using `SETSMART -F9` since OCM-PLD v3.5.
+This will be effective after reboot.
+It makes the Wi-Fi ROM inaccessible; Kanji is replaced by FM, i.e., MSX-MUSIC.
+Can be useful to run some old games.
 
 C-BIOS layout:
 ```

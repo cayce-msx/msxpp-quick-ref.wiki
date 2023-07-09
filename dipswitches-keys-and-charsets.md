@@ -31,38 +31,39 @@ The dead/accents key found on international MSX key matrix (position r2b5) is no
 LEDs 2-9 show new volume briefly after changes, as a volume bar.
 Note: the volume bar goes _right to left_ (volume 2 lights LEDs 8&9, etc).<br/>
 
-| Key                          | LED                | Series      | Function / MSX key                                                                               |
-|------------------------------|--------------------|-------------|--------------------------------------------------------------------------------------------------|
-| left-Ctrl                    |                    |             | CTRL                                                                                             |
-| Home                         |                    |             | CLS/HOME                                                                                         |
-| End                          |                    |             | STOP                                                                                             |
-| Win                          |                    |             | SPACE                                                                                            |
-| F6 or left-ALT               |                    |             | GRAPH                                                                                            |
-| F7 or Menu                   | Num Lock           |             | KANA/Code/Country lock                                                                           |
-| F8                           |                    |             | SELECT                                                                                           |
-| F9                           | temp. volume bar   |             | PSG vol+                                                                                         |
-| SHIFT + F9                   | temp. volume bar   |             | PSG vol-                                                                                         |
-| F10                          | temp. volume bar   |             | SCC vol+                                                                                         |
-| SHIFT + F10                  | temp. volume bar   |             | SCC vol-                                                                                         |
-| F11                          | temp. volume bar   |             | FM vol+                                                                                          |
-| SHIFT + F11                  | temp. volume bar   |             | FM vol-                                                                                          |
-| PAGE UP                      | temp. volume bar   |             | vol+                                                                                             |
-| PAGE DOWN                    | temp. volume bar   |             | vol-                                                                                             |
-| F12                          |                    |             | Toggle CPU speed 3.58MHz > 5.37MHz > 8.06MHz (or custom)                                         |
-| (SHIFT +) PRINTSCREEN        |                    |             | Toggle CVBS/S-Video > SCART RGB 15kHz > VGA TV 31kHz > VGA+ CRT 31kHz                            |
-| SCROLL LOCK                  | Scroll Lock        | Cyclone I   | Toggle tape in/out on the red/right channel. Makes a 'tick' sound on any connected speakers.     |
-| SCROLL LOCK                  | Scroll Lock        | SM-X / SX-2 | Toggle OPL3                                                                                      |
-| SHIFT + F12                  |                    |             | Toggle slotmode of cartridge Slot-1: external > SCC+ 1M                                          |
-| SHIFT + SCROLL LOCK          | Scroll Lock! *     |             | Toggle slotmode of cartridge Slot-2: external > MegaRAM ASCII8 1M > SCC+ 2M > MegaRAM ASCII16 2M |
-| right-Ctrl                   |                    |             | Turbo-R & FS-A1W(S)X 実行/Jikkou/Execute/Yes (right of space bar)                                  |
-| right-Alt                    |                    |             | Turbo-R & FS-A1W(S)X 取消/Torikeshi/Cancel/No (left of space bar)                                  |
-| Pause / break                | all off exc. Wi-Fi |             | Turbo-R & FS-A1*X Pause key (`firmware/details.txt` calls this "Blackout Mode")                  |
-| CTRL + SHIFT + PGUP/DOWN     |                    | SM-X / SX-2 | Autofire ON/OFF                                                                                  |     
-| CTRL + PGUP/DOWN             |                    | SM-X / SX-2 | Autofire Speed                                                                                   |
-| Pause / break                | main               | SM-X / SX-2 | Autofire Status LED - main LED blinks if Autofire is ON; off in Blackout Mode                    |
-| Hard reset key - short click |                    |             | quick reset                                                                                      |
-| Hard reset key - long click  |                    |             | reload SDBIOS / EPBIOS                                                                           |
-| Hard reset key - 2 clicks    |                    |             | cancel loading of SDBIOS; start EPBIOS instead (does not seem to work on firmware 3.9)           |
+| Key                                                | LED                | Series        | Function / MSX key                                                                               |
+|----------------------------------------------------|--------------------|---------------|--------------------------------------------------------------------------------------------------|
+| left-Ctrl                                          |                    |               | CTRL                                                                                             |
+| Home                                               |                    |               | CLS/HOME                                                                                         |
+| End                                                |                    |               | STOP                                                                                             |
+| Win                                                |                    |               | SPACE                                                                                            |
+| F6 or left-ALT                                     |                    |               | GRAPH                                                                                            |
+| F7 or Menu                                         | Num Lock           |               | KANA/Code/Country lock                                                                           |
+| F8                                                 |                    |               | SELECT                                                                                           |
+| F9                                                 | temp. volume bar   |               | PSG vol+                                                                                         |
+| SHIFT + F9                                         | temp. volume bar   |               | PSG vol-                                                                                         |
+| F10                                                | temp. volume bar   |               | SCC vol+                                                                                         |
+| SHIFT + F10                                        | temp. volume bar   |               | SCC vol-                                                                                         |
+| F11                                                | temp. volume bar   |               | FM vol+                                                                                          |
+| SHIFT + F11                                        | temp. volume bar   |               | FM vol-                                                                                          |
+| PAGE UP                                            | temp. volume bar   |               | vol+                                                                                             |
+| PAGE DOWN                                          | temp. volume bar   |               | vol-                                                                                             |
+| F12                                                |                    |               | Toggle CPU speed 3.58MHz > 5.37MHz > 8.06MHz (or custom)                                         |
+| (SHIFT +) PRINTSCREEN                              |                    |               | Toggle CVBS/S-Video > SCART RGB 15kHz > VGA TV 31kHz > VGA+ CRT 31kHz                            |
+| SCROLL LOCK                                        | Scroll Lock        | Cyclone I     | Toggle tape in/out on the red/right channel. Makes a 'tick' sound on any connected speakers.     |
+| SCROLL LOCK                                        | Scroll Lock        | SM-X / SX-2   | Toggle OPL3                                                                                      |
+| SHIFT + F12                                        |                    |               | Toggle slotmode of cartridge Slot-1: external > SCC+ 1M                                          |
+| SHIFT + SCROLL LOCK                                | Scroll Lock! *     |               | Toggle slotmode of cartridge Slot-2: external > MegaRAM ASCII8 1M > SCC+ 2M > MegaRAM ASCII16 2M |
+| right-Ctrl                                         |                    |               | Turbo-R & FS-A1W(S)X 実行/Jikkou/Execute/Yes (right of space bar)                                  |
+| right-Alt                                          |                    |               | Turbo-R & FS-A1W(S)X 取消/Torikeshi/Cancel/No (left of space bar)                                  |
+| Pause / break                                      | all off exc. Wi-Fi |               | Turbo-R & FS-A1*X Pause key (`firmware/details.txt` calls this "Blackout Mode")                  |
+| CTRL + SHIFT + PGUP/DOWN                           |                    | SM-X / SX-2   | Autofire ON/OFF                                                                                  |     
+| CTRL + PGUP/DOWN                                   |                    | SM-X / SX-2   | Autofire Speed                                                                                   |
+| Pause / break                                      | main               | SM-X / SX-2   | Autofire Status LED - main LED blinks if Autofire is ON; off in Blackout Mode                    |
+| Hard reset key - short click <1s                   |                    | OCM-PLD 3.9+  | quick reset                                                                                      |
+| Hard reset key - long click >1s                    |                    | OCM-PLD 3.9+  | reload SDBIOS / EPBIOS                                                                           |
+| Hard reset key - click during the initial blinking |                    | OCM-PLD 3.9.0 | cancel loading of SDBIOS; start EPBIOS instead                                                   |
+| Hard reset key - 2 clicks                          |                    | OCM-PLD 3.9.1 | cancel loading of SDBIOS; start EPBIOS instead                                                   |
 
 *) pressing Shift-Scroll Lock, to flip through slot-2 modes on my USB keyboard (with Adder USB-to-PS/2 converter) actually enables the Scroll Lock LED!
 This is a bit awkward, because MSX++ signals "CMT mode", i.e., tape input enabled, with that LED.
@@ -85,6 +86,11 @@ or more conveniently with `KEYBOARD.COM` - you can switch between key press tran
 * [Japanese](https://kbdlayout.info/kbd106): make it appear like you're typing on a Japanese keyboard
     * For example, when (on my [US-International Ansi104](https://kbdlayout.info/kbdus?arrangement=ANSI104) keyboard) typing shift-2, the symbol says "@" but a \" appears. I press symbol \] and \[ appears.
 * Non-Japanese Keyboard: use the layout as hardcoded into your OCM-PLD firmware - which can be BR, ES, FR, IT or US
+
+More details: see OCM-PLD Pack at
+- `esemsx3/src/peripheral/eseps2_spec/eseps2_spec_english.txt`
+- `esemsx3/src/peripheral/keymap_work/scan_codes_us_jp.htm`
+- `esemsx3/src/peripheral/keymap_work/scan_codes_set_2.htm`
 
 Actually, my doubts began when realizing the dead/accents key (`'^¨) [is not mapped](#keyboard-mapping).
 On [international MSX key matrix position r2b5](https://map.grauw.nl/articles/keymatrix.php) this key is present.

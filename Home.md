@@ -19,6 +19,8 @@ Corrections are welcome!
 * [Q&A](Q&A.md#qa)
 * [Howtos](Howtos.md#howtos)
 * [tools](tools.md#what-tools-are-available)
+* [MegaSD vs. Nextor](MegaSD%20vs.%20Nextor.md)
+* [CPU Speeds](cpu-speeds.md)
 * [dipswitches](dipswitches-keys-and-charsets.md#dip-switches--status-leds)
 * [keymapping and key combos](dipswitches-keys-and-charsets.md#keyboard-mapping)
 * [keyboards vs. charsets](dipswitches-keys-and-charsets.md#keyboards-keyboards)

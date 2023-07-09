@@ -1,0 +1,17 @@
++--------------------------------------------------------------------------
+| Title              | MEGA-SCSI Setup Tool version 0.04
+| Filename           | ESET004. LZH
+| Author             | Taro Kashiwazaki
+| Category           | Utilities
+| Operating System   | MSX-DOS1,MSX-DOS2
+| Models             | MSX, MSX2, MSX2+, MSXturboR with MEGA-SCSI connected
+| Transfer Format    | Binary
+| Compression method | -lh5- (expanded by LHext, etc.)
+| Reprint possible   | Yes. Contact required
+| Remarks            | Various settings of MEGA-SCSI can be easily performed in the form of menus.
++---------------------------------------------------------------------------
+Changes in v0.03→v0.04
+- In the Inquiry data window, MEGA-SCSI itself is also displayed.
+- Changed the kernel auto-selection behavior at startup.
+- SCSI setting function was added.
+- Key setting function has been added.

@@ -15,6 +15,8 @@ Please tell me if you have more info about these questions!
   A: ??
 * Q: **is OCM/MSX++ safe from the "PSG direction" issue that openMSX warns about?**<br/>
   A: ??
+* Q: **Why is 2MiB RAM the default (or even selectable at all; why not 4MiB always)?**<br/>
+  A: Might be related to MegaSDHC & Turbo-R?? Or more incompatibility reasons?
 
 
 ## Wishes
@@ -22,20 +24,25 @@ Seeing all that's possible with MSX++, there's just a few things that would make
 
 Some might be easy to accommodate in the OCM-PLD firmware, others require additional (costly) hardware or are on the verge of being ludicrous ;)
 
+Hardware:
 * HDMI
 * USB keyboard, mouse & controllers
 * USB-C power
+* [printer port](https://www.msx.org/wiki/Printer_port) support as GPIO (9 digital out, 1 digital in)
+* MIDI in/out connectors I/O-compatible with Music Module and/or MSX-MIDI
+
+Firmware:
 * a (function) key to switch 50/60Hz
 * reset key combo, like Ctrl-Al-Del - with variants for cold, warm and hard reset
 * boot key to skip SD-BIOS
-* [printer port](https://www.msx.org/wiki/Printer_port) support, either as GPIO (9 digital out, 1 digital in)
-  or as built-in [Covox/SIMPL](https://www.msx.org/wiki/SIMPL/Covox)
 * support other MSX key matrices, e.g., International, with DEAD/accent key and proper mapping of characters ')', '\\' and '|'
 * R800 LED indicator, e.g., LEDs 8/9 ON/ON
 * 192KiB VRAM
 * mic in - we already have tape in, so should be possible...
-* MIDI in/out connectors I/O-compatible with Music Module and/or MSX-MIDI
-* V9990 / Video9000
+* [printer port](https://www.msx.org/wiki/Printer_port) as built-in [Covox/SIMPL](https://www.msx.org/wiki/SIMPL/Covox)
+* V9990 / Video9000 (that will _certainly_ not be possible on Cyclone I FPGAs)
 
 Tools:
 * set audio volume (master + separate devices)
+* update [PARSET by Nestor Soriano aka Konamiman](https://www.konamiman.com/msx/megascsi/psetlist.lzh) to be compatible with MegaSDHC<br/>
+  (for selecting other partitions then the first, using MegaSDHC)

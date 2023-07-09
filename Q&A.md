@@ -13,6 +13,13 @@
     * `SETSMART -FB`: Cold reset
 * Q: **What 'custom speeds' are available for the CPU?**<br/>
   A: `SETSMART` command value 04-0A Set Custom Speed to 4.10,4.48,4.90,5.39,6.10,6.96,8.06MHz
+* Q: **Is there a 'safe mode' that starts software that won't run with the standard settings?**<br/>
+  A: Not as such, but you could try this:
+      ```
+      SETSMART -030B40   ' CPU & external bus at 3.58MHz, Turbo MegaSD Off 
+      MAPPER             ' disables MSX-DOS2 memory mapper
+      BASIC AUTOEXEC.BAS ' .. or another command to start the application
+      ```
 * Q: **Can the display settings be influenced by software?**<br/>
   A: yes, for example with the following two commands:
     * `SETSMART -18`: Set Display Mode 15kHz RGB with Audio Out (i.e., SCART)
@@ -26,10 +33,18 @@
   Korean and Brazilian [Zemmix Neo](https://www.msx.org/wiki/Zemmix_Neo),
   SX-1,
   [SX-1 mini+](https://www.8bits4ever.net/product-page/sx-1-mini-msx2-fpga),
-  SM-X
+  SM-X,
+  SM-X Mini (no longer supported by OCM-PLD)
   and the [SX|2](https://www.8bits4ever.net/product-page/sx2-msx-fpga).
   I'll use the term MSX++ to describe them all for the remainder of this document.
-  All are supported by KdL's OCM-PLD firmware.
+  All are supported by KdL's OCM-PLD firmware.<br/>
+  The following Machine Ids are defined - displayed by `samples/ocmstat.asc` in the OCM-Extra Pack:
+  * 0: 1chipMSX
+  * 1: Zemmix Neo/SX-1 and related
+  * 2: SM-X/MC2P
+  * 3: SX-2
+  * 4: SM-X Mini/SMX-HB
+  * 5: Altera DE0/DE1 ("DE0CV")
 * Q: **What does the SX2 add compared to SX1?**<br/>
   A: SX2 adds a DC power connector, autofire, OPL/YM3526,OPL2/YM3812,OPL3/YMF262, PS/2 mouse port,
   separate 3.5mm TRS jack tape connector and 3rd "cartridge slot" IDC connector.
@@ -114,8 +129,14 @@
             * startup processing explanation, including how the SD-BIOS boots
             * switched I/O-ports explanation
     * OCM-EXTRA Pack - "Utilities to make the most of OCM-PLD" - mostly just a subset of SDBIOS pack, 
-      only adding (in `samples\scripts`) example starter scripts for a few games (using tools `EP.COM`, `MGLOAD.COM`, `MGLOCM.COM` and `SRI` (?!?))
-    * OCM-SDBIOS Pack (private link)
+      adding (in `samples\scripts`) example starter scripts for a few games (using tools `EP.COM`, `MGLOAD.COM`, `MGLOCM.COM` and `SRI.COM` (SofaRunIt))
+      and in `samples` a few BASIC (ASCII) examples how to interface with the OCM-PLD firmware.
+      Plus assembly sources for the utils that interface with the OCM-PLD firmware.
+    * OCM-SDBIOS Pack (private link) - many precreated BIOSes, plus scripting to create your own
+      * file location & name pattern: `sdbios-{k|n}3{3|4|8}[-wifi]/{zemmix-neo|...}/k38zneok.{wst|yen|bsl}`
+        * .. which denotes: `sdbios-<disk: Nextor or MegaSDHC><PLD-version><wifi>/<logo>|<generation>/<disk><PLDv><logo>.<charset>`<br/>
+          (KUN Basic is always the same)
+        * all of these files are 512KiB in size
     * ESP8266 Wi-Fi Support Pack - Wi-Fi custom firmware by ducasp - useful only for developers or if your MSX++ device does not come with ESP8266 built-in
     * Monitor ratiofix
     * Software tools to build & flash your own firmware
@@ -251,6 +272,7 @@
      OUT &H44,126     REM LEDs 1&8 on; each bit that is 0 will switch a LED on, and vice versa (inverse logic)
      PRINT(BIN$(INP(&H48) AND &H18))  REM bit 3: lights mode, bit 4: 'red mode' 
      ```
+  See also `samples\lights.asc` in the OCM-Extra Pack
 * Q: **Can I enable International, Russian or other MSX keyboard (key matrix) layouts?**<br/>
   A: Alas, no. [Read on for some background on that](dipswitches-keys-and-charsets.md#keyboards-keyboards).
 * Q: **What do the following SD-BIOS variants codes mean: k33, k34, k38-wifi, n34, n38-wifi?**<br/>
@@ -307,6 +329,13 @@
   Except MegaSDHC - my SX1 rev 6.5 might have a version older than what is part of the SDBIOS Pack.<br/>
   I haven't yet managed to dump the (I/O-accessed) JIS1 & 2 ROMs;
   `KANJIROM.BAS`, part of [FRS's reverse engineering tools](https://frs.badcoffee.info/files/MSX_machine_reverse_engineering_utils.zip) fails with 'Open err:'
+* Q: **How to safely 'inspect' cartridge ROM contents?**<br/>
+  A: Didn't try myself, but this should work: 
+  * set dip switch 4 to ON (disables physical cartridge slot 1)
+  * insert cartridge in slot 1/A (top)
+  * boot to MSX-DOS/Nextor; cartridge will be ignored
+  * run `SETSMART -0D` (enables physical cartridge slot 1)
+  * run `SAVEROM.COM <file>` and select slot 1
 * Q: **Does MSX++ support PCM output?**<br/>
   A: Yes! That is, my SX1 implements the Turbo-R PCM.<br/>
   See [OCM-PLD pack msxtools](tools.md#ocm-pld-msxtools) - just run `AROID.BAT`.<br/>
@@ -345,4 +374,43 @@
 * Q: **How to access other partitions?**<br/>
   A: For Nextor, that is [documented in their getting started guide](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20Getting%20Started%20Guide.md#4-mapping-partitions-and-changing-the-boot-partition).<br/>
      What worked for me: `MAPDRV B: 3 1 0` to map partition 3 (don't for get the ':'!).<br/>
-     For MegaSDHC: no clue...
+     Others recommend "3-2" instead of "0".
+     For MegaSDHC: no clue... It _should_ work automatically.
+* Q: **Is there a way to show all current settings?**<br/>
+  A: Run the BASIC program in the OCM-EXTRA Pack `samples\ocmstat.asc`.
+     It shows many settings of your MSX++.<br/>
+     `vhzstat.asc` and `firminfo.asc` in the same location show a few more.
+* Q: **How much RAM is available?**<br/>
+  A: Default, 2MiB in slot 3-0.<br/>
+     Set dipswitch 7 to ON before booting to get 4MiB RAM - the maximum that fits in an MSX memory mapper; 256 pages of 16KiB.
+     It can also be enabled after a soft reset.<br/>
+     Note: TurboR with 4MiB only works with Nextor; not MegaSDHC. This might be the reason that 4MiB is not the default (?)
+     Since OCM-PLD 3.9.1, it is possible to enable a 4MiB "Extra-Mapper" which will appear in slot 0-1.
+     This requires a certain minimum amount of SDRAM.
+     The documentation mentions two amounts: 8MiB (`switched io ports revision 11.pdf`) and 16MiB (OCM-PLD Pack v3.9.1 `history.txt`).
+     So that's inconclusive.
+     I also don't know which machines have what amount of SDRAM.
+     SX-1mini+ has 32MiB.
+     The SDRAM size can be read from Dynamic Port 4B bit3+4 (when `IN A,($44)` returns 0) -
+     0=8MiB, 1=16MiB, 2=32MiB.<br/>
+     Note: When Extra-Mapper 4096kB is enabled, some software crashes, e.g., Micro Music v3.1.<br/>
+     Use the following commands to select a different RAM size:
+     * `SETSMART -56FC` or `GETRESET /2`: 2048KiB
+     * `SETSMART -56FE` or `GETRESET /4`: 4096KiB
+     * `SETSMART -57FC` or `GETRESET /6`: 2048+4096KiB = 6MiB
+     * `SETSMART -57FE` or `GETRESET /8`: 4096+4096KiB = 8MiB
+* Q: **Any reason the VRAM isn't extended to 192KiB?**<br/>
+  A: First, a little explanation.<br/>
+     The MSX2/2+ VDPs (V9938 & V9958) do support an additional 64KiB on top of the standard 128KiB.
+     But only for a few features.
+     For example, SCREEN 7 & 8 cannot show the data in the extra pages.<br/>
+     There is _some_ software that uses it, as discussed on MRC:
+     [1](https://www.msx.org/forum/development/msx-development/256kb-vram)
+     and [2](https://www.msx.org/forum/msx-talk/hardware/192kb-vram-what).
+     So there is not much use to map an additional 64KiB.<br/>
+     In stead, the developers of MSX++ mapped a whopping 1MiB of VRAM!
+     Using switch I/O port 0x4D, both halves of the 128KiB VRAM can be mapped to one of the 16 blocks of 64KiB each.<br/>
+     Run the BASIC program in the OCM-EXTRA Pack `samples\vram1024\vramtest.asc` for a demo.<br/>
+     `lumshock.asc` in the same location shows how to use this for smooth 16-frame full page animation in SCREEN 12.
+* Q: **Where to find more detailed information?**<br/>
+  A: Check OCM-PLD Pack `history.txt` or one of the many other textfiles in the Packs.

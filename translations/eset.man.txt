@@ -1,0 +1,246 @@
+■■■　MEGA-SCSI Setup Tools version 0.04
+■■■　Copyright (C) 1995 Taro Kashiwazaki.
+■■■　All rights reserved.
+
+　This software is preliminary.
+
+　MEGA-SCSI Before using the setup tool, use this manual Please read carefully.
+
+■Limitations in the preliminary version
+
+・Due to incompleteness, there are many operations that violate the manual and functions that cannot be used.
+　There are many.
+・Only 512bytes/sector hard disks can be registered.
+
+■This software is
+
+　The MEGA-SCSI Setup Tool (hereinafter referred to as ESET) is the MEGA-SCSI setup tool.
+It is a software that allows you to easily configure various settings in the form of menus.
+
+※MEGA-SCSI is a SCSI for MSX designed and announced by Mr. Tsujikawa.
+
+※* In this manual, v2.10 or later pseudo-RAM disk, pseudo-SCC disk
+　Sks are collectively referred to as MEGA-SCSI. Among MEGA-SCSI, special
+　You can connect SCSI devices to MEGA-SCSI cartridges
+　It is notated.
+
+■File structure
+
+　This software consists of the following three files:.
+
+ESET.MAN	Manual (what you are reading now)
+ESET.COM	MEGA-SCSI Setup Utility
+ESET.HED	reprint header
+
+■License Agreement
+
+　This software is free software.
+Copyright All Rights Reserved It is held by Taro Kashiwazaki.
+All individuals and corporations are required to comply with the following license conditions.
+Freely use, redistribute (copy, reprint on the network, Transfer, etc.).
+In addition, you may not be responsible for the use or redistribution of this software.
+The author shall not be liable for any damage or inconvenience.
+
+1. Do not alter or delete the copyright notice of this software.
+2. You will not redistribute only any part of this software.
+3. You will not redistribute modified versions of this software.
+4. Do not exchange more money than the minimum necessary when redistribution.
+Redistribution for commercial purposes requires prior permission from the author.
+5. Report to the author when reprinting.
+It doesn't matter if it's before or after reprinting Thousand.
+
+■Operating model
+
+　MSX,MSX2,MSX2+,MSXturboR: Works on MSX-DOS1 and MSX-DOS2
+　However, we have not confirmed that it works on MSX and MSX-DOS1.
+
+　It works without MEGA-SCSI, but less often without MEGA-SCSI. Tondo features are not available.
+
+　It does not work in kanji mode.
+
+■How to use
+
+・How to start
+
+　ESET.COM in the directory where the path passed.
+
+　Type ESET from the command line and press the return key. The ESET.COM starts.
+
+・ Key operation on the menu screen, etc.
+
+	[↑],[↓]            : Cursor movement
+	[→],[RET],[SPACE]  : choice
+	[←],[BS],[ESC]     : Cancel
+	Other keys         : Shortcuts
+
+・(y/n) Key operation on the screen displaying
+
+	Y,y                : Yes
+	N,n,[←],[BS],[ESC] : No
+
+・Key operation on the screen where [OK] is displayed
+
+	[→],[RET],[SPACE]  : Verify
+
+・Key operation on the numeric/character input screen
+
+	[BS]               : Backspace
+	[RET]              : End of input
+	[ESC]              : Abort
+	Other keys         : Enter
+
+※ [↑] corresponds to C-p, [↓] corresponds to C-n, [→] corresponds to C-f, and [←] corresponds to C-b.
+　It is / Doing.
+
+■Q&A
+
+Q. On the setup screen, the manufacturer is different from the hard disk I am connected to.
+・ The model name is displayed...
+A. It is not abnormal. The sales manufacturer is another company's hard disk.
+You can purchase it, put it in a case and sell it as your own brand.
+There is. It's the same with MOs and CD-ROMs.
+
+■caution
+
+　Auto Setup and connect drive only register SCSI IDs.
+Since the partition settings made here are tentative, HD, MO
+After a new registration or change of registration details, the party after the end of ESET
+Please switch the tion. The CD-ROM registers successfully.
+
+■Detailed explanation of functions
+
+◇auto setup
+
+This is usually used.
+One MEGA-SCSI cartridge in MSX.
+It will automatically set you up if you want to connect.
+Pseudo-RAM di
+Automatic inspection of SCSI devices such as HD, MO, CD-ROM drives.
+Search and register.
+
+◇easy setup
+
+　　Use it when you want to change the contents set up with Auto Setup..
+
+　・SCSI devices inquiry
+
+　　　SCSI device connection status to MEGA-SCSI cartridges and
+Displays detailed configuration information and attributes for individual SCSI devices.
+
+　・connect drive
+
+　　　Change the Drive registration. Newly connected SCSI device
+　　You can register the drive manually.
+　　　You can also change the number of drives reserved by MEGA-SCSI.
+
+◇expert setup
+
+　　It is for advanced users. Since all settings of MEGA-SCSI can be changed,
+　More detailed setup than Auto Setup or Easy Setup
+
+　・choice kernel
+
+　　　Set up when multiple MEGA-SCSI connections to MSX
+　　Select MEGA-SCSI. specify slot #では, MEGA-SCSI
+　　Specify the batch number directly.
+
+　　　Note that ESET will search for and automatically select MEGA-SCSI at startup.
+　　The priority during automatic selection is
+
+　　・Master MEGA-SCSI
+　　・Youngest, non-master MEGA-SCSI with slot number
+
+　　in that order.
+
+　・SCSI setting
+
+　　　Initiator ID number of the MEGA-SCSI cartridge, at the time of error
+　　Set the number of retries.
+
+　・memory setting
+
+　　　Change the memory settings for MEGA-SCSI.
+
+　・DOS setting
+
+　　　Number of MEGA-SCSI drives, boot drives, drives
+　　Set up sorting.
+
+　・VFD setting
+
+　　　Sets the behavior of virtual floppy mode.
+
+　・key setting
+
+　　　Customize MEGA-SCSI keys.
+
+　・DOS partition
+
+　　　Set the registration contents of the drive to more detail than auto and easy.
+
+　・ext.partition
+
+　　　Set the registration contents of the extended partition table in detail.
+
+◇version
+
+　　Displays the version of the ESET.COM.
+
+◇quit
+
+　　Exit ESET.
+
+■other
+
+All kernels whose type cannot be determined when selecting a kernel are Floppy I/F is displayed. At this time
+
+・MEGA-SCSI
+・Pseudo-non-SCSI prior to v2.10
+・Pseudo-RAM disk before v2.10 (pseudo-SCC disk)
+・MSX HD Interface (made by ASCII)
+・Gouda SCSI
+・MSX-IDE-INTERFACE (MADE BY EJ, UNCONFIRMED)
+
+It only determines. Other kernels also have a different correct way to discriminate. We will respond.
+(However, even if you respond, it will only be displayed as such)
+
+■Profile of version upgrade
+
+Version number	Publication date	Description
+------------------------------------------------------------
+ 0.00	1995- 5-15	・Provisional
+ 0.01	1995- 5-16	(unreleased)
+ 0.02	1995- 5-22	・Provisional
+			・The operation system has been improved.
+			・Change the way the disk kernel is recognized. Did.
+			・Corrected the CD-ROM drive registration method.
+ 0.03	1995- 5-26	・TPA shortage, runaway bar in kanji mode
+            ・Corrected the gui.
+            ・MEGA-SCSI Function Call En Changed the tri-address.
+ 0.04	1995- 8-10	・MEGA-SCSI in the Inquiry data window I also made it display myself.
+            ・Changed the automatic kernel selection behavior at startup. Did.
+            ・SCSI setting function was added.
+            ・Key setting function has been added.
+
+■Author Contact
+
+We have any opinions, impressions, or other communications regarding this software.
+One of the following net IDs (handle name is "Taro")
+Or please send it by e-mail to your e-mail address. Yes.
+
+CAT-CGNET		CGN22934
+CAT-NET			CAT22934
+EJ-NET			TARO
+FALCON-NET		FALC0021
+Illusion City(Applying)
+Internet(until '97.2)	b9244040@dnj.ynu.ac.jp
+LAOX-Jr.NET		LAOX1256
+MARIO-NET		TARO
+Natsume Net		NAT26114
+You can hear the voice of the cherry blossoms	CVN0007
+Tokyo BBS		TARO-K
+etc.
+
+□□□　MEGA-SCSI Setup Tools version 0.04
+□□□　Copyright (C) 1995 Taro Kashiwazaki.
+□□□　All rights reserved.
