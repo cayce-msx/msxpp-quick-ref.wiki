@@ -28,7 +28,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `HOTKEY.COM`: show/edit hotkey related to `ROMLOAD.COM`
 * `KEYBOARD.COM`: (see OCM-EXTRA Pack utils) show or change keyboard layout: Japanese-106 keys or International-101 keys ("Non-Japanese")
 * `KMODE.COM`: (re)set [Kanji text mode](https://www.msx.org/wiki/KMODE)
-* `KONAMICC.BAT`: [load 2 KONAMI \[C\]artridges in \[C\]ombination](Howtos.md#how-to-load-2-konami-roms), i.e., load one into slot 1 and another into 2, using `ROMLOAD`.
+* `KONAMICC.BAT`: [load 2 KONAMI \[C\]artridges in \[C\]ombination](Howtos#how-to-load-2-konami-roms), i.e., load one into slot 1 and another into 2, using `ROMLOAD`.
 * `LDIR.COM`: (Nextor only) show long filenames, i.e., files and directories with name longer than 8.3 characters
 * `LOCK.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#345-lock-the-drive-lock-and-unlock-tool)
   for drive (un)locking - speeds up file access for removable devices (read: μSD-card) that you don't actually remove.
@@ -43,7 +43,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `MIDRY.COM`: (see OCM-PLD msxtools) MIDI player - unfortunately all documentation is in Japanese, and [hardly any information on the internet](https://www.msx.org/wiki/MIDI_Players)
 * `MORE.COM`: Displays output per screen. Type `HELP MORE` for usage information.
 * `MPCM.COM`: (see OCM-PLD msxtools) PCM wave sound player. Unfortunately all documentation is in Japanese. (v1.07)
-  See [OCM-PLD msxtools](#ocm-pld-msxtools) for an example, and question 'Does MSX++ support PCM output?' in the [Q&A](Q&A.md).
+  See [OCM-PLD msxtools](#ocm-pld-msxtools) for an example, and question 'Does MSX++ support PCM output?' in the [Q&A](Q&A).
 * `NEXBOOT.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3411-nexboot-the-one-time-boot-keys-configuration-tool) for one-time boot key configuration
 * `NSYSVER.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3410-nsysver-the-nextorsys-version-changer) for specifying `DOSVER` output - to fix some tools that require (MSX-DOS) version 2.20
 * `PLDFLASH.COM`: (see OCM-EXTRA Pack utils) flash a PLD firmware. 
@@ -55,14 +55,14 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `READSID.COM`: (see OCM-PLD msxtools) identify EPCS1, EPCS4, EPCS16 & EPCS64 devices in 1chipMSX, Zemmix Neo, SX-1, SM-X, Altera DE0, Altera DE1, etc.<br/>
   Output on my device: `(EPCS4) SiliconID=b'00010010` - no idea what that means, but there you have it...
 * `ROMLOAD.COM`: [load ROMs into ESE-RAM](http://www.tni.nl/products/romload.html) (⚠ not available as secure HTTPS!) (version 1.99w)
-* `RTCSAVE.COM`: (see OCM-PLD msxtools) [save RTC settings on SD card](Howtos.md#how-to-save-rtc-data) (v3.0)
+* `RTCSAVE.COM`: (see OCM-PLD msxtools) [save RTC settings on SD card](Howtos#how-to-save-rtc-data) (v3.0)
 * `RUNIT.COM`: (see OCM-PLD msxtools) [RunIt](https://www.msx.org/forum/msx-talk/software-and-gaming/runit-floppy-emulator) emulates DOS1 diskrom, loading a disk image (.DSK)
     * `EMUDSK.ROM`: (see OCM-PLD msxtools) floppy disk emulation ROM loaded by `RUNIT.COM`
 * `SAVEROM.COM`: Enables you to save your (EP-/SD-)BIOS ROMs to disk, or (more useful) the BIOS of your real MSX (v1.2 2009)
 * `SDBIOS.BTM`: switch SD-BIOS version, optionally rebooting. Requires OCM-PLD firmware v3.9.1.
 * `SETAUDIO.COM`: (see OCM-EXTRA Pack utils) show or set audio to mono or pseudo-stereo. Not for volume - neither master volume nor per device.
 * `SETSMART.COM`: (see OCM-EXTRA Pack utils) send SMART commands to MSX++ for live reconfiguring. See `switched io ports revision xx.pdf` for all commands.
-* `SLOTMODE.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ cartridge slot 1/2 mode - see also [Shft-F12/Shft-ScrLck keyboard mapping](dipswitches-keys-and-charsets.md#keyboard-mapping)
+* `SLOTMODE.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ cartridge slot 1/2 mode - see also [Shft-F12/Shft-ScrLck keyboard mapping](dipswitches-keys-and-charsets#keyboard-mapping)
 * `SPLITIT.COM`: (see OCM-PLD msxtools) split/extract a file into disk images (probably intended for use with `EP.COM`) (v1.0, 2009)
 * `SWAPEIDI.COM`: (see OCM-PLD msxtools) speed up batch files by disabling the interrupt used by input peripherals. No further documentation; handle with care!
 * `TED.COM`: TED v2.66d (Text Editor)

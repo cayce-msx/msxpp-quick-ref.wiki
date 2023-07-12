@@ -1,8 +1,8 @@
 ## Q&A
 * Q: **How to run rom files?**<br/>
-  A: That deserves a [howto section](Howtos.md#how-to-run-roms)
+  A: That deserves a [howto section](Howtos#how-to-run-roms)
 * Q: **How to mount a .dsk (floppy disk image) that's stored on a micro-SD card?**<br/>
-  A: That too deserves a [howto section](Howtos.md#how-to-run-disk-images)
+  A: That too deserves a [howto section](Howtos#how-to-run-disk-images)
 * Q: **Are any/all dip-switch/keyboard options reachable from MSX by software, e.g., a .BAT program?**<br/>
   A: yes, using [switched I/O](https://map.grauw.nl/resources/msx_io_ports.php#switch_io)<br/>
   This is documented in the [OCM-PLD Pack](https://gnogni.altervista.org/ocm/20221127%20OCM-PLD%20Pack%20v3.9.1%20by%20KdL.7z) at `docs/switched io ports revision 11.pdf`<br/>
@@ -68,7 +68,7 @@
 * Q: **What's this SD-BIOS?**<br/>
   A: An alternative BIOS ROM set for your MSX++. It is 512KiB large. As the name implies, you load it onto a μSD-card.
   And you can customize it!
-  See [the howto](Howtos.md#how-to-install-sd-bios) for more info.
+  See [the howto](Howtos#how-to-install-sd-bios) for more info.
 * Q: **But my MSX++ already boots without a BIOS on μSD-card. Why would I need or want an SD-BIOS?**<br/>
   A: SD-BIOS has a few features you don't get with the built-in EP-BIOS:
     * Nextor DOS
@@ -76,7 +76,7 @@
     * Choose character map: Yen, Backslash or Western
     * Internet via ESP8266 Wi-Fi
     * Saving RTC CMOS data
-    * (experimental) Turbo-R (or any MSX that fits into the [slotmap](slot-layout.md))
+    * (experimental) Turbo-R (or any MSX that fits into the [slotmap](slot-layout))
 * Q: **Turbo-R?**<br/>
   A: Yes! Although experimental, so YMMV, but it boots & runs just fine.
   The firmware supports R800 and PCM out, but not MSX-MIDI, R800 LED nor mic.
@@ -99,12 +99,12 @@
     * MSX-MIDI at I/O ports 0xE8-0xEF is partially implemented -- 0xE9 is handled as `midi_dout_s`.
       But I'm not sure what that does...
 * Q: **Which MSX standards are supported by the OCM-PLD/MSX++ firmware?**<br/>
-  A: All! MSX 1, 2, 2+ and Turbo-R (experimental) all run when loaded as [SD-BIOS](Howtos.md#how-to-install-sd-bios).
+  A: All! MSX 1, 2, 2+ and Turbo-R (experimental) all run when loaded as [SD-BIOS](Howtos#how-to-install-sd-bios).
      Use `make-sdbios.sh` (Linux/macOS) option 7 to create one for your own MainROM & SubROM.
      Even [C-BIOS](https://cbios.sourceforge.net/) is supported.
      There are a few limitations:
      * MegaSDHC does not support MSX1; Nextor does.
-     * SD-BIOS has a [fixed slot layout](slot-layout.md#msx-bios-rom-layout); the romset you use must support that
+     * SD-BIOS has a [fixed slot layout](slot-layout#msx-bios-rom-layout); the romset you use must support that
        * C-BIOS must be booted in a special way because of this - read on 
 * Q: **How to boot C-BIOS?**<br/>
   A: (Beware: this process is a bit cumbersome. Nice to see that it's possible - but it's not very practical.)<br/>
@@ -124,7 +124,7 @@
        directly after the `SETSMART` command (which triggers a reboot),
        press Shift-F12/ScrollLock to enable the correct slot
 * Q: **What tools are available?**<br/>
-  A: that deserves its [own section](tools.md#what-tools-are-available)
+  A: that deserves its [own section](tools#what-tools-are-available)
 * Q: **What contents is available at [KdL's site](https://gnogni.altervista.org/)?**<br/>
   A: excluding some specials, that is:
     * MSX-DOS v2.4X (private link)
@@ -151,12 +151,12 @@
 * Q: **Which cartridge slot is 1/A, and which is 2/B?**<br/>
   A: top = 1/A, back/side = 2/B
 * Q: **How to use MIDI out?**<br/>
-  A: see [howto](Howtos.md#how-to-use-midi-out)
+  A: see [howto](Howtos#how-to-use-midi-out)
 * Q: **Is there a software RESET command?**<br/>
   A: Yes, just enter [`RESET`](https://www.msx.org/wiki/RESET_%28MSX-DOS_2%29) in a command prompt or .BAT file.
   It's [built into `COMMAND2.COM` v2.40](https://www.msx.org/wiki/MSX-DOS_Internal_Commands).
   More info: `HELP RESET`.<br/>
-  You can also use `SETSMART` or `GETRESET` tools for MSX++-specific reset variants; see question above & [tools list](tools.md).
+  You can also use `SETSMART` or `GETRESET` tools for MSX++-specific reset variants; see question above & [tools list](tools).
 * Q: **Does the firmware have an officially MSX-licensed logo?**<br/>
   A: Yes. From KdL's site:
   _"The MSX++ logo was officially granted to the OCM-PLD firmware by 西 和彦 [Mr. Kazuhiko Nishi] on 2022/Jul/21st.
@@ -268,7 +268,7 @@
   A: `SETSMART -22` ("Set Lights Mode ON + Red Led OFF") will turn _off_ all 9 blue LEDs, but - the Wi-Fi light stays on...<br/>
   I'm assuming "Lights Mode" means that LEDs can be controlled by the user - so "Lights Mode ON" does not imply they are lit up ;)<br/>
   On disk access, LED 1 will still blink.
-  `SETSMART -21` (default) shows [LEDs as documented](dipswitches-keys-and-charsets.md#dip-switches--status-leds).<br/>
+  `SETSMART -21` (default) shows [LEDs as documented](dipswitches-keys-and-charsets#dip-switches--status-leds).<br/>
   `SETSMART -23` lights just LED 9 (rightmost).
   Interestingly, that LED goes _off_ (and all others stay off!) for a second when modifying volumes (F9-F11, PgUp/Dn)!<br/>
   In BASIC the LEDs can be controlled as follows:
@@ -282,7 +282,7 @@
      ```
   See also `samples\lights.asc` in the OCM-Extra Pack
 * Q: **Can I enable International, Russian or other MSX keyboard (key matrix) layouts?**<br/>
-  A: Alas, no. [Read on for some background on that](dipswitches-keys-and-charsets.md#keyboards-keyboards).
+  A: Alas, no. [Read on for some background on that](dipswitches-keys-and-charsets#keyboards-keyboards).
 * Q: **What do the following SD-BIOS variants codes mean: k33, k34, k38-wifi, n34, n38-wifi?**<br/>
   A: SD-BIOS that is compatible with KdL firmware version 3.3, 3.4+, 3.8+, with either \[n]extor or \[k]dl's megasdhc.
      wifi speaks for itself, right? 🙂 
@@ -319,25 +319,25 @@
   * Programmable Logic Device - a more advanced FPGA
 * Q: **Does SX1 (or any other MSX++ device) have persistent RTC (CMOS) and/or SRAM (either FM-PAC-like or Panasonic A1-like)?**<br/>
   A: No, according to [this MRC discussion](https://www.msx.org/forum/msx-talk/revival/ocm-questions-and-answers?page=17) (page 17 and onwards).
-  For the missing CMOS, there [is an alternative](Howtos.md#how-to-save-rtc-data).
+  For the missing CMOS, there [is an alternative](Howtos#how-to-save-rtc-data).
 * Q: **Given the former question, why does the SX1 say it has 32MiB SRAM on board?**<br/>
   A: It does, but [SRAM](https://en.wikipedia.org/wiki/Static_random-access_memory) does not retain its data after power is off.
   I never realized, but also the [FM-PAC](https://www.msx.org/wiki/Panasoft_SW-M004) contains a battery.
   When it is empty, the SRAM data is lost.
   I always thought it meant Save RAM. Never too old to learn something!
 * Q: **How to boot with current date & time - given that the MSX++ devices have no Real Time Clock (RTC)?**<br/>
-  A: Either [setup ESP8266 Wi-Fi](Howtos.md#how-to-enable-wi-fi) - which can retrieve date&time via SNTP at boot or using `SNTP.COM`, 
+  A: Either [setup ESP8266 Wi-Fi](Howtos#how-to-enable-wi-fi) - which can retrieve date&time via SNTP at boot or using `SNTP.COM`, 
      or buy a [Toshiba FlashAir SD card](https://mattshub.com/blogs/blog/flashair-sd-card) 
      which is an [SD card with Wi-Fi](https://en.wikipedia.org/wiki/SD_card#Vendor_enhancements).<br/>
      Although AFAIK this only applies to the original OneChipMSX, and the Zemmix Neo. 
      All other MSX++-compatible devices have a micro-SD card slot - and FlashAir is only available as full size SD card.
-     See [OCM-PLD msxtools](tools.md#ocm-pld-msxtools) for some information.
+     See [OCM-PLD msxtools](tools#ocm-pld-msxtools) for some information.
 * Q: **Can the FM-PAC ROM program be invoked with `_FMPAC`?**<br/>
   A: No. That is specific to the PanaSoft SW-M004 FMPAC. If you include your ROM dump in a custom SD-BIOS, it would.   
   _Does_ work on openMSX `Boosted_MSX2_EN`, for example.
 * Q: **Is it possible to dump the SDBIOS or EPBIOS?**<br/>
   A: Yes. Use `SAVEROM.COM <file> /S` - part of the SD-BIOS utils.<br/>
-  Dump all roms using the [MSX++ slot layout](slot-layout.md#msx-bios-rom-layout).
+  Dump all roms using the [MSX++ slot layout](slot-layout#msx-bios-rom-layout).
   MegaSDHC/Nextor need to be dumped with the ASCII 8K mapper, blocks 0-F.
   The others can be dumped with Normal mode; no mapper is involved.<br/>
   I was able to read back all memory-accessible ROMs and match the SHA1 sums.
@@ -353,7 +353,7 @@
   * run `SAVEROM.COM <file>` and select slot 1
 * Q: **Does MSX++ support PCM output?**<br/>
   A: Yes! That is, my SX1 implements the Turbo-R PCM.<br/>
-  See [OCM-PLD pack msxtools](tools.md#ocm-pld-msxtools) - just run `AROID.BAT`.<br/>
+  See [OCM-PLD pack msxtools](tools#ocm-pld-msxtools) - just run `AROID.BAT`.<br/>
   I kinda was expecting it to support Covox/SIMPL since we don't have a physical printer port.
   Alas, `MPCM <file> /P` stays silent.<br/>
   Then again, I was pleasantly surprised that this is implemented; it's not documented.

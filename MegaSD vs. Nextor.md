@@ -18,7 +18,7 @@ A few notes about using MegaSD vs. Nextor:
   * compatible with 4096KiB RAM on Turbo-R
 * The MegaSD kernel can boot with one (A:) or two (A: and B:) drives.
   * one is the default
-  * drive B: can be [added dynamically using `ESET.com`](Howtos.md#mega-scsi-tools)
+  * drive B: can be [added dynamically using `ESET.com`](Howtos#mega-scsi-tools)
   * or it can be hardwired into SD-BIOS using Disk-ROM choice _"MegaSDHC FAT16X Double SD-slot"_<br/>
     (that option got me puzzled. 
     It seems it has nothing to do with a 'Double SD-slot' or anything, but rather with two MSX drives at boot - A: and B:. 

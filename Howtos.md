@@ -52,7 +52,7 @@ Windows:
     1. MSX2+:
         1. FS-A1WSX Yen symbol ("¥")
         2. FS-A1WSX Backslash symbol ("\" - default)
-        3. FS-A1WSX Western layout (see [charset description](dipswitches-keys-and-charsets.md#western-charset))
+        3. FS-A1WSX Western layout (see [charset description](dipswitches-keys-and-charsets#western-charset))
     2. Turbo-R:
         1. FS-A1GT Yen symbol ("¥")
         2. FS-A1GT Backslash symbol ("\" - default)
@@ -519,7 +519,7 @@ Cable wiring:
 | Joy pin-5 (+5V)  | →   | 220 Ohm resistor | →   | MIDI jack pin-4 |
 | Joy pin-9 (GND)  | →   | direct wire      | →   | MIDI jack pin-2 |
 
-The [`MIDRY` tool](tools.md#sd-bios-pack) (1995-1997) can be used to play MIDI files: `MIDRY.COM /i5 <file>.MID`.
+The [`MIDRY` tool](tools#sd-bios-pack) (1995-1997) can be used to play MIDI files: `MIDRY.COM /i5 <file>.MID`.
 Unfortunately, this tool is not widely described on the internet.
 The accompanying manual is all in Japanese.
 
