@@ -29,4 +29,8 @@ Corrections are welcome!
 * limitations:
   * [not-emulated features](limitations.md#not-emulated-features)
   * [comparison to openMSX Boosted_MSX2+](limitations.md#comparison-to-openmsx-boostedmsx2)
-* [slot layout](slot-layout.md#msx-bios-rom-layout)
+* [slot layout](slot-layout#msx-bios-rom-layout)
+* [slot layout2](wiki/slot-layout#msx-bios-rom-layout)
+* [slot layout3](../wiki/slot-layout#msx-bios-rom-layout)
+* [slot layout4](wiki/slot-layout)
+* [slot layout5](slot-layout)

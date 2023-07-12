@@ -67,3 +67,10 @@ Tools:
 * set audio volume (master + separate devices)
 * update [PARSET by Nestor Soriano aka Konamiman](https://www.konamiman.com/msx/megascsi/psetlist.lzh) to be compatible with MegaSDHC<br/>
   (for selecting other partitions then the first, using MegaSDHC)
+
+### debugging
+* [slot layout](slot-layout#msx-bios-rom-layout)
+* [slot layout2](wiki/slot-layout#msx-bios-rom-layout)
+* [slot layout3](../wiki/slot-layout#msx-bios-rom-layout)
+* [slot layout4](wiki/slot-layout)
+* [slot layout5](slot-layout)
