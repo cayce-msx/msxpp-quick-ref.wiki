@@ -38,13 +38,10 @@ A few notes on CPU speeds & frequencies, clocks and bus/cartridge frequencies.
       [Hans Oranje](https://hansoranje.nl/) has done this privately, without a published schema.
 
 OCM-SDBIOS Pack tool `CPUSPEED.COM` can also be used to switch between CPU speeds, and set tPana/tMegaSD modes.
-It does not seem to support external bus modes.
+It does not support external bus modes - use `SETSMART` 3F/40.
 
 ### Applicable `SETSMART` commands
 ```
-01 Set Turbo Pana Redirection OFF (default)
-02 Set Turbo Pana Redirection ON
-
 03 Set Standard Speed 3.58MHz
 04 Set Custom Speed 4.10MHz
 05 Set Custom Speed 4.48MHz
@@ -54,6 +51,9 @@ It does not seem to support external bus modes.
 09 Set Custom Speed 6.96MHz
 0A Set Custom Speed 8.06MHz (aka "Turbo 10MHz") (default)
 
+01 Set Turbo Pana Redirection OFF (default)
+02 Set Turbo Pana Redirection ON
+
 0B Set Turbo MegaSD OFF
 0C Set Turbo MegaSD ON (default)
 
@@ -61,4 +61,18 @@ It does not seem to support external bus modes.
 40 Set External Bus Clock 3.58MHz
 
 41 Set Turbo Pana 5.37MHz
+```
+
+### `CPUSPEED` commands
+```
+/a  3.58MHz plain (safe mode for incompatible cartridges)
+/b  3.58MHz with tMegaSD (fast disk access)
+/c  3.58MHz with tPana Redirect (apps/games enabling Turbo Pana will run at Custom Speed)
+/d  5.37MHz regular Turbo Pana (like Panasonic MSX2+ FS-A1*X models)
+/d  5.37MHz with tMegaSD (fast disk access)
+/0  3.58MHz with tMegaSD and tPana Redirect
+/1  approx. 4.10MHz with tMegaSD and tPana Redirect  (SMART cmd $04)
+..          ..                                                   ..
+/7  approx. 8.06MHz with tMegaSD and tPana Redirect  (SMART cmd $0A)
+/r  restore default (dipswitch settings)
 ```

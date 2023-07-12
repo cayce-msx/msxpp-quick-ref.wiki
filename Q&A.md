@@ -29,13 +29,13 @@
     * using SD-BIOS with Nextor: FAT16 4GiB * 255 partitions => almost 1TiB
     * preinstalled firmware: probably just one partition of 4GiB
 * Q: **Which OneChipMSX device variants exist?**<br/>
-  A: There is the original (blue transparent) Japanese [OneChipMSX ("OCM")](https://www.msx.org/wiki/One_Chip_MSX),
-  Korean and Brazilian [Zemmix Neo](https://www.msx.org/wiki/Zemmix_Neo),
-  SX-1,
-  [SX-1 mini+](https://www.8bits4ever.net/product-page/sx-1-mini-msx2-fpga),
-  SM-X,
+  A: There is the original (blue transparent) Japanese [OneChipMSX ("OCM")](https://www.msx.org/wiki/One_Chip_MSX) (2006),
+  Korean and Brazilian [Zemmix Neo](https://www.msx.org/wiki/Zemmix_Neo) (2013-2018),
+  metal case [SX-1](https://www.msx.org/wiki/8bits4ever_SX-1) (2018),
+  3D printed case [SX-1 mini+](https://www.8bits4ever.net/product-page/sx-1-mini-msx2-fpga) (2020-now),
+  transparent case [SM-X](https://www.msx.org/news/hardware/en/get-in-touch-with-the-new-smx) (2019-?),
   SM-X Mini (no longer supported by OCM-PLD)
-  and the [SX|2](https://www.8bits4ever.net/product-page/sx2-msx-fpga).
+  and the [SX|2](https://www.8bits4ever.net/product-page/sx2-msx-fpga) (2021-now).
   I'll use the term MSX++ to describe them all for the remainder of this document.
   All are supported by KdL's OCM-PLD firmware.<br/>
   The following Machine Ids are defined - displayed by `samples/ocmstat.asc` in the OCM-Extra Pack:
@@ -56,6 +56,13 @@
   The others run on a Cyclone I series FPGA.
   You can build the firmware yourself, and upload it via a μSD card.
   But that voids all warranty and might brick your device, so be sure you know what you're doing!
+* Q: **What does EPBIOS mean?**<br/>
+  A: An abbreviation for "[EPCS](https://community.intel.com/t5/Programmable-Devices/What-exactly-does-EPCS-and-EPCQ-stand-for-on-Altera-devices/m-p/134461) BIOS".
+     With EPCS meaning "Erasable Programmable Configurable, Serial" or "Enhanced Programmable Configuration, SPI flash"?<br/>
+     It's all MSX BIOS ROMs burned into a (flashable) [EPROM](https://en.wikipedia.org/wiki/Eprom) (e.g. EPCS16) that is part of (or connected to?) the Altera Cyclone FPGA chip.
+     The OCM-PLD code mentions EPCS1, EPCS4, EPCS16, EPCS64 & EPCS128, the number referring to the ROM size in Mbit, i.e., 128KiB through 16MiB. 
+     (I'm not sure how EPCS1 with 128KiB would work, given that EPBIOS is 512KiB large...)
+     SDBIOS Pack tool `READSID.COM` will tell you which is inside your device.
 * Q: **How to enable Wi-Fi?**<br/>
   A: The 8bits4ever site just says "Internal ESP-01 Wi-Fi module (Requires SD-BIOS)", which wasn't much help to me. But read on!
 * Q: **What's this SD-BIOS?**<br/>
@@ -80,7 +87,8 @@
       and correctly refuses option `/3` stating the device is not FS A1-FX/(W)SX-compatible.
     * The MSX++ LEDs don't indicate the R800 turbo mode.
     * The BASIC MIDI drum command [_MDR](https://www.msx.org/wiki/CALL_MDR) does not seem to be working (although the BIOS does contain the code for it)
-    * [_CHGCPU](https://www.msx.org/wiki/CALL_CHGCPU) from [DM-System2 BASIC](https://www.msx.org/wiki/DM-System2_BASIC) which [can be downloaded](http://www.gigamix.jp/ds2/download.html)
+    * [_CHGCPU](https://www.msx.org/wiki/CALL_CHGCPU) from [DM-System2 BASIC](https://www.msx.org/wiki/DM-System2_BASIC) 
+      which [can be downloaded](https://www.gigamix.jp/ds2/download.html)
       does not work;
       installing works fine on MSX2+ (but has no function, as `_CHGCPU` only works for R800 - not Pana Turbo mode like `CHGCPU.COM`)
       but halts while installing on Turbo-R SD-BIOS.
@@ -317,6 +325,13 @@
   I never realized, but also the [FM-PAC](https://www.msx.org/wiki/Panasoft_SW-M004) contains a battery.
   When it is empty, the SRAM data is lost.
   I always thought it meant Save RAM. Never too old to learn something!
+* Q: **How to boot with current date & time - given that the MSX++ devices have no Real Time Clock (RTC)?**<br/>
+  A: Either [setup ESP8266 Wi-Fi](Howtos.md#how-to-enable-wi-fi) - which can retrieve date&time via SNTP at boot or using `SNTP.COM`, 
+     or buy a [Toshiba FlashAir SD card](https://mattshub.com/blogs/blog/flashair-sd-card) 
+     which is an [SD card with Wi-Fi](https://en.wikipedia.org/wiki/SD_card#Vendor_enhancements).<br/>
+     Although AFAIK this only applies to the original OneChipMSX, and the Zemmix Neo. 
+     All other MSX++-compatible devices have a micro-SD card slot - and FlashAir is only available as full size SD card.
+     See [OCM-PLD msxtools](tools.md#ocm-pld-msxtools) for some information.
 * Q: **Can the FM-PAC ROM program be invoked with `_FMPAC`?**<br/>
   A: No. That is specific to the PanaSoft SW-M004 FMPAC. If you include your ROM dump in a custom SD-BIOS, it would.   
   _Does_ work on openMSX `Boosted_MSX2_EN`, for example.
@@ -372,33 +387,36 @@
      * Alternative 1: Nextor `EMUFILE` (or SofaRunIt) using a `.DSK` image with `COMMAND.COM` and `MSXDOS.SYS` - runs MSX-DOS1 but with some intermediate steps
      * Alternative 2: Nextor `MAPDRV` combined with `MAPPER.COM` (or `MAP.COM`) - runs DOS2.x but in a mode more compatible with programs expecting MSX-DOS 1
 * Q: **How to access other partitions?**<br/>
-  A: For Nextor, that is [documented in their getting started guide](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20Getting%20Started%20Guide.md#4-mapping-partitions-and-changing-the-boot-partition).<br/>
-     What worked for me: `MAPDRV B: 3 1 0` to map partition 3 (don't for get the ':'!).<br/>
-     Others recommend "3-2" instead of "0".
-     For MegaSDHC: no clue... It _should_ work automatically.
+  A: That depends on the Disk ROM:
+     * For Nextor, that is [documented in their getting started guide](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20Getting%20Started%20Guide.md#4-mapping-partitions-and-changing-the-boot-partition).<br/>
+       What worked for me: `MAPDRV B: 3 1 0` to map partition 3 (don't for get the ':'!).<br/>
+       Others recommend "3-2" (the slot where the Nextor ROM is mapped) instead of "0" - 
+       with "0": _"the device is assumed to be controlled by the kernel on the same slot of the currently mapped device"_.<br/>
+     * For MegaSDHC: no clue... Some say it _should_ work automatically. But it might simply be unsupported at the moment.
 * Q: **Is there a way to show all current settings?**<br/>
   A: Run the BASIC program in the OCM-EXTRA Pack `samples\ocmstat.asc`.
      It shows many settings of your MSX++.<br/>
-     `vhzstat.asc` and `firminfo.asc` in the same location show a few more.
+     ... and will run through all SMART commands from 00 through FF. That has some interesting effects!<br/>
+     `vhzstat.asc` and `firminfo.asc` in the same location show some other settings.
 * Q: **How much RAM is available?**<br/>
   A: Default, 2MiB in slot 3-0.<br/>
      Set dipswitch 7 to ON before booting to get 4MiB RAM - the maximum that fits in an MSX memory mapper; 256 pages of 16KiB.
      It can also be enabled after a soft reset.<br/>
-     Note: TurboR with 4MiB only works with Nextor; not MegaSDHC. This might be the reason that 4MiB is not the default (?)
-     Since OCM-PLD 3.9.1, it is possible to enable a 4MiB "Extra-Mapper" which will appear in slot 0-1.
-     This requires a certain minimum amount of SDRAM.
-     The documentation mentions two amounts: 8MiB (`switched io ports revision 11.pdf`) and 16MiB (OCM-PLD Pack v3.9.1 `history.txt`).
-     So that's inconclusive.
-     I also don't know which machines have what amount of SDRAM.
-     SX-1mini+ has 32MiB.
-     The SDRAM size can be read from Dynamic Port 4B bit3+4 (when `IN A,($44)` returns 0) -
-     0=8MiB, 1=16MiB, 2=32MiB.<br/>
-     Note: When Extra-Mapper 4096kB is enabled, some software crashes, e.g., Micro Music v3.1.<br/>
-     Use the following commands to select a different RAM size:
-     * `SETSMART -56FC` or `GETRESET /2`: 2048KiB
-     * `SETSMART -56FE` or `GETRESET /4`: 4096KiB
-     * `SETSMART -57FC` or `GETRESET /6`: 2048+4096KiB = 6MiB
-     * `SETSMART -57FE` or `GETRESET /8`: 4096+4096KiB = 8MiB
+     Note: TurboR with 4MiB only works with Nextor; not MegaSDHC. This might be the reason that 4MiB is not the default (?)<br/>
+     * Since OCM-PLD 3.9.1, it is possible to enable a 4MiB "Extra-Mapper" which will appear in slot 0-1.
+       This requires a certain minimum amount of SDRAM.
+       The documentation mentions two amounts: 8MiB (`switched io ports revision 11.pdf`) and 16MiB (OCM-PLD Pack v3.9.1 `history.txt`).
+       So that's inconclusive.
+       I also don't know which machines have what amount of SDRAM.
+       At least OneChipMSX, SX1 and SX-1mini+ all have 32MiB.
+       The SDRAM size can be read from Dynamic Port 4B bit3+4 (when `INP(&H44)` returns 0) -
+       0=8MiB, 1=16MiB, 2=32MiB.<br/>
+       Note: When Extra-Mapper 4096kB is enabled, some software crashes, e.g., Micro Music v3.1.<br/>
+     * Use the following commands to select a different RAM size:
+       * `SETSMART -56FC` or `GETRESET /2`: 2048KiB
+       * `SETSMART -56FE` or `GETRESET /4`: 4096KiB
+       * `SETSMART -57FC` or `GETRESET /6`: 2048+4096KiB = 6MiB (OCM-PLD 3.9.1+ and SRAM>8/16MiB)
+       * `SETSMART -57FE` or `GETRESET /8`: 4096+4096KiB = 8MiB (OCM-PLD 3.9.1+ and SRAM>8/16MiB)
 * Q: **Any reason the VRAM isn't extended to 192KiB?**<br/>
   A: First, a little explanation.<br/>
      The MSX2/2+ VDPs (V9938 & V9958) do support an additional 64KiB on top of the standard 128KiB.

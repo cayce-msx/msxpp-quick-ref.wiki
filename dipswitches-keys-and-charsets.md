@@ -163,7 +163,7 @@ But actually, entering these characters is not trivial. See next section.
 ### keyboard entry with Western font
 I've tried two configurations.
 
-Config/setup:
+**Config/setup 1**:
 * OCM-PLD host keyboard layout: US
 * SD-BIOS MainROM: valid for both Western and Dutch NMS8250
 * `KEYBOARD.COM`: **non-Japanese, i.e., International**
@@ -237,11 +237,14 @@ then type the corresponding key found in the 'Japanese key matrix'.
 For instance, for '^' that is row 0, bit 6 in the INT matrix (plus SHIFT).
 The JP matrix row 0, bit 6 reads '&' so that is what you need to type (using SHIFT+7) to get ^ on screen.
 
-Config/setup:
+**Config/setup 2**:
 * OCM-PLD host keyboard layout: US
 * SD-BIOS MainROM: valid for both Western and Dutch NMS8250
 * `KEYBOARD.COM`: **Japanese (turns physical keyboard into 'positional system')**
 * Physical keyboard: USB US-International QWERTY Ansi104
+
+The results resemble [the keymap published by KdL](https://github.com/gnogni/ocm-pld-dev/blob/master/docs/ocm%20western%20keymap.pdf) -
+the difference being (probably) in the use of Ansi104 vs. ISO105 keyboard.
 
 | Character wanted on screen     | Key(s) to press     | Remark                                   |
 |--------------------------------|---------------------|------------------------------------------|

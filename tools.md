@@ -12,8 +12,8 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `DRIVERS.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#342-drivers-the-driver-information-tool) for driver information
 * `DRVINFO.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#344-drvinfo-the-drive-information-tool) for drive information, e.g., mapped partitions
 * `EMUFILE.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3412-emufile-the-disk-emulation-mode-tool) for full and multidisk emulation
-* `EP.COM`: ESE utils - FD emulate table setter for [MEGA-SCSI](https://www.msx.org/wiki/ESE_MegaSCSI)
-* `ESET.COM`: ESE utils - MEGA-SCSI setup utility
+* `EP.COM`: ESE utils - FD emulate table setter for [MEGA-SCSI](https://www.msx.org/wiki/ESE_MegaSCSI) (v0.10)
+* `ESET.COM`: ESE utils - MEGA-SCSI setup utility (v0.04, 1995)
 * `ESPSETUP.COM`: interactive tool to configure ESP-8266 Wi-Fi
 * `EXTCLOCK.COM`: (see OCM-EXTRA Pack utils) show or change synchronisation of external bus clock to either CPU speed (variable 3.58~8.06MHz) or fixate at 3.58MHz
 * `EXTRAVER.BAT`: report version of 12 MSX++ tools
@@ -23,7 +23,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `FDCOPY.COM`: ESE utils - Sector to Sector copy tool
 * `FDLOAD.COM`: ESE utils - File to Sector convert tool
 * `FDSAVE.COM`: ESE utils - Sector to File convert tool
-* `FIRMINFO.COM`: (see OCM-EXTRA Pack utils) show the OCM-PLD (MSX++) firmware version
+* `FIRMINFO.COM`: (see OCM-EXTRA Pack utils) show the OCM-PLD firmware version (OCM-EXTRA Pack `samples\firminfo.asc` shows 2 extra pieces of information)
 * `GETRESET.COM`: (see OCM-EXTRA Pack utils) without parameters, performs a warm reset. Can also lock reset button (!), cold reset or warm reset to 2, 4, 6 or 8MiB RAM.
 * `HOTKEY.COM`: show/edit hotkey related to `ROMLOAD.COM`
 * `KEYBOARD.COM`: (see OCM-EXTRA Pack utils) show or change keyboard layout: Japanese-106 keys or International-101 keys ("Non-Japanese")
@@ -54,7 +54,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
   Did not have a huge effect on my machine; counting up to 32KiB vs. (almost) 2GiB takes almost as long
 * `READSID.COM`: (see OCM-PLD msxtools) identify EPCS1, EPCS4, EPCS16 & EPCS64 devices in 1chipMSX, Zemmix Neo, SX-1, SM-X, Altera DE0, Altera DE1, etc.<br/>
   Output on my device: `(EPCS4) SiliconID=b'00010010` - no idea what that means, but there you have it...
-* `ROMLOAD.COM`: [load ROMs into ESE-RAM](http://www.tni.nl/products/romload.html) (version 1.99w)
+* `ROMLOAD.COM`: [load ROMs into ESE-RAM](http://www.tni.nl/products/romload.html) (⚠ not available as secure HTTPS!) (version 1.99w)
 * `RTCSAVE.COM`: (see OCM-PLD msxtools) [save RTC settings on SD card](Howtos.md#how-to-save-rtc-data) (v3.0)
 * `RUNIT.COM`: (see OCM-PLD msxtools) [RunIt](https://www.msx.org/forum/msx-talk/software-and-gaming/runit-floppy-emulator) emulates DOS1 diskrom, loading a disk image (.DSK)
     * `EMUDSK.ROM`: (see OCM-PLD msxtools) floppy disk emulation ROM loaded by `RUNIT.COM`
@@ -63,7 +63,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `SETAUDIO.COM`: (see OCM-EXTRA Pack utils) show or set audio to mono or pseudo-stereo. Not for volume - neither master volume nor per device.
 * `SETSMART.COM`: (see OCM-EXTRA Pack utils) send SMART commands to MSX++ for live reconfiguring. See `switched io ports revision xx.pdf` for all commands.
 * `SLOTMODE.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ cartridge slot 1/2 mode - see also [Shft-F12/Shft-ScrLck keyboard mapping](dipswitches-keys-and-charsets.md#keyboard-mapping)
-* `SPLITIT.COM`: (see OCM-PLD msxtools) split/extract a file into disk images (no documentation)
+* `SPLITIT.COM`: (see OCM-PLD msxtools) split/extract a file into disk images (probably intended for use with `EP.COM`) (v1.0, 2009)
 * `SWAPEIDI.COM`: (see OCM-PLD msxtools) speed up batch files by disabling the interrupt used by input peripherals. No further documentation; handle with care!
 * `TED.COM`: TED v2.66d (Text Editor)
 * `TEDC.BAS`: Control-key installer for TED v2.66d
@@ -121,7 +121,7 @@ Note that these msxtools come _with_ documentation and a folder structure; SD-BI
 * `runit/splitit.com`
 * `midry/midplay.bat`
 * `midry/midry.com`
-* `flashair/fa_reg_v.com`: TODO FlashAIR - no documentation
-* `flashair/fa_time.com`
-* `flashair/fa_clock.com`: RTC Synchronize Tool - unfortunately all documentation is in Japanese
+* `flashair/fa_reg_v.com`: FlashAIR - no documentation
+* `flashair/fa_time.com`: FlashAir RTC SET Tool v0.01 - [translation attempt](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/fa_time.txt)
+* `flashair/fa_clock.com`: FlashAir RTC Synchronize Tool v0.03 - [translation attempt](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/fa_clock.txt)
 * `yenslash/yenslash.com`

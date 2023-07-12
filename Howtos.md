@@ -110,6 +110,9 @@ I hope to find a fix in the near future.
 So, you've got an SD-BIOS running with the ESP8266 Wi-Fi Option ROM.
 If not, go back to [the SD-BIOS howto](#how-to-install-sd-bios).
 
+Note: OCM-PLD Pack `history.txt` says at version 3.9.1 (2022.09.24):
+_"The ESP8266 Wi-Fi BIOS has NOT been integrated into EPBIOS because its full maturity has not yet been reached."_
+
 Steps to take:
 1. Start [`ESPSETUP.COM`](https://github.com/ducasp/MSX-Development/tree/master/MSX-SM/Wi-Fi/UNAPI_BIOS_CUSTOM_ESP_FIRMWARE)
 2. enter your SSID
@@ -119,7 +122,8 @@ Steps to take:
 6. type `HGET https://www.msx.org`
 
 Once you have set up an accesspoint, a bright red LED will light up all the time.
-A Wi-Fi connection attempt, which times out after a few seconds, is made at boot.
+A Wi-Fi connection attempt is made at boot.
+When SNTP date/time sync has been enabled, this may take up to 10 seconds.
 To enter the boot menu, e.g., to update accesspoint settings, press&hold F1 - _before_ you see the text "waiting for connection".
 
 At reset (either cold or warm, with external button or via software) Wi-Fi will _not_ be reinitialized - only after powering the unit off & on.
@@ -131,6 +135,8 @@ A somewhat faint blue LED on the ESP board will blink when data is being transfe
 Wi-Fi connectivity is unstable for me. Home Wi-Fi router connected just once,
 and mobile tethering (in 'maximize compatibility' mode) dropped connection every now and then.
 
+To disable Wi-Fi, enter setup (either via `ESPSETUP.COM` or holding F1 at boot), option 4, choice 3.
+
 All UNAPI tools:
 * `HGET`: like `wget`
 * `INSTAGR8`: Instagram Viewer
@@ -141,6 +147,12 @@ All UNAPI tools:
 * `TFTP`: trivial FTP client
 * `WAITWIFI`: (same as SD-BIOS tools) wait (max 10s) until Wi-Fi comes available - or timeout occurs.
   Suggestion: place it in AUTOEXEC.BAT as first command.
+
+For more information, see:
+* https://github.com/Konamiman/MSX-UNAPI-specification
+* https://sourceforge.net/projects/unapi/
+* https://github.com/ducasp/MSX-Development/tree/master/UNAPI
+* https://github.com/ducasp/MSX-Development/blob/master/MSX-SM/WiFi/UNAPI_BIOS_CUSTOM_ESP_FIRMWARE/README.MD
 
 
 ### how to put multiple SD-BIOS versions on one μSD-card
@@ -173,6 +185,8 @@ Didn't try this yet, but should be possible in principle, by following these ste
 [For lazy penguins](https://www.louthrax.net/mgr/sofarun.html)! (Well, you _do_ have to download it to your μSD card yourself🙂)<br/>
 Works out of the box.
 
+If you experience issues using SofaRun, you may need to increase the loading delay from the game settings.
+
 #### MGLOAD
 Part of the SD-BIOS utilities.
 
@@ -185,14 +199,21 @@ Note: `SLOTMODE /1^MGLOAD <file>.ROM /S1^getreset /w` will also work - loads in 
 
 #### mglOCM
 Version 2.3b is part of the SD-BIOS utilities.
+It has 16 Mbit (2MiB) ROM support.
 
 To use:
 1. run `MGLOCM <file>.ROM`
 
 That's it - program will autostart! Mapper should be autodetected, and no slotmode hassle like with MGLOAD.
 
+
 Note, a [new version of mglOCM is available](https://github.com/ToughkidDev/mglOcm).
 Includes documentation and code.
+
+Documentation for 2.3b is available in OCM-PLD msxtools:
+
+    msxtools\mglunch\mglocme.txt
+    msxtools\mglunch\mglunche.txt
 
 Optional parameters:
 
@@ -209,7 +230,7 @@ Optional parameters:
 	- /d = back to DOS after loading
 
 #### ROMLOAD
-[ROMLOAD is created by TNI](http://www.tni.nl/products/romload.html).
+[ROMLOAD is created by TNI](http://www.tni.nl/products/romload.html) (⚠ not available as secure HTTPS!).
 The latest version, 1.99w, is part of the SD-BIOS utilities.
 
 Requires ESE-MegaSCC+; ESE-MegaRAM is not supported. Easiest is to use `SLOTMODE /1` or `SLOTMODE /2`.
@@ -266,7 +287,7 @@ This can be used for, e.g.:
 * [Salamander Enhanced](https://www.file-hunter.com/MSX/?id=salamander-enhanced) (with SCC voice set)
 * Game Master 1 or 2 (most games require Game Master in slot 1!)
 
-[BiFi has compiled a list of working combinations](http://bifi.msxnet.org/msxnet/konami/combinations.html).
+[BiFi has compiled a list of working combinations](http://bifi.msxnet.org/msxnet/konami/combinations.html) (⚠ not available as secure HTTPS!).
 
 
 ### How to run disk images
@@ -275,6 +296,8 @@ This can be used for, e.g.:
 Works out of the box.
 Even for concatenated multidisk images.
 Uses SofaRunIt, which is based on RunIt.
+
+If you experience issues using SofaRun, you may need to increase the loading delay from the game settings.
 
 To switch disk for multidisk images, use the following controls.
 Note that these must be pressed _during disk access_
@@ -318,11 +341,112 @@ EMUFILE SET MY_APP                     # enable the image, and resets the MSX to
 ```
 
 #### With EP-BIOS, or SD-BIOS with MegaSDHC
-Use RunIt, which is part of OCM-PLD msxtools.
+##### RunIt
+One option is to use RunIt, which is part of OCM-PLD msxtools.
 
 Example: `RUNIT 512x5125.DSK`
 
-Note: I could not get this to work.
+Uses `EMUDSK.ROM` and optionally `ADAPT.COM`.
+
+See the following documentation for how to start specific games:
+
+    msxtools\runit\runit.nfo
+    msxtools\runit\games.txt
+    msxtools\runit\runit.txt
+    msxtools\runit\readme.txt
+
+##### Mega-SCSI tools
+Another option is to use Mega-SCSI tools `ESET.COM` and `EP.COM`.
+
+Note: they are not fully compatible with MegaSDHC.
+
+Japanese-to-English translation attempts for both tools:
+* [ESET.COM](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/eset.man.txt)
+* [EP.COM](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/ep.doc.txt)
+
+For more information, see [MRC](https://www.msx.org/forum/msx-talk/software-and-gaming/epcom-runitcom-and-fdecom-documentation
+).
+
+There are 3 ways to mount a .DSK file:
+
+**A.** use `EP.COM` directly:
+`EP IMAGE.DSK /B /R`
+
+If that doesn't work, try by adding option `/D`.
+
+Syntax:
+```
+EP filename.ext d: [/F][/W]
+or
+EP filename.ext [/B|/Bx][/D][/R][/W]
+```
+
+Wildcards are allowed, to load multiple disk images.
+Note that files will be loaded in the order they are found on disk, which might not be sequential!
+
+All options:
+```
+d  : drive letter to assign (A:~H:)
+/F : force allocation of partitions that are already assigned
+/W : write-protect the drive
+/B : start the software, i.e., boot
+/Bx: number of disks to boot from (0~Fh)
+/D : initialize, then set ("destroy") the extended partition table
+/R : reset after loading
+```
+
+For multidisk games, `SPLITIT.COM` (included in OCM-SDBIOS Pack tools and OCM-PLD msxtools) might come in handy.
+Whereas SofaRun expects one concatenated image for all disks combined, EP expects one file per disk image.
+```
+SPLITIT [/Dn]|[/L] [D:][PATH]FILENAME.EXT
+    -Dn extract disk nummer from image
+      n = 0 to 9
+     /L extract last disk from image 
+
+EP IMAGE*.DSK /B/D/R
+```
+
+To select a disk image:
+* hold KANA (F7 on MSX++) until the CAPS LED flashes
+  * hold KANA during boot in case the images where not ordered sequentially
+  * ⚠ KANA is only checked when the disk is being accessed by the application, just like SofaRun.
+    So you can't change disks whenever.
+* press 0, 1, .., 9 to select disk image 1 through 10
+  * On the numeric keypad, '0123456789.,+-*/' corresponds to disks 0 through 15
+
+EP will "eject" the floppy by pushing GRAPH + INS during boot - 
+but that is only useful when doing a soft boot; the OCM reset button will wipe the VFD settings as well.
+
+
+**B.** when using `EP.COM` directly ends in a black screen (for programs that expect 2 drives):
+1. run `ESET.COM` to connect drive B:, as follows:
+   * [E]ASY setup
+   * [C]onnect drive
+   * [N]umber of drives
+   * enter '2' for two drives (A: and B:) -
+     observe the following output: (B: has now been added; ignore the '-- error')
+     ```
+     A: ID0 -- error
+     B: ID1 -- error
+        ID2 -- error
+     (etc)
+     ```
+   * [S]etup
+   * press 'y' to confirm the choice for 2 drives
+   * press ESC
+   * [Q]uit
+2. `GETRESET` 
+   * after boot you'll notice drive B is known (`B:` works; `C:` fails with `*** Invalid drive`) 
+     but has no data (`DIR B:` fails with `*** Invalid drive`)
+3. insert .DSK with `EP.COM`
+   * `EP IMAGE.DSK B:` will now work, but you'll probably want to run
+     `EP IMAGE.DSK /B /R` which will boot the program with 2 drives recognized
+   
+**C.** last resort
+1. create and boot into an SDBIOS with two drives with Disk-ROM choice _"MegaSDHC FAT16X Double SD-slot"_
+2. mount .DSK like in **A.**
+
+Note that this last alternative is incompatible with games that require CTRL, i.e., a single drive (to conserve memory), on boot.
 
 
 ### How to save RTC data
