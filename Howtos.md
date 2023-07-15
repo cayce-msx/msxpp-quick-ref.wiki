@@ -533,6 +533,12 @@ JoyMIDI is also described by Henrik Gilvad (1992) in [the archive of the Dutch M
 It mentions the same resistors as the Arduino project, and suggests an optional Zener diode.
 There is [FAC SoundTracker 2 driver software & code available in the Hans Otten archive](https://download.file-hunter.com/Technical/Hans%20Otten/joymidi.pma).
 
+Another project called [Tada MIDI](https://www.msx.org/forum/msx-talk/hardware/msx-tada-midi-cable) uses the MSX Centronics printer port.
+Schematics are published in MSX-FAN magazine Oct-1994.
+It uses the same resistors and DIN5 pins, except MIDI pin-2 (GND) - that isn't connected.
+Note that Tada MIDI and JoyMIDI aren't compatible, since one uses the printer port and the other a joystick port.
+So different software is required - although MIDRY supports both.
+
 Final note: [this youtube video called "MSX Arduino MIDI test (Midry)"](https://www.youtube.com/watch?v=1lSlJkKy56s)
 is captioned: "Playing a MIDI file on MSX (SX1-mini+) running Midry [..]" - which initially led me to think it's showing how to set up MIDI on MSX++.
 But the rest of the caption reads: "[..] using an Arduino Mega and a MIDI shield attached through the cartridge port, MIDI out to Edirol SD-20 sound module."

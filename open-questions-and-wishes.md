@@ -66,4 +66,4 @@ BIOS ROMs:
 Tools:
 * set audio volume (master + separate devices)
 * update [PARSET by Nestor Soriano aka Konamiman](https://www.konamiman.com/msx/megascsi/psetlist.lzh) to be compatible with MegaSDHC<br/>
-  (for selecting other partitions then the first, using MegaSDHC)
+  (for selecting other partitions than the first, using MegaSDHC)

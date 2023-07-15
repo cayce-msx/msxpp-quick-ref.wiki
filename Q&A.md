@@ -197,14 +197,14 @@
   (source: 8bits4ever)<br/>
   BTW: I was not able to confirm this. I hear nothing at all...
 * Q: **What cable to use for VGA-to-SCART-plus-mono-audio?**<br/>
-  A: 8bits4ever recommends RetroCables' "Cable RGB-SCART Zemmix Neo".
-  which comes with a white RCA mono audio connector.
+  A: 8bits4ever recommends [RetroCables' "Cable RGB-SCART Zemmix Neo"](https://retrocables.es/en/msx/242-13-cable-rgb-scart-zemmix-neo.html#/14-activacion-usb)
+  which comes with a white RCA (cinch) mono audio connector.
   It must be externally powered; can be either a 9V battery or (5V) USB.
   See also [this discussion on MRC](https://www.msx.org/forum/msx-talk/hardware/zemmix-too-dimmed-with-rgb-scart-cable).
-  In total, I paid EUR 25,99 for the 5V USB variant.
   The audio doesn't work for me - but that might be specific to my SX1 rev6.5?
   Video looks slightly better, even on my LCD - with VGA, some vertical lines are wider than others.
-  That problem is not there on the same monitor with SCART.
+  That problem is not there on the same monitor with this SCART cable.
+  A CRT monitor is recommended for the best results.
 * Q: **How are the 3.5mm TRRS audio jack wires connected?**<br/>
   A: depending on audio mode:
     * mono (default; `SETAUDIO.COM /m`): both left & right output internal & cartridge slot 1+2 sounds

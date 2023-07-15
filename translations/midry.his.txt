@@ -1,0 +1,68 @@
+=============================================================================
+    MIDI Player for MSX2/2+/turboR     ＭＩＤＲＹ   Version 1.06
+      Version History (MIDRY.HIS)      Copyright(c)1997 Ikatama
+=============================================================================
+
+Date      Version / What's changed
+-----------------------------------------------------------------------------
+95/01/10  1.00
+        ・Initial version
+
+95/01/31  1.01
+        ・ Performed normally when tempo events and time signature events are on page boundaries
+        ・ Fixed a bug that could not be played.
+        ・ Added /MP option to switch SC-88 maps before playing.
+        ・ Continuous playback by file list can be officially performed. This Changed the option judgment process accordingly.
+        ・ 2 When replacing a disk in a drive simulation, the disc Fixed a bug that prevented processing when a code error occurred.
+        ・ MSX turboR and MSX-MIDI support are described in the document.
+        ・ Organized the hardware-dependent part of MIDI output processing.
+
+95/04/10  1.02
+        ・Can handle null-terminated titles in SNG files. Correction of sea urchin (the work area is destroyed and subsequent processing cannot be performed normally. There was such a thing).
+        ・Changed the title search process for standard MIDI files. Search for 0 Until a delta time other than the one occurs (for format 1, the most First track only).
+        ・RCP files also have rhythm track channels Changed to be.
+        ・The number of repeated performances and random performance switches can be changed by key operation after activation.
+        ・Added display of total volume. Along with this, the performance screen display has been slightly changed.
+        ・Add the /ZD option to change the Roland exclusive device ID to 17.
+        ・Added /DR option to prohibit the transmission of exclusive for sound source initialization in data.
+        ・Added file mode. Details omitted.
+        ・Start, stop, continue, and timing clocks are now output. Along with this, the VDP interrupt processing was changed and the performance start process was synchronized.
+        ・Changed the initial tempo and time signature from being set immediately after the start of the performance to setting them before the start of the performance (except for standard MIDI files and music-based data files).
+        ・The default extension of standard MIDI files is .SMF.
+        ・The file size of the document was about to exceed 64 Kbytes, so we split the file.
+
+95/05/27  1.03
+        ・Fixed a bug that the list display became strange when the number of files on the file screen approached 255.
+        ・Fixed a bug that when performing continuously, if you enter the "[", "]" key during the period from the end of loading the data file to the start of the performance, the next data file will be processed while playing.
+        ・In the V2.5F RCP file, there were files with data for only 18 tracks even though the number of tracks recorded in the header part was 36, so such a file was corrected so that it did not cause an error when reading.
+        ・Fixed a problem where garbage characters appeared in the title of the performance screen.
+        ・Removed some of the code that had been put in for testing.
+        ・Fixed a time when the timing clock message was misaligned (only desk debugging, not actual testing).
+        ・The /RS option can be included in the file list.
+        ・After playing with the /MP option, I switched to SC-88MAP instead of leaving it there.
+        ・Added RETURN key handling when changing drives on the file screen.
+        ・SC-88 maps can now be switched on the file screen.
+
+96/01/14  1.04
+        ・Mapper segments obtained when the player exits are now explicitly released.
+        ・The output destination can be specified when there are two MSX-MIDI systems (however, the operation of the external port has not been verified).
+        ・Provisional support for 2-port output (32-part performance). This has resulted in significant changes in performance processing and hardware-dependent processing.
+            In older versions, there was a bug that ran out of control when trying to output MIDI data from the printer port, but this version was fine.
+        ・Fixed to eliminate the display error of the velocity meter.
+        ・The performance data file name is now displayed on the performance screen.
+        ・Horrible increase in TPA requirements.
+
+96/03/10  1.04a
+        ・Fixed a bug in data output processing for MIDI interface 2.
+        ・MIDI Interface 2 and MPU-401 support were documented.
+
+97/01/17  1.05
+        ・SC-88ProMAP was added to the /MP option and tone map switching on the file screen.
+        ・The interpretation of the /MP option has been slightly modified to follow the startup option if not specified in the file list.
+        ・Changed the /MP option to switch maps on the file screen for all 32 parts.
+        ・The system mode set was added to messages that prohibit output with the /DR option.
+
+97/03/28  1.06
+        ・When supporting 2-port output (32-part performance), there was a bug that μPack could not be initialized.
+        ・Fixed a bug that MSX turboR switched to boot-time CPU mode but did not return to the original CPU when exiting.
+        ・When switching the CPU mode in MSX turboR, the state is now reflected in the indicator.
