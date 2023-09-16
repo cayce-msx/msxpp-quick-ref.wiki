@@ -58,7 +58,7 @@ Key customization can be changed with ESET.COM.
 □ usage example (beware of long sentences!)
 
 Using YS2 as an example of playing with MO, I will explain how to use the virtual FD.
-Please remove the protection with a copy tool filer etc. in advance.
+Please remove the protection with a copy tool file etc. in advance.
 
 The virtual floppy disk exchange key is [KANA] and the virtual floppy disk release key is [GRPH] + [INS].
 Suppose G:FDD, F:MO drive.
