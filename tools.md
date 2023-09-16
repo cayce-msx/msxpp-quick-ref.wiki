@@ -40,7 +40,8 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `MGLOCM.COM`: (see OCM-PLD msxtools) MGLunch MegaRAM loader for MSX++ (v2.3b)
 * `MGSAVE.COM`: ESE utils - MegaROM to File convert tool
 * `MIDPLAY.BAT`: (see OCM-PLD msxtools) play a MIDI file through joystick port 2 using `MIDRY.COM /i5 %1`
-* `MIDRY.COM`: (see OCM-PLD msxtools) MIDI player - unfortunately all documentation is in Japanese, and [hardly any information on the internet](https://www.msx.org/wiki/MIDI_Players)
+* `MIDRY.COM`: (see OCM-PLD msxtools) MIDI player - unfortunately all documentation is in Japanese, and [hardly any information on the internet](https://www.msx.org/wiki/MIDI_Players).
+  See [the howto](Howtos#how-to-use-midi-out) for a translation attempt.
 * `MORE.COM`: Displays output per screen. Type `HELP MORE` for usage information.
 * `MPCM.COM`: (see OCM-PLD msxtools) PCM wave sound player. Unfortunately all documentation is in Japanese. (v1.07)
   See [OCM-PLD msxtools](#ocm-pld-msxtools) for an example, and question 'Does MSX++ support PCM output?' in the [Q&A](Q&A).

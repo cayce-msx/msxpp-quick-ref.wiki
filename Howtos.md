@@ -364,6 +364,10 @@ Japanese-to-English translation attempts for both tools:
 * [ESET.COM](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/eset.man.txt)
 * [EP.COM](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/ep.doc.txt)
 
+Two additional documents, translated:
+* [ESE-utils metadata](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/eset.hed.txt)
+* [ESE MEGA-SCSI Setup Tools manual](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/eseutils-readme.txt)
+
 For more information, see [MRC](https://www.msx.org/forum/msx-talk/software-and-gaming/epcom-runitcom-and-fdecom-documentation
 ).
 
@@ -522,6 +526,11 @@ Cable wiring:
 The [`MIDRY` tool](tools#sd-bios-pack) (1995-1997) can be used to play MIDI files: `MIDRY.COM /i5 <file>.MID`.
 Unfortunately, this tool is not widely described on the internet.
 The accompanying manual is all in Japanese.
+
+A Japanese-to-English translation attempt:
+* [MIDRY v1.06 short manual](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/midry106.1st.txt)
+* [MIDRY v1.06 documentation](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/midry106.doc.txt)
+* [MIDRY v1.06 history/changelog](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/midry.his.txt)
 
 The above joystick-to-MIDI-cable setup is described on MRC as [JoyMIDI](https://www.msx.org/wiki/Category:MIDI).
 It is not specific to MSX++; it works on any MSX.
