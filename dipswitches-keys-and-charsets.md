@@ -14,7 +14,7 @@ All but RAM mapper size & microSD can be changed at runtime using keyboard.
 |          |                  |                  | **ON / OFF**  |            | **VGA Mode for LED TV/display**: 31kHz 50Hz+60Hz progressive (square pixels @60Hz)                     |
 |          |                  |                  | ON / ON       |            | VGA+ (CRT, legacy, hardware scanlines on Zemmix Neo): 31kHz 50Hz+60Hz progressive                      |
 | 4        | 5                | Cartridge Slot-1 | **OFF**       | Shft-F12   | **Slot-1** (default)                                                                                   |
-|          |                  |                  | ON            |            | ESE-MegaSCC+ 1024kB (shared with 2nd half of ESE-MegaSCC+ Slot-2?? TODO pending question)              | 
+|          |                  |                  | ON            |            | ESE-MegaSCC+ 1024kB (shared with 2nd half of ESE-MegaSCC+/RAM Slot-2, when in 2048kB mode)             | 
 | 5 / 6    | 3/4              | Cartridge Slot-2 | **OFF / OFF** | Shft-ScrLk | **Slot-2** (default)                                                                                   |
 |          |                  |                  | OFF / ON      |            | ESE-MegaRAM ASCII-8K 1024kB                                                                            |
 |          |                  |                  | ON / OFF      |            | ESE-MegaSCC+ 2048kB                                                                                    |
@@ -243,7 +243,7 @@ The JP matrix row 0, bit 6 reads '&' so that is what you need to type (using SHI
 * `KEYBOARD.COM`: **Japanese (turns physical keyboard into 'positional system')**
 * Physical keyboard: USB US-International QWERTY Ansi104
 
-The results resemble [the keymap published by KdL](https://github.com/gnogni/ocm-pld-dev/blob/master/docs/ocm%20western%20keymap.pdf) -
+The results resemble [the keymap published by KdL](https://raw.githubusercontent.com/gnogni/ocm-pld-dev/master/docs/ocm%20western%20keymap.pdf) -
 the difference being (probably) in the use of Ansi104 vs. ISO105 keyboard.
 
 | Character wanted on screen     | Key(s) to press     | Remark                                   |
@@ -293,8 +293,8 @@ Unexpected aside: SELECT (and thus \` in this mode, with or without SHIFT) clear
 (`COMMAND-2.44-TNI/history.txt` mentions a few line editing key combos, but not this one)
 
 Looking at an NMS8250 keyboard, there is a more physical explanation:
-The \`~-key is located at the same place where US-International has the \&#x7c;-key.
-And where the \&#x7c;-key is on the NMS8250 keyboard (left of backspace), there is _no key at all_ on a US-International keyboard.
+The \`~-key is located at the same place where US-International has the \\&#x7c;-key.
+And where the \\&#x7c;-key is on the NMS8250 keyboard (left of backspace), there is _no key at all_ on a US-International keyboard.
 So the positional system works perfectly - a bit too perfect!
 
 So you have either no ) or no \ and |. Pick your poison...

@@ -24,8 +24,8 @@ Please tell me if you have more info about these questions!
   A: ?? Pending question at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-how-to-enter-either-or-characters-using-fn-mod-western-layout)
 * Q: **Why does dip-sw user manual, switch 4/slot-1 mention "Memo: the CMT toggle is [Scroll Lock] key (disabled by default)"?**<br/>
   A: ?? Pending question at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-possible-copy-paste-mishap-in-dip-sw-user-manual)
-* Q: **How is the 32MiB SRAM used/mapped?**<br/>
-  A: ?? Pending question at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-how-is-the-32mib-sram-usedmapped)
+* Q: **Re. 32MiB SDRAM mapping: What's the difference between ESE-RAM (which coincides with SDBIOS memory space) and "RAMDISK(unused)", and how to enable?**<br/>
+  A: ?? `history.txt` just says _"deliberately avoided the addition of less-used new components (ESE-RAMdisk [..]"_
 * Q: **Would it be possible/desirable to have machine definitions in openMSX for OneChipMSX, SX1Mini+, SX2, etc?**<br/>
   A: Discussed at [MRC](https://www.msx.org/forum/msx-talk/openmsx/emulating-zemmix-neo-with-openmsx) - not likely
 * Q: **What is required to gain full Turbo-R compatibility?**<br/>

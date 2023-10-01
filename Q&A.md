@@ -45,6 +45,11 @@
   * 3: SX-2
   * 4: SM-X Mini/SMX-HB
   * 5: Altera DE0/DE1 ("DE0CV")
+* Q: **Is there information about the original OneChipMSX, and its prototype, the ESE MSX3?**<br/>
+  A: Yes, check out, e.g.:
+  * http://msxbanzai.tni.nl/computers/ese3.html (plaintext HTTP only!)
+  * https://www-hat-hi--ho-ne-jp.translate.goog/tujikawa/esepld/index.html?_x_tr_sch=http&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en-US&_x_tr_pto=wapp
+  * http://www.msx.d4e.co.jp/1chipmsx.html (plaintext HTTP only! Also, Google translate seems to have issues translating?)
 * Q: **What does the SX2 add compared to SX1?**<br/>
   A: SX2 adds a DC power connector, autofire, OPL/YM3526,OPL2/YM3812,OPL3/YMF262, PS/2 mouse port,
   separate 3.5mm TRS jack tape connector and 3rd "cartridge slot" IDC connector.
@@ -402,21 +407,21 @@
   A: Default, 2MiB in slot 3-0.<br/>
      Set dipswitch 7 to ON before booting to get 4MiB RAM - the maximum that fits in an MSX memory mapper; 256 pages of 16KiB.
      It can also be enabled after a soft reset.<br/>
-     Note: TurboR with 4MiB only works with Nextor; not MegaSDHC. This might be the reason that 4MiB is not the default (?)<br/>
+     Note: TurboR with 4MiB only works with Nextor; not MegaSDHC. This might be the reason that 4MiB is not the default.<br/>
      * Since OCM-PLD 3.9.1, it is possible to enable a 4MiB "Extra-Mapper" which will appear in slot 0-1.
-       This requires a certain minimum amount of SDRAM.
-       The documentation mentions two amounts: 8MiB (`switched io ports revision 11.pdf`) and 16MiB (OCM-PLD Pack v3.9.1 `history.txt`).
-       So that's inconclusive.
-       I also don't know which machines have what amount of SDRAM.
+       This requires minimum 16MiB of SDRAM.
+       I don't know which machines have what amount of SDRAM.
        At least OneChipMSX, SX1 and SX-1mini+ all have 32MiB.
        The SDRAM size can be read from Dynamic Port 4B bit3+4 (when `INP(&H44)` returns 0) -
        0=8MiB, 1=16MiB, 2=32MiB.<br/>
-       Note: When Extra-Mapper 4096kB is enabled, some software crashes, e.g., Micro Music v3.1.<br/>
-     * Use the following commands to select a different RAM size:
+       Not all of that SDRAM is accessible to your MSX; see [MSX++ SD-RAM layout](slot-layout.md#msx-sdram-layout) for more information.<br/>
+     * Note: When Extra-Mapper 4096kB is enabled, some software crashes, e.g., Micro Music v3.1.<br/>
+     * Use the following commands to select a different RAM size available inside your MSX:
        * `SETSMART -56FC` or `GETRESET /2`: 2048KiB
        * `SETSMART -56FE` or `GETRESET /4`: 4096KiB
-       * `SETSMART -57FC` or `GETRESET /6`: 2048+4096KiB = 6MiB (OCM-PLD 3.9.1+ and SRAM>8/16MiB)
-       * `SETSMART -57FE` or `GETRESET /8`: 4096+4096KiB = 8MiB (OCM-PLD 3.9.1+ and SRAM>8/16MiB)
+       * `SETSMART -57FC` or `GETRESET /6`: 2048+4096KiB = 6MiB (OCM-PLD 3.9.1+ and SDRAM>16MiB)
+       * `SETSMART -57FE` or `GETRESET /8`: 4096+4096KiB = 8MiB (OCM-PLD 3.9.1+ and SDRAM>16MiB)
+     * Be aware that you need special software, like `MEMMAN`, to use all that memory, divided over two mappers.
 * Q: **Any reason the VRAM isn't extended to 192KiB?**<br/>
   A: First, a little explanation.<br/>
      The MSX2/2+ VDPs (V9938 & V9958) do support an additional 64KiB on top of the standard 128KiB.
@@ -427,8 +432,9 @@
      and [2](https://www.msx.org/forum/msx-talk/hardware/192kb-vram-what).
      So there is not much use to map an additional 64KiB.<br/>
      In stead, the developers of MSX++ mapped a whopping 1MiB of VRAM!
-     Using switch I/O port 0x4D, both halves of the 128KiB VRAM can be mapped to one of the 16 blocks of 64KiB each.<br/>
+     Using switch I/O port 0x4D, both halves of the 128KiB VRAM can be mapped to one of the 16 pages of 64KiB each.<br/>
      Run the BASIC program in the OCM-EXTRA Pack `samples\vram1024\vramtest.asc` for a demo.<br/>
-     `lumshock.asc` in the same location shows how to use this for smooth 16-frame full page animation in SCREEN 12.
+     `lumshock.asc` in the same location shows how to use this for smooth 16-frame full page animation in SCREEN 12.<br/>
+     Note that any software using this would _only_ run correctly on an MSX++; not even the openMSX emulator supports this.
 * Q: **Where to find more detailed information?**<br/>
   A: Check OCM-PLD Pack `history.txt` or one of the many other textfiles in the Packs.

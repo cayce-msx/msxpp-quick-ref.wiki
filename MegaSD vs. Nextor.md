@@ -19,9 +19,14 @@ A few notes about using MegaSD vs. Nextor:
 * The MegaSD kernel can boot with one (A:) or two (A: and B:) drives.
   * one is the default
   * drive B: can be [added dynamically using `ESET.com`](Howtos#mega-scsi-tools)
-  * or it can be hardwired into SD-BIOS using Disk-ROM choice _"MegaSDHC FAT16X Double SD-slot"_<br/>
-    (that option got me puzzled. 
-    It seems it has nothing to do with a 'Double SD-slot' or anything, but rather with two MSX drives at boot - A: and B:. 
-    And even in this mode, just a single partition is mapped to drive A:. 
-    Drive B: is empty unless `EP.COM` is used to map a floppy disk image into it.
-    Mapping an SD-card partition onto drive B: seems unsupported - use Nextor if you need to access multiple partitions.)
+  * or it can be hardwired into SD-BIOS using Disk-ROM choice _"MegaSDHC FAT16X Double SD-slot"_
+    * for OCM/MSX++, that has nothing to do with a 'Double SD-slot', as in: 2 SD-card slots, 
+    but rather with two MSX drives enabled at boot - `A:` and `B:`. 
+    Even in this mode, just a single SD-card partition is mapped to drive A:.
+    * However, it seems the ['grandfather' of the MegaSD](https://www-hat-hi--ho-ne-jp.translate.goog/tujikawa/megasd/?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en-US&_x_tr_pto=wapp&_x_tr_sch=http)
+      ([original site, HTTP-only](http://www.hat.hi-ho.ne.jp/tujikawa/megasd/)) 
+      \- which is a cartridge by ESE Artists' Factory from 2007 for use on a real MSX - _does_ support two SD-cards!
+      The **source code** for MegaSD, which is an adaptation of ESE Artists' Factory's [Mega-SCSI](http://www.hat.hi-ho.ne.jp/tujikawa/ese/megascsi.html) from 1995, 
+      seems to have been lost, so support for two physical SD cards is still there.
+  * Either way (dynamic or hardwired), drive B: is inaccessible unless `EP.COM` is used to map a floppy disk image into it.
+  * Mapping an SD-card partition onto drive B: is not supported by MegaSD - use Nextor if you need to access multiple partitions.

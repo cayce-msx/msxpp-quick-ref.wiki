@@ -38,7 +38,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `MC.COM`: (see OCM-PLD msxtools) [MSX Commander](https://www.msx.org/wiki/MSX_Commander), 'feels' like Norton Commander, Midnight Commander, etc. (v1.1.05)
 * `MGLOAD.COM`: ESE utils - MegaROM loader for MegaRAM/MegaSCC+
 * `MGLOCM.COM`: (see OCM-PLD msxtools) MGLunch MegaRAM loader for MSX++ (v2.3b)
-* `MGSAVE.COM`: ESE utils - MegaROM to File convert tool
+* `MGSAVE.COM`: ESE utils - MegaROM to File convert tool - creates a ROM image from a real cartridge.
 * `MIDPLAY.BAT`: (see OCM-PLD msxtools) play a MIDI file through joystick port 2 using `MIDRY.COM /i5 %1`
 * `MIDRY.COM`: (see OCM-PLD msxtools) MIDI player - unfortunately all documentation is in Japanese, and [hardly any information on the internet](https://www.msx.org/wiki/MIDI_Players).
   See [the howto](Howtos#how-to-use-midi-out) for a translation attempt.

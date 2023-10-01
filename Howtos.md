@@ -45,8 +45,8 @@ Windows:
     3. MSXtR OCM-PLD v3.4 or later (Turbo-R - experimental)
     4. 512kB dummy blank file to run the EPBIOS
 6. Choose disk ROM:
-    1. MegaSDHC FAT16X Single SD-slot  (default)
-    2. MegaSDHC FAT16X Double SD-slot  (not sure what this is for??)
+    1. MegaSDHC FAT16X Single SD-slot  (default - drive `A:` maps first SD-card partition)
+    2. MegaSDHC FAT16X Double SD-slot  (drive `A:` SD-card partition, `B:` mappable using `EP.COM`)
     3. Nextor
 7. Choose main ROM:
     1. MSX2+:
@@ -371,7 +371,9 @@ Two additional documents, translated:
 For more information, see [MRC](https://www.msx.org/forum/msx-talk/software-and-gaming/epcom-runitcom-and-fdecom-documentation
 ).
 
-There are 3 ways to mount a .DSK file:
+Maximum 16 disk images can be defined for a multidisk application.
+
+There are 3 ways to mount .DSK files:
 
 **A.** use `EP.COM` directly:
 `EP IMAGE.DSK /B /R`
@@ -387,6 +389,18 @@ EP filename.ext [/B|/Bx][/D][/R][/W]
 
 Wildcards are allowed, to load multiple disk images.
 Note that files will be loaded in the order they are found on disk, which might not be sequential!
+
+In that case, invoke `EP.COM` multiple times, in the order required.
+For [example](http://msxbanzai.tni.nl/computers/ese3.html):
+
+    EP GAZZEL1.DSK /B /D    ' existing table is cleared (with /D) and the disk image is added and set as boot disk
+    EP GAZZEL2.DSK          ' disk image added to the table
+    EP GAZZEL3.DSK          ' disk image added to the table
+    EP GAZZEL4.DSK /R       ' disk image added to the table & system will reboot, with GAZZEL1.DSK as active disk
+
+Note: after each invocation, the added disk image number (0 through F) and name are printed.
+There is no way to print out the full table.
+When trying to add a 17th image, an error is printed.
 
 All options:
 ```
@@ -412,7 +426,7 @@ EP IMAGE*.DSK /B/D/R
 
 To select a disk image:
 * hold KANA (F7 on MSX++) until the CAPS LED flashes
-  * hold KANA during boot in case the images where not ordered sequentially
+  * hold KANA during boot in case the images were not ordered sequentially
   * ⚠ KANA is only checked when the disk is being accessed by the application, just like SofaRun.
     So you can't change disks whenever.
 * press 0, 1, .., 9 to select disk image 1 through 10
@@ -450,7 +464,8 @@ but that is only useful when doing a soft boot; the OCM reset button will wipe t
 1. create and boot into an SDBIOS with two drives with Disk-ROM choice _"MegaSDHC FAT16X Double SD-slot"_
 2. mount .DSK like in **A.**
 
-Note that this last alternative is incompatible with games that require CTRL, i.e., a single drive (to conserve memory), on boot.
+Note that this last alternative is incompatible with games that require CTRL held at boot to initialize a single drive (to conserve memory).
+As KdL describes it: _"the MegaSD kernel is unable to disable the B: drive by pressing CTRL key."_
 
 
 ### How to save RTC data
