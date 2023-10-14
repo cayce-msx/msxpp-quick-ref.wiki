@@ -20,8 +20,8 @@ This is how SD-BIOS blocks map to the MSX++:<br/>
 3-1 (0000h)   16kB  MSX2PEXT.ROM* / MSXTREXT.ROM                  block  13
 3-1 (4000h)   32kB  MSXKANJI.ROM*                                 blocks 14-15
 0-3 (4000h)   16kB  FREE16KB.ROM* / MSXTROPT.ROM / ESP8266 .ROM   block  16
-I/O          128kB  JIS1    .ROM*                                 blocks 17-24
-I/O          128kB  JIS2    .ROM*                        (512kB)  blocks 25-32
+I/O D8-D9    128kB  JIS1    .ROM*                                 blocks 17-24
+I/O DA-DB    128kB  JIS2    .ROM*                        (512kB)  blocks 25-32
 ```
 
 A * marks ROMs included in EP-BIOS.
@@ -44,10 +44,18 @@ EP-BIOS is the same, except the ESP8266 Wi-Fi ROM; that's not present.
 
 Since OCM-PLD 3.9.1, it is possible to enable a 4MiB "Extra-Mapper" which will appear in slot 0-1.
 
-Note that slot 0 can instead be set to unexpanded using `SETSMART -F9` since OCM-PLD v3.5.
+Interestingly, the ASCII 8K ROM mapper in slot 3-2 (for MegaSD / Nextor) is not 16 pages (128KiB) but 128 pages wide,
+giving read access to 1MiB, which comprises the whole BIOS (512KiB),
+and after that the (unused) RAMDISK incl. 3KiB IPL-ROM (together also 512KiB).
+This isn't useful for anything - just fun to know.
+
+#### C-BIOS
+Slot 0 can be set to **unexpanded** using `SETSMART -F9` since OCM-PLD v3.5.
 This will be effective after reboot.
-It makes the Wi-Fi ROM inaccessible; Kanji is replaced by FM, i.e., MSX-MUSIC.
+It makes the Wi-Fi ROM inaccessible; Kanji is replaced by FM-PAC, i.e., MSX-MUSIC, in slot 3-1.
 Can be useful to run some old games.
+
+With this feature, it's possible to run [C-BIOS](https://cbios.sourceforge.net/).
 
 C-BIOS layout:
 ```
@@ -61,6 +69,9 @@ pg   0      1   2   3-0  3-1  3-2 3-3
 mapper             |2MiB|    |A8 |   |   
                    |128p|    |16p|   |   
 ```
+
+Slot 0 page 2 says '(logo)' as C-BIOS expects it there, but this isn't mapped by OCM-PLD. 
+C-BIOS will boot just fine, although without a logo.
 
 ### MSX++ SDRAM layout
 Source: OCM-PLD Pack v3.9.1
