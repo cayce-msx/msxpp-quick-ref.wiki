@@ -26,7 +26,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `FIRMINFO.COM`: (see OCM-EXTRA Pack utils) show the OCM-PLD firmware version (OCM-EXTRA Pack `samples\firminfo.asc` shows 2 extra pieces of information)
 * `GETRESET.COM`: (see OCM-EXTRA Pack utils) without parameters, performs a warm reset. Can also lock reset button (!), cold reset or warm reset to 2, 4, 6 or 8MiB RAM.
 * `HOTKEY.COM`: show/edit hotkey related to `ROMLOAD.COM`
-* `KEYBOARD.COM`: (see OCM-EXTRA Pack utils) show or change keyboard layout: Japanese-106 keys or International-101 keys ("Non-Japanese")
+* `KEYBOARD.COM`: (see OCM-EXTRA Pack utils) show or change keyboard layout: Japanese-106 keys (`/J`) or International-102/105 keys (`/N`: "Non-Japanese")
 * `KMODE.COM`: (re)set [Kanji text mode](https://www.msx.org/wiki/KMODE)
 * `KONAMICC.BAT`: [load 2 KONAMI \[C\]artridges in \[C\]ombination](Howtos#how-to-load-2-konami-roms), i.e., load one into slot 1 and another into 2, using `ROMLOAD`.
 * `LDIR.COM`: (Nextor only) show long filenames, i.e., files and directories with name longer than 8.3 characters

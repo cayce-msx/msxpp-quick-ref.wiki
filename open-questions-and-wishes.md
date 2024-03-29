@@ -20,8 +20,6 @@ Please tell me if you have more info about these questions!
      didn't result in an answer
 * Q: **Why is 2MiB RAM the default (or even selectable at all; why not 4MiB always)?**<br/>
   A: Might be related to MegaSDHC & Turbo-R?? Or more incompatibility reasons?
-* Q: **How to enter ) or \\ & | using Western keymap?**<br/>
-  A: ?? Pending question at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-how-to-enter-either-or-characters-using-fn-mod-western-layout)
 * Q: **Why does dip-sw user manual, switch 4/slot-1 mention "Memo: the CMT toggle is [Scroll Lock] key (disabled by default)"?**<br/>
   A: ?? Pending question at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-possible-copy-paste-mishap-in-dip-sw-user-manual)
 * Q: **Re. 32MiB SDRAM mapping: What's the difference between ESE-RAM (which coincides with SDBIOS memory space) and "RAMDISK(unused)", and how to enable?**<br/>

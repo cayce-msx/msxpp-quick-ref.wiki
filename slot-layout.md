@@ -44,14 +44,15 @@ EP-BIOS is the same, except the ESP8266 Wi-Fi ROM; that's not present.
 
 Since OCM-PLD 3.9.1, it is possible to enable a 4MiB "Extra-Mapper" which will appear in slot 0-1.
 
-Interestingly, the ASCII 8K ROM mapper in slot 3-2 (for MegaSD / Nextor) is not 16 pages (128KiB) but 128 pages wide,
-giving read access to 1MiB, which comprises the whole BIOS (512KiB),
-and after that the (unused) RAMDISK incl. 3KiB IPL-ROM (together also 512KiB).
+Interestingly, the ASCII 8K ROM mapper in slot 3-2 (for MegaSD / Nextor) is not 16 pages (128KiB) but 64 pages wide,
+giving read access to the whole BIOS (512KiB).
+Based on the OCM-PLD firmware code, I expected pages 64-127 to show the (unused) RAMDISK incl. 3KiB IPL-ROM (together also 512KiB), but that doesn't seem to be true.
 This isn't useful for anything - just fun to know.
 
 #### C-BIOS
-Slot 0 can be set to **unexpanded** using `SETSMART -F9` since OCM-PLD v3.5.
+Slot 0 can be set to **unexpanded** ('Primary mode') using `SETSMART -F9` since OCM-PLD v3.5.
 This will be effective after reboot.
+Or press right-ALT during boot (since OCM-PLD v3.9.2).
 It makes the Wi-Fi ROM inaccessible; Kanji is replaced by FM-PAC, i.e., MSX-MUSIC, in slot 3-1.
 Can be useful to run some old games.
 
