@@ -170,9 +170,10 @@ starting the first one it finds.
 
 
 ### How to upgrade Nextor inside SD-BIOS
-Note: SD-BIOS Pack 3.9.1 comes with Nextor 2.1.1.
+SD-BIOS Pack 3.9.1 comes with Nextor 2.1.1.
+This quickref is updated to 2.1.2 (Dec 1, 2023).
 
-Didn't try this yet, but should be possible in principle, by following these steps:
+Follow these steps:
 1. [download Nextor release](https://github.com/Konamiman/Nextor/releases) - you'll need
    `Nextor-x.y.z.OCM.ROM` and `NEXTOR.SYS`.
    Note: only changed files are released, so you might have to scroll a bit to find the latest of each.
