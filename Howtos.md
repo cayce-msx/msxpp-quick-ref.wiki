@@ -188,6 +188,17 @@ Works out of the box.
 
 If you experience issues using SofaRun, you may need to increase the loading delay from the game settings.
 
+SofaRun has a few settings specific to OneChipMSX-compatible devices.
+Open the Settings menu. Under 'OCM' you're able to set:
+* CPU speed: 3.58 (standard) up to 8.06MHz (turbo)
+* VDP speed: normal or fast
+* keyboard layout: Japanese or non-Japanese
+* slot 1 mode: external or SCC
+* slot 2 mode: external or SCC
+
+Unfortunately, it's not possible to enter generic SETSMART commands; only the ones mentioned here.
+If you, for example, want to set Turbo Pana Redirect mode or Vertical Offset, then you'll have to do that before starting SofaRun. 
+
 #### MGLOAD
 Part of the SD-BIOS utilities.
 
@@ -299,6 +310,8 @@ Even for concatenated multidisk images.
 Uses SofaRunIt, which is based on RunIt.
 
 If you experience issues using SofaRun, you may need to increase the loading delay from the game settings.
+
+See the section above on running ROMs with SofaRun for information about settings for OneChipMSX-compatible devices.
 
 To switch disk for multidisk images, use the following controls.
 Note that these must be pressed _during disk access_

@@ -32,7 +32,7 @@
   A: There is the original (blue transparent) Japanese [OneChipMSX ("OCM")](https://www.msx.org/wiki/One_Chip_MSX) (2006),
   Korean and Brazilian [Zemmix Neo](https://www.msx.org/wiki/Zemmix_Neo) (2013-2018),
   metal case [SX-1](https://www.msx.org/wiki/8bits4ever_SX-1) (2018),
-  3D printed case [SX-1 mini+](https://www.8bits4ever.net/product-page/sx-1-mini-msx2-fpga) (2020-now),
+  3D printed case [SX-1 mini+](https://www.8bits4ever.net/product-page/sx-1-mini-msx2-fpga) (2020-2023),
   transparent case [SM-X](https://www.msx.org/news/hardware/en/get-in-touch-with-the-new-smx) (2019-?),
   SM-X Mini (no longer supported by OCM-PLD)
   and the [SX|2](https://www.8bits4ever.net/product-page/sx2-msx-fpga) (2021-now).
@@ -122,7 +122,7 @@
      Put this SD-BIOS on the card, together some utils.<br/>
      DO NOT insert the μSD card, and boot your MSX++. Only after BASIC starts, insert the card.
      Type `_SYSTEM`, then `SETSMART -F8F9FD` to start C-BIOS (requires firmware 3.9.1).<br/>
-     Note: 
+     Note:
      * `F9` signals to boot with slot 0 unexpanded, which is what C-BIOS requires.
      * as I don't have firmware 3.9.1, I'm not able to test - but assume Nextor/MegaSDHC just work
      * If you want to use C-BIOS as on openMSX: insert a cartridge before turning it on, with dip switches 4-5-6 set to disable the slots;<br/>

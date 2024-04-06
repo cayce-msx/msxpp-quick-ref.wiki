@@ -24,6 +24,7 @@ Corrections are welcome!
 * [dipswitches](dipswitches-keys-and-charsets#dip-switches--status-leds)
 * [keymapping and key combos](dipswitches-keys-and-charsets#keyboard-mapping)
 * [keyboards vs. charsets](dipswitches-keys-and-charsets#keyboards-keyboards)
+* [Developing & tool usage](developing-and-tool-usage)
 * [open questions](open-questions-and-wishes#open-questions)
 * [wishes](open-questions-and-wishes#wishes)
 * limitations:

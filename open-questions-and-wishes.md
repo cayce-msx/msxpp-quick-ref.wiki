@@ -8,8 +8,6 @@ Please tell me if you have more info about these questions!
   to fetch JIS1&2 ROMs?**<br/>
   A: ?? All my attempts fail with `Open err:Open err:Open err:Open err:Open err:etc`.
      Works fine in openMSX Boosted_MSX2+_JP; results in a 256KiB file `kanji.rom`.
-* Q: **Is it possible to skip loading SD-BIOS (using firmware 3.9)?**<br/>
-  A: should be 2 clicks with reset key - but has no effect.
 * Q: **What subset of Turbo-R MSX-MIDI is supported by port 0xE9 - and why doesn't `_MDR` work?**<br/>
   A: ??
 * Q: **How to access other partitions using MegaSDHC?**<br/>
@@ -22,8 +20,6 @@ Please tell me if you have more info about these questions!
   A: Might be related to MegaSDHC & Turbo-R?? Or more incompatibility reasons?
 * Q: **Why does dip-sw user manual, switch 4/slot-1 mention "Memo: the CMT toggle is [Scroll Lock] key (disabled by default)"?**<br/>
   A: ?? Pending question at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-possible-copy-paste-mishap-in-dip-sw-user-manual)
-* Q: **Re. 32MiB SDRAM mapping: What's the difference between ESE-RAM (which coincides with SDBIOS memory space) and "RAMDISK(unused)", and how to enable?**<br/>
-  A: ?? `history.txt` just says _"deliberately avoided the addition of less-used new components (ESE-RAMdisk [..]"_
 * Q: **Would it be possible/desirable to have machine definitions in openMSX for OneChipMSX, SX1Mini+, SX2, etc?**<br/>
   A: Discussed at [MRC](https://www.msx.org/forum/msx-talk/openmsx/emulating-zemmix-neo-with-openmsx) - not likely
 * Q: **What is required to gain full Turbo-R compatibility?**<br/>
@@ -40,22 +36,25 @@ Seeing all that's possible with MSX++, there's just a few things that would make
 Some might be easy to accommodate in the OCM-PLD firmware, others require additional (costly) hardware or are on the verge of being ludicrous ;)
 
 Hardware:
-* HDMI
+* HDMI, like the SM-X had
 * USB keyboard, mouse & controllers
 * USB-C power
 * [printer port](https://www.msx.org/wiki/Printer_port) support as GPIO (9 digital out, 1 digital in)
-* MIDI in/out connectors I/O-compatible with Music Module and/or MSX-MIDI
+* MIDI in/out connectors
 
 Firmware:
 * a (function) key to switch 50/60Hz
 * reset key combo, like Ctrl-Al-Del - with variants for cold, warm and hard reset
+  * solved: v3.9.2 adds [LCTRL+F12] to perform Warm Reset, and [LCTRL+SHIFT+F12] to perform Cold Reset!
 * boot key to skip SD-BIOS
 * R800 LED indicator, e.g., LEDs 8/9 ON/ON
 * 192KiB VRAM
 * mic in - we already have tape in, so should be possible...
 * [printer port](https://www.msx.org/wiki/Printer_port) as built-in [Covox/SIMPL](https://www.msx.org/wiki/SIMPL/Covox)
-* V9990 / Video9000 (that will _certainly_ not be possible on Cyclone I FPGAs)
+* V9990 / Video9000
 * Full Turbo-R support
+* support full 1MiB ESE-RAM and RAMdisk
+* MIDI in/out compatible with Music Module, FAC MIDI, MIDI Saurus and/or MSX-MIDI
 
 BIOS ROMs:
 * support other MSX key matrices, e.g., International, with DEAD/accent key and proper mapping of characters ')', '\\' and '|' for Ansi104 keyboards
@@ -65,3 +64,5 @@ Tools:
 * set audio volume (master + separate devices)
 * update [PARSET by Nestor Soriano aka Konamiman](https://www.konamiman.com/msx/megascsi/psetlist.lzh) to be compatible with MegaSDHC<br/>
   (for selecting other partitions than the first, using MegaSDHC)
+* update `RTCSAVE.COM` to support `OCM-BIOS.DAT` files stored at any sector 
+  * currently hardcoded with the assumption that it starts at the very first sector after the FAT; an assumption that no longer holds since OCM-PLD v3.9.1
