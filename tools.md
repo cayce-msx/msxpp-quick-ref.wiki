@@ -6,16 +6,26 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 
 * `CFG8266.COM`: [command line tool](https://github.com/ducasp/MSX-Development/tree/master/MSX-SM/Wi-Fi/CFG8266) to configure ESP-8266 Wi-Fi
 * `CONCLUS.COM`: verify whether the specified file uses consecutive clusters on disk - useful for `OCM-BIOS.DAT`. Only works on Nextor.
-* `CPUSPEED.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ CPU speed (tPR & tMSD modes) 3.58MHz > 5.37MHz > 8.06MHz - see also F12 key
+* `CPUSPEED.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ CPU speed (tPR & tMSD modes) 3.58MHz > 5.37MHz > 8.06MHz - see also F12 key (v1.4)
+  * param `a`: 3.58MHz
+  * param `b`:  "" with tMSD
+  * param `c`:  "" with tPR
+  * param `d`: 5.37MHz
+  * param `e`:  "" with tMSD
+  * param `0`..`7`: 3.58..8.06MHz with tMSD+tPR
+  * param `r`: restore default
+  * param `l`/`u`: (un)lock keyb toggles
+  * example: `-4l` sets the CPU speed to (approximately) 5.39MHz and locks the F12 key
 * `DELALL.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#349-delall-the-partition-quick-format-tool) to quick format a partition
 * `DEVINFO.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#343-devinfo-the-device-information-tool) for device information
 * `DRIVERS.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#342-drivers-the-driver-information-tool) for driver information
 * `DRVINFO.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#344-drvinfo-the-drive-information-tool) for drive information, e.g., mapped partitions
 * `EMUFILE.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3412-emufile-the-disk-emulation-mode-tool) for full and multidisk emulation
 * `EP.COM`: ESE utils - FD emulate table setter for [MEGA-SCSI](https://www.msx.org/wiki/ESE_MegaSCSI) (v0.10)
+* `EPTCFT.COM`: Extended Partition Type Code Fix Tool. Run without params to see usage. (v1.0 by Konamiman, 11/2023)
 * `ESET.COM`: ESE utils - MEGA-SCSI setup utility (v0.04, 1995)
 * `ESPSETUP.COM`: interactive tool to configure ESP-8266 Wi-Fi
-* `EXTCLOCK.COM`: (see OCM-EXTRA Pack utils) show or change synchronisation of external bus clock to either CPU speed (variable 3.58~8.06MHz) or fixate at 3.58MHz
+* `EXTCLOCK.COM`: (see OCM-EXTRA Pack utils) show (no params) or change synchronisation of external bus clock to either CPU speed (`/s`/`-s`; variable 3.58~8.06MHz) or fixate at 3.58MHz (`/3`/`-3`) (v1.6)
 * `EXTRAVER.BAT`: report version of 12 MSX++ tools
 * `FASTOUT.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#348-fastout-the-fast-strout-mode-tool) for fast text output
 * `FA_TIME.COM`: (see OCM-PLD msxtools) RTC SET Tool - unfortunately all documentation is in Japanese.
@@ -23,10 +33,19 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `FDCOPY.COM`: ESE utils - Sector to Sector copy tool
 * `FDLOAD.COM`: ESE utils - File to Sector convert tool
 * `FDSAVE.COM`: ESE utils - Sector to File convert tool
-* `FIRMINFO.COM`: (see OCM-EXTRA Pack utils) show the OCM-PLD firmware version (OCM-EXTRA Pack `samples\firminfo.asc` shows 2 extra pieces of information)
-* `GETRESET.COM`: (see OCM-EXTRA Pack utils) without parameters, performs a warm reset. Can also lock reset button (!), cold reset or warm reset to 2, 4, 6 or 8MiB RAM.
+* `FIRMINFO.COM`: (see OCM-EXTRA Pack utils) print OCM-PLD firmware version (OCM-EXTRA Pack `samples\firminfo.asc` shows the same as `firminfo /rt`) (1.2)
+  * with param `/r`/`-r`: also print I/O revision number
+  * with param `/t`/`-t`: also print MSX++ system type ("computer" or "compatible")
+* `GETRESET.COM`: (see OCM-EXTRA Pack utils) without parameters, performs a warm reset. Can also lock reset button (!), cold reset or warm reset to 2, 4, 6 or 8MiB RAM. (v1.3)
+  * param `/c`/`-c`: cold reset
+  * param `/w`/`-w`: warm reset
+  * param `/2`/`-2`: warm reset to 2MiB RAM mode
+  * param `/4`/`-4`: warm reset to 4MiB RAM mode
+  * param `/6`/`-6`: warm reset to 6MiB RAM mode (OCM-PLD 3.9.1+ and SDRAM>=16MiB)
+  * param `/8`/`-8`: warm reset to 8MiB RAM mode (OCM-PLD 3.9.1+ and SDRAM>=16MiB)
+  * params `l`/`u`: (un)lock reset button
 * `HOTKEY.COM`: show/edit hotkey related to `ROMLOAD.COM`
-* `KEYBOARD.COM`: (see OCM-EXTRA Pack utils) show or change keyboard layout: Japanese-106 keys (`/J`) or International-102/105 keys (`/N`: "Non-Japanese")
+* `KEYBOARD.COM`: (see OCM-EXTRA Pack utils) show (no params) or change keyboard layout: Japanese-106 keys (`/J`) or International-102/105 keys (`/N`: "Non-Japanese") (v1.4)
 * `KMODE.COM`: (re)set [Kanji text mode](https://www.msx.org/wiki/KMODE)
 * `KONAMICC.BAT`: [load 2 KONAMI \[C\]artridges in \[C\]ombination](Howtos#how-to-load-2-konami-roms), i.e., load one into slot 1 and another into 2, using `ROMLOAD`.
 * `LDIR.COM`: (Nextor only) show long filenames, i.e., files and directories with name longer than 8.3 characters
@@ -61,9 +80,17 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
     * `EMUDSK.ROM`: (see OCM-PLD msxtools) floppy disk emulation ROM loaded by `RUNIT.COM`
 * `SAVEROM.COM`: Enables you to save your (EP-/SD-)BIOS ROMs to disk, or (more useful) the BIOS of your real MSX (v1.2 2009)
 * `SDBIOS.BTM`: switch SD-BIOS version, optionally rebooting. Requires OCM-PLD firmware v3.9.1.
-* `SETAUDIO.COM`: (see OCM-EXTRA Pack utils) show or set audio to mono or pseudo-stereo. Not for volume - neither master volume nor per device.
-* `SETSMART.COM`: (see OCM-EXTRA Pack utils) send SMART commands to MSX++ for live reconfiguring. See `switched io ports revision xx.pdf` for all commands.
-* `SLOTMODE.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ cartridge slot 1/2 mode - see also [Shft-F12/Shft-ScrLck keyboard mapping](dipswitches-keys-and-charsets#keyboard-mapping)
+* `SETAUDIO.COM`: (see OCM-EXTRA Pack utils) show (no params) or set audio output to mono (`/m`/`-m`) or pseudo-stereo (`/s`/`-s`). Not for volume - neither master volume nor per device. (v1.6)
+* `SETSMART.COM`: (see OCM-EXTRA Pack utils) send SMART commands to MSX++ for live reconfiguring. See `switched io ports revision xx.pdf` for all commands. Run without params to see usage. (v1.4)
+* `SLOTMODE.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ cartridge slot 1/2 mode - see also [Shft-F12/Shft-ScrLck keyboard mapping](dipswitches-keys-and-charsets#keyboard-mapping) (v1.5)
+  * param `/0`..`/7` binary-encodes two values:
+    * b0=0: slot 1 external cartridge
+    * b0=1: slot 1 SCC-I/SCC+
+    * b2-1=0: slot 2 external cartridge
+    * b2-1=1: slot 2 SCC-I/SCC+
+    * b2-1=2: slot 2 ASCII 8k
+    * b2-1=3: slot 2 ASCII 16k
+  * param `l`/`u`: (un)lock keyboard toggles Shft-F12/Shft-ScrLck
 * `SPLITIT.COM`: (see OCM-PLD msxtools) split/extract a file into disk images (probably intended for use with `EP.COM`) (v1.0, 2009)
 * `SWAPEIDI.COM`: (see OCM-PLD msxtools) speed up batch files by disabling the interrupt used by input peripherals. No further documentation; handle with care!
 * `TED.COM`: TED v2.66d (Text Editor)
@@ -72,8 +99,8 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `TPAMEM.COM`: [show the user's memory free (TPA) for MSX-DOS commands](https://www.msx.org/wiki/TPAMEM)
 * `TYPEWW.COM`: Displays data from a file. A variant of `TYPE` that features word wrap. Type `HELP TYPEWW` for usage information.
 * `UNDEL.COM`: Recovers a previously deleted file. Type `HELP UNDEL` for usage information.
-* `VDPSPEED.COM`: (see OCM-EXTRA Pack utils) show or change VDP mode: normal or fast (MSX2+ 9958 only)
-* `VGARATIO.COM`: (see OCM-EXTRA Pack utils) tool to help you adjust your LCD to get 1:1 pixel ratio on MSX++
+* `VDPSPEED.COM`: (see OCM-EXTRA Pack utils) show (no params) or change VDP mode: normal (`/n`/`-n`) or fast (`/f`/`-f`; MSX2+ 9958 only) (v1.4)
+* `VGARATIO.COM`: (see OCM-EXTRA Pack utils) visual tool to help you adjust your LCD to get 1:1 pixel ratio on MSX++ (v1.5)
 * `VGMPLAY.COM`: (see OCM-PLD msxtools) play [VGM and VGZ](https://www.msx.org/downloads/msx-vgm) music - supports many many sound chips (v1.3)
 * `VSFT.COM`: disk [Volume Size Fix Tool V1.0](https://github.com/Konamiman/MSX/blob/master/SRC/NEXTOR/VSFT.C) by Konamiman
 * `WAITWIFI.COM`: (from UNAPI tools) waits until Wi-Fi connection is available

@@ -176,13 +176,14 @@ Note that SM-X & SX-2 only have one LED with is controlled by bit 7.
 
 Code snippets from OCM-extra sample `lights.asc`:
 ```
-10 OUT &H41,34          :' Lights Mode ON + Red Led OFF
+10 OUT &H41,34          :' Lights Mode ON + 'Red Led' OFF
 20 OUT &H44,&B01111110  :' Enable LEDs 2-7
 
-30 OUT &H41,35          :' Lights Mode ON + Red Led ON
+30 OUT &H41,35          :' Lights Mode ON + 'Red Led' ON
 40 OUT &H44,&B11100111  :' Enable all LEDs except 4&5
+41 OUT &H44,&B10000000  :' Enable main LED on SM-X/SX-2
 
-50 OUT &H41,33         :' Lights Mode OFF w/ Auto LEDs
+50 OUT &H41,33          :' Lights Mode OFF w/ Auto LEDs - OCM-PLD drives all the LEDs
 ```
 
 ### are we running at 50Hz or 60Hz?
@@ -235,3 +236,23 @@ Therefore, sending SMART command $22 or $23 before executing the code above, wil
 (on machines having 9 LEDs, like the SX1).
 If you don't want/need that, ensure SMART command $21 is sent first.
 That makes sure the LEDs are not changed when reading values from dynamic port $4B.
+
+
+## Detecting OPLx sound chips
+OPL3 uses I/O ports C0-C3h & C4-C7h.
+
+An MSX-AUDIO OPL (or compatible) is present & enabled when I/O port C0h returns 00h, 02h, 04h or 06h:
+```
+10 IF INP(0C0h) & 11111001b=0 THEN PRINT "OPL detected"
+```
+Run this on SX2/SM-X after enabling OPL3, and `OPL detected` will be printed.
+
+More info: https://www.msx.org/wiki/MSX-Audio_programming
+
+I didn't test this, but [OPL3 should be present when I/O port C4h & 06h == 0](https://www.fit.vutbr.cz/~arnost/opl/opl3.html#appendixB):
+```
+10 IF INP(0C4h) & 00000110b=0 THEN PRINT "OPL3 detected"
+```
+
+MoonSound OPL4 is present when I/O port C4h returns 00h.
+SX2/SM-X does _not_ support OPL4 and indeed does not return 0 on this port.

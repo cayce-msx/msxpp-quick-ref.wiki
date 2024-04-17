@@ -8,7 +8,7 @@ Please tell me if you have more info about these questions!
   to fetch JIS1&2 ROMs?**<br/>
   A: ?? All my attempts fail with `Open err:Open err:Open err:Open err:Open err:etc`.
      Works fine in openMSX Boosted_MSX2+_JP; results in a 256KiB file `kanji.rom`.
-* Q: **What subset of Turbo-R MSX-MIDI is supported by port 0xE9 - and why doesn't `_MDR` work?**<br/>
+* Q: **What subset of Turbo-R MSX-MIDI is supported by ports E8-E9h - and why doesn't `_MDR` work?**<br/>
   A: ??
 * Q: **How to access other partitions using MegaSDHC?**<br/>
   A: Might not be supported?
@@ -28,7 +28,8 @@ Please tell me if you have more info about these questions!
      _"Most of the features of the MSX turboR have not yet been developed and are for testing purposes only. 
       The MULU opcodes and System Timer (S1990) are no longer available on the 1st Gen machines due to the space limit reached."_ (history.txt, v3.9.1 [2022.09.24])<br/>
      But also: _"The main intent of this release is to open the road for OCM to evolve in a MSX turboR machine and which is why
-  I deliberately avoided the addition of less-used new components (ESE-RAMdisk, RS-232 and MOUSE PS/2 adapter)."_ (same file, v3.4 [2017.09.18])
+     I deliberately avoided the addition of less-used new components (ESE-RAMdisk, RS-232 and MOUSE PS/2 adapter)."_ (same file, v3.4 [2017.09.18])
+     Note that a mouse PS/2 adapter _has_ been realised in SM-X/SX2 by now (7 years later).
 
 ## Wishes
 Seeing all that's possible with MSX++, there's just a few things that would make it even better.
@@ -54,14 +55,15 @@ Firmware:
 * V9990 / Video9000
 * Full Turbo-R support
 * support full 1MiB ESE-RAM and RAMdisk
-* MIDI in/out compatible with Music Module, FAC MIDI, MIDI Saurus and/or MSX-MIDI
+* full MIDI in/out compatibility with Music Module, FAC MIDI, MIDI Saurus & MSX-MIDI
+* OPL3 and PSG2 volume control
 
 BIOS ROMs:
 * support other MSX key matrices, e.g., International, with DEAD/accent key and proper mapping of characters ')', '\\' and '|' for Ansi104 keyboards
-* WiFi improved & included by default
+* Wi-Fi improved & included by default
 
 Tools:
-* set audio volume (master + separate devices)
+* show & set audio volume (master + separate devices)
 * update [PARSET by Nestor Soriano aka Konamiman](https://www.konamiman.com/msx/megascsi/psetlist.lzh) to be compatible with MegaSDHC<br/>
   (for selecting other partitions than the first, using MegaSDHC)
 * update `RTCSAVE.COM` to support `OCM-BIOS.DAT` files stored at any sector 

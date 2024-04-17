@@ -106,14 +106,18 @@ Bank usage:
   * 3KiB IPL-ROM - Initial Program Loader; boots up the MSX++
   * 1MiB VRAM - 16 pages of 64KiB whereas a regular MSX2/2+/TR has 2 pages of 64KiB
 
-So out of 32MiB SDRAM, 20MiB is unallocated. 
+So out of 32MiB SDRAM, 20MiB (3.9.2: 18MiB) is unallocated.
+That leaves lots of space for future improvements!
 
-It seems the memory map is optimized for 8MiB SDRAM, 
-with just one block of 4MiB optionally to be used for slot 0-1 Extra-Mapper on MSX++ devices with 16 or 32MiB SDRAM.  
+The memory map is optimized by KdL for 8MiB SDRAM, to accomodate SM-X MINI and SMX-HB models with 8MiB.
+One block of 4MiB can optionally be used for slot 0-1 Extra-Mapper on MSX++ devices with 16 or 32MiB SDRAM.
 
-This also shows with ESE-MegaSCC+/RAM, where slot 1 is "shared with 2nd half of ESE-MegaSCC+ Slot-2": 
+This 8MiB optimization also shows with ESE-MegaSCC+/RAM, where slot 1 is "shared with 2nd half of ESE-MegaSCC+ Slot-2":
 This means that when using both slots for ESE-MegaSCC+/RAM *at the same time*, slot 2 must be in ESE-MegaRAM ASCII-8K 1024kB mode.
 Otherwise, data will be overwritten.
+
+Starting with OCM-PLD 3.9.2 (unreleased at the moment of writing) this memory sharing is reduced.
+Also, another 2MiB is available for ESE-MegaRAM.
 
 Note that `ESET.COM` RAMDISK is unsupported, although it is mentioned in the "External memory access" list;
 there is 509KiB allocated for it.

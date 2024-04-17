@@ -31,7 +31,11 @@ A few notes about using MegaSD vs. Nextor:
   * Either way (dynamic or hardwired), drive B: is inaccessible unless `EP.COM` is used to map a floppy disk image into it.
   * Mapping an SD-card partition onto drive B: is not supported by MegaSD - use Nextor if you need to access multiple partitions.
 * removal / swapping a μSD-card:
-  * using MegaSD: unknown what will happen. You _can_ insert a card after booting, which will be properly recognized.
+  * using MegaSD: unknown what will happen when swapping to another medium. 
+    You _can_ insert a card after booting, which will be properly recognized.
+    Re-inserting the same card after removal also works; 
+    disk access while the card is removed results in the well known _"Not ready reading drive A:/Abort or Retry (A/R)? "_.
+    After re-inserting, MegaSD will continue without complaints.
   * using Nextor: supported, although the documentation does not explicitly state what happens when multiple partitions are mapped and the card is removed/swapped.
     * When you're _NOT_ going to remove the card, then, using...:
       * **DOS**: it's recommended to lock the card using `LOCK.COM` to speed up disk access  

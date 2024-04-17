@@ -1,4 +1,7 @@
 ## Q&A
+
+This FAQ is in no particular order.
+
 * Q: **How to run rom files?**<br/>
   A: That deserves a [howto section](Howtos#how-to-run-roms)
 * Q: **How to mount a .dsk (floppy disk image) that's stored on a micro-SD card?**<br/>
@@ -51,8 +54,34 @@
   * https://www-hat-hi--ho-ne-jp.translate.goog/tujikawa/esepld/index.html?_x_tr_sch=http&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en-US&_x_tr_pto=wapp
   * http://www.msx.d4e.co.jp/1chipmsx.html (plaintext HTTP only! Also, Google translate seems to have issues translating?)
 * Q: **What does the SX2 add compared to SX1?**<br/>
-  A: SX2 adds a DC power connector, autofire, OPL/YM3526,OPL2/YM3812,OPL3/YMF262, PS/2 mouse port,
-  separate 3.5mm TRS jack tape connector and 3rd "cartridge slot" IDC connector.
+  A: SX2 adds a DC power connector, autofire (Ren-Sha Turbo), OPL/YM3526,OPL2/YM3812,OPL3/YMF262, PS/2 mouse port, second PSG,
+  separate 3.5mm TRS jack tape in/out connector and 3rd "cartridge slot" IDC connector.
+  And a much more powerful FPGA - which enables the OPL/2/3 and (in the future) TurboR emulation.
+* Q: **OPL3? Sounds familiar. Who are member of that family tree, and what is supported by OCM-PLD/MSX++ devices?**<br/>
+  A: All OPLx sound chips were created by Yamaha. Some were used in MSXes, others in IBM compatible PC sound cards.
+
+| operator | model  | year | MSX device / standard   | IBM-PC device(s)                                      | Remarks           | OCM-PLD support |
+|----------|--------|------|-------------------------|-------------------------------------------------------|-------------------|-----------------|
+| OPL      | YM3526 | 1984 |                         |                                                       |                   | SX2 and related |                   
+|          | Y8950  | 1984 | Music Module, MSX-AUDIO |                                                       | YM3526 with ADPCM | limited *       |
+| OPL2     | YM3812 | 1985 |                         | Adlib, SoundBlaster                                   |                   | SX2 and related |
+| OPLL     | YM2413 | 1987 | FM-PAC, MSX-MUSIC       |                                                       |                   | all             |
+| OPL3     | YMF262 | 1990 |                         | Sound Blaster Pro & 16, AdLib Gold, Pro AudioSpectrum |                   | SX2 and related |
+| OPL4     | YMF278 | 1994 | MoonSound               | SoundEdge                                             |                   | none            |
+  *) SX2 & related _do_ support MSX software that uses MSX-AUDIO **without ADPCM**
+* Q: **How to use the OPL3 and/or second PSG on SX2 & related devices?**<br/>
+  A: Both are disabled by default (unknown why). Also, both cannot have their volume set individually.<br/>
+  Enable OPL/OPL2/OPL3 using `SETSMART -88` or Scroll Lock. Disable with `SETSMART -87` or Scroll Lock.<br/>
+  Enable the second PSG (the 'switched io ports' document calls this "external PSG"; it's accessed at I/O ports 10-13h) using `SETSMART -55`. Disable with `SETSMART -54`.
+  PSG2 cannot be enabled using the keyboard.<br/>
+  Testing:
+  * OPL3: The 8bits4ever SX2 manuals contains `opl3test.vgm`, showcasing the OPL3. Use `vgmplay` to play.
+  * OPL3: Zanac Ex is enhanced for OPL/MSX Audio by Solid. Works fine on SX2/SM-X!
+  * PSG2: [Dot Attack](https://www.file-hunter.com/MSXdev/index.php?id=dotattack) (in PSG B/C mode) showcases the second ('dual') PSG.
+* Q: **How good is the MSX-AUDIO support of SX2 OPL3?**<br/>
+  A: MEGAREP and `login.com` both detect 'Y8950' MSX-AUDIO after switching on OPL3 (Scroll Lock).
+  Zanac Ex enhanced for MSX-AUDIO works fine.
+  However, Dawn of Time hangs. It probably detects MSX-AUDIO, assumes ADPCM is present (which is not supported) and gets into trouble.
 * Q: **What's this "KdL firmware" mentioned in a few documents on Google Drive?**<br/>
   A: the internal software (burned to FPGA) that mimics the hardware of an MSX2+ (or Turbo-R) device.
   There are variants for all MSX++ devices.
@@ -69,7 +98,8 @@
      (I'm not sure how EPCS1 with 128KiB would work, given that EPBIOS is 512KiB large...)
      SDBIOS Pack tool `READSID.COM` will tell you which is inside your device.
 * Q: **How to enable Wi-Fi?**<br/>
-  A: The 8bits4ever site just says "Internal ESP-01 Wi-Fi module (Requires SD-BIOS)", which wasn't much help to me. But read on!
+  A: The 8bits4ever site just says "Internal ESP-01 Wi-Fi module (Requires SD-BIOS)", which wasn't much help to me.
+     Read on for generic SD-BIOS info, or for Wi-Fi networking directly go to [setup ESP8266 Wi-Fi](Howtos#how-to-enable-wi-fi). 
 * Q: **What's this SD-BIOS?**<br/>
   A: An alternative BIOS ROM set for your MSX++. It is 512KiB large. As the name implies, you load it onto a μSD-card.
   And you can customize it!
@@ -84,12 +114,16 @@
     * (experimental) Turbo-R (or any MSX that fits into the [slotmap](slot-layout))
 * Q: **Turbo-R?**<br/>
   A: Yes! Although experimental, so YMMV, but it boots & runs just fine.
-  The firmware supports R800 and PCM out, but not MSX-MIDI, R800 LED nor mic.
-  A few additional details:
-    * Booting to BASIC reports "MSX BASIC version 4.1"!
-    * `ECHO %_MSXVER%` says "Turbo-R"!
-    * [HRA's CHGCPU tool](https://github.com/hra1129/msx_tools/tree/main/chgcpu) supports R800 ROM & DRAM modes (`/1` and `/2`) -
+  The firmware supports R800 and PCM out, but not MSX-MIDI, R800 LED nor mic.<br/>
+  Testing results & additional details:
+    * Booting to BASIC reports _"MSX BASIC version 4.1"_!
+    * `ECHO %_MSXVER%` says _"Turbo-R"_!
+    * [HRA's CHGCPU tool](https://github.com/hra1129/msx_tools/tree/main/chgcpu) supports the commands for R800 ROM & DRAM modes
+      (`/1` and `/2`, even prints _"Changed to R800 RxM mode"_) –
       and correctly refuses option `/3` stating the device is not FS A1-FX/(W)SX-compatible.
+    * however, `CPUSPEED.COM` keeps printing _"T80 @ .."_ so it's unclear whether `CHGCPU /1` actually has any effect.
+    * the same for the [DOS2 built-in `CPU` command](https://www.msx.org/wiki/CPU_(MSX-DOS_2)):
+      this keeps printing _"CPU mode is Z80"_ even after running `CPU 1` or `CPU 2`.
     * The MSX++ LEDs don't indicate the R800 turbo mode.
     * The BASIC MIDI drum command [_MDR](https://www.msx.org/wiki/CALL_MDR) does not seem to be working (although the BIOS does contain the code for it)
     * [_CHGCPU](https://www.msx.org/wiki/CALL_CHGCPU) from [DM-System2 BASIC](https://www.msx.org/wiki/DM-System2_BASIC) 
@@ -103,6 +137,9 @@
     * TurboR PCM at I/O ports 0xA4 & 0xA5 is implemented
     * MSX-MIDI at I/O ports 0xE8-0xEF is partially implemented -- 0xE9 is handled as `midi_dout_s`.
       But I'm not sure what that does...
+    * [Seed of Dragon](https://www.generation-msx.nl/software/riverhill-soft-inc/seed-of-dragon/release/1379/) seems to hang (black screen) after the video/RGB selection
+    * [Illusion City](https://www.generation-msx.nl/software/microcabin/illusion-city/release/1544/): starts, but as I can't read Japanese I'm unable to navigate the menus until the point where the game (or even a demo) actually starts ;)
+    * [Fray](https://www.generation-msx.nl/software/microcabin/fray-in-magical-adventure/release/1378/): demo runs, but PCM voice output appears too slow (like a walkman with almost-empty batteries, if you're old enough to remember that). Pressing F12 twice for 8.06MHz turbo mode improves this a bit. Apparently this is still slower than the R800 native clock at 7.16MHz. The game itself runs fine!
 * Q: **Which MSX standards are supported by the OCM-PLD/MSX++ firmware?**<br/>
   A: All! MSX 1, 2, 2+ and Turbo-R (experimental) all run when loaded as [SD-BIOS](Howtos#how-to-install-sd-bios).
      Use `make-sdbios.sh` (Linux/macOS) option 7 to create one for your own MainROM & SubROM.
@@ -114,20 +151,31 @@
 * Q: **How to boot C-BIOS?**<br/>
   A: (Beware: this process is a bit cumbersome. Nice to see that it's possible - but it's not very practical.)<br/>
      Note that [C-BIOS](https://cbios.sourceforge.net/) is an Open Source implementation of the MSX BIOSes.
-     In OpenMSX, it only supports ROM-based software - that would translate to _real_ cartridges inserted onto your MSX++.
+     In OpenMSX, it only supports ROM-based software - which translates to _real_ cartridges inserted onto your MSX++.
      [C-BIOS still is in need of developers](https://www.msx.org/news/emulation/en/c-bios-developers-wanted) to support BASIC and Disk.
      (C-BIOS 0.29a, 2018, does contain a basic & disk ROM. Not sure what the status of that is...)<br/>
-     Use `make-sdbios.sh` (Linux/macOS) option 8 to create an OCM-BIOS.DAT file for C-BIOS, with MSX-MUSIC and MegaSDHC or Nextor.
-     Wi-Fi, the C-BIOS logo and Kanji ROM are not supported due to slot mapping limitations.<br/>
-     Put this SD-BIOS on the card, together some utils.<br/>
-     DO NOT insert the μSD card, and boot your MSX++. Only after BASIC starts, insert the card.
-     Type `_SYSTEM`, then `SETSMART -F8F9FD` to start C-BIOS (requires firmware 3.9.1).<br/>
-     Note:
-     * `F9` signals to boot with slot 0 unexpanded, which is what C-BIOS requires.
-     * as I don't have firmware 3.9.1, I'm not able to test - but assume Nextor/MegaSDHC just work
-     * If you want to use C-BIOS as on openMSX: insert a cartridge before turning it on, with dip switches 4-5-6 set to disable the slots;<br/>
-       directly after the `SETSMART` command (which triggers a reboot),
-       press Shift-F12/ScrollLock to enable the correct slot
+     The following requires firmware 3.9.1.<br/>
+     Steps:
+     * Use `make-sdbios.sh` (Linux/macOS) option 8 to create an OCM-BIOS.DAT file for C-BIOS, with MSX-MUSIC and MegaSDHC or Nextor.
+       Wi-Fi, the C-BIOS logo and Kanji ROM are not supported due to slot mapping limitations.<br/>
+     * Put this SD-BIOS on the card, together with some utils (at least `SETSMART.COM`).<br/>
+     * DO NOT insert the μSD card
+     * insert a ROM cartridge
+     * set dip switches 4-5-6 to ON to disable the external slots
+     * boot your MSX++
+     * when the BASIC prompt appears, insert the card
+     * Type `_SYSTEM`, then `SETSMART -F8F90DFD` to start C-BIOS, which will subsequently start your cartridge.<br/>
+     <br/>Note:
+     * SMART command `F9` signals to boot with slot 0 unexpanded, which is what C-BIOS requires.
+       `0D` enables both external cartridge slots, overriding the dip switches.
+     * switched io ports documentation states about command `F9`: "internal OPLL disabled" (refers to FM-PAC) but that should not be the case.
+       Instead, Wi-Fi & Kanji ROMs are inaccessible, thus disabled.
+     * Starting from OCM-PLD v3.9.2, booting with right-ALT held replaces this `F9` command.
+       The above process then becomes easier; the μSD card can already be inserted before booting.
+       `_SYSTEM`/`SETSMART` is then not necessary.
+       However, directly after boot you'll have to press Shift-F12/Shift-ScrollLock to enable the external slot(s).
+     * Doing the above without a ROM cartridge ends with a C-BIOS 'hang' mentioning _"Init ROM in slot: 3.2"_.
+       C-BIOS might think the MegaSDHC ESE-RAM at slot 3-2 is a ROM cartridge?
 * Q: **What tools are available?**<br/>
   A: that deserves its [own section](tools#what-tools-are-available)
 * Q: **What contents is available at [KdL's site](https://gnogni.altervista.org/)?**<br/>
@@ -212,7 +260,7 @@
   A CRT monitor is recommended for the best results.
 * Q: **How are the 3.5mm TRRS audio jack wires connected?**<br/>
   A: depending on audio mode:
-    * mono (default; `SETAUDIO.COM /m`): both left & right output internal & cartridge slot 1+2 sounds
+    * mono (default; `SETSMART -3D` or `SETAUDIO.COM /m`): both left & right output internal & cartridge slot 1+2 sounds
     * pseudo-stereo (`SETSMART -3E` or `SETAUDIO /s`):
         * white/left - cartridge slot 1+2 sounds, red/right - internal sounds
     * cassette ('CMT') enabled (SCROLL LOCK key or `SETSMART -28` command; not on SM-X/SX-2 or Turbo-R):
@@ -247,8 +295,9 @@
   It might be logical to have in & out on separate (mono) lines.
   Like this [DIN8-to-datasette cable](https://www.msx.org/wiki/Data_Recorder_connector).
   But then again - this way, you can split the audio cable: left goes to speaker, and right to tape in&out.
-  Just be sure to _NOT_ combine a split audio cable and tape mode with pseudo-stereo; then you'll only hear audio from physical cartridges.
-  BTW, this 'kludge' might be exactly why the [SX|2](https://www.8bits4ever.net/product-page/sx2-msx-fpga) has a separate audio connector for tape!<br/>
+  Just be sure to _NOT_ combine a split audio cable and tape mode with pseudo-stereo; then you'll only hear audio from physical cartridges.<br/>
+  The [SX|2](https://www.8bits4ever.net/product-page/sx2-msx-fpga) has a separate audio connector for tape, 
+  with white/left carrying the signal into SX2 - and red/right the signal towards the tape recorder<br/>
   <br/>
   As for tape input, the 3 ways to read a program from tape on an MSX are:
      ```
@@ -268,7 +317,8 @@
   Note that the Pause/Break key invokes the Pause/blackout function. You cannot use it to stop a BASIC program!
 * Q: **What is 'red mode'/LED 0?**<br/>
   A: Seems to refer to LED 9 (rightmost on my SX1). Actually, all LEDs are blue. No red LEDs - except on the ESP8266 Wi-Fi module.
-  I'm assuming one of the other MSX++ devices has red LEDs?
+  I'm assuming one of the other MSX++ devices has red LEDs?<br/>
+  The SX2 only has one addressable LED, called "main LED". There's also a power LED which cannot be programmed. Both are blue.
 * Q: **I like to work in the dark. How to disable all device LEDs?**<br/>
   A: `SETSMART -22` ("Set Lights Mode ON + Red Led OFF") will turn _off_ all 9 blue LEDs, but - the Wi-Fi light stays on...<br/>
   I'm assuming "Lights Mode" means that LEDs can be controlled by the user - so "Lights Mode ON" does not imply they are lit up ;)<br/>
@@ -342,13 +392,17 @@
   _Does_ work on openMSX `Boosted_MSX2_EN`, for example.
 * Q: **Is it possible to dump the SDBIOS or EPBIOS?**<br/>
   A: Yes. Use `SAVEROM.COM <file> /S` - part of the SD-BIOS utils.<br/>
-  Dump all roms using the [MSX++ slot layout](slot-layout#msx-bios-rom-layout).
-  MegaSDHC/Nextor need to be dumped with the ASCII 8K mapper, blocks 0-F.
-  The others can be dumped with Normal mode; no mapper is involved.<br/>
-  I was able to read back all memory-accessible ROMs and match the SHA1 sums.
-  Except MegaSDHC - my SX1 rev 6.5 might have a version older than what is part of the SDBIOS Pack.<br/>
-  I haven't yet managed to dump the (I/O-accessed) JIS1 & 2 ROMs;
-  `KANJIROM.BAS`, part of [FRS's reverse engineering tools](https://frs.badcoffee.info/files/MSX_machine_reverse_engineering_utils.zip) fails with 'Open err:'
+  You _can_ dump all roms separately using the [MSX++ slot layout](slot-layout#msx-bios-rom-layout).
+  (MegaSDHC/Nextor in slot 3-2 using ASCII 8K mapper, blocks 0-F.
+  The others can be dumped at their respective slot & page in Normal mode).<br/>
+  Far easier is to dump slot 3-2 ASCII 8K, blocks 0-3F: 512KiB.
+  Why this works is explained at [MSX++ SDRAM layout](slot-layout#msx-sdram-layout).
+  I was able to match most EPBIOS ROMs, and the whole SDBIOS, in my SX1mini+ and SX2 by SHA1 sum.
+  Not MegaSDHC - all four 16k blocks except the third appear to be modified at runtime.
+  EPBIOS JIS2 (blocks 24-31) mismatched on SX1 (every dump is different!) but does match on SX2.<br/>
+  Both for EPBIOS & SDBIOS and on both devices, I didn't manage to dump the (I/O-accessed) JIS1 & 2 ROMs using `KANJIROM.BAS`, 
+  part of [FRS's reverse engineering tools](https://frs.badcoffee.info/files/MSX_machine_reverse_engineering_utils.zip);
+  it fails with 'Open err:' for all four combinations.
 * Q: **How to safely 'inspect' cartridge ROM contents?**<br/>
   A: Didn't try myself, but this should work: 
   * set dip switch 4 to ON (disables physical cartridge slot 1)
@@ -409,9 +463,10 @@
      It can also be enabled after a soft reset.<br/>
      Note: TurboR with 4MiB only works with Nextor; not MegaSDHC. This might be the reason that 4MiB is not the default.<br/>
      * Since OCM-PLD 3.9.1, it is possible to enable a 4MiB "Extra-Mapper" which will appear in slot 0-1.
-       This requires minimum 16MiB of SDRAM.
-       I don't know which machines have what amount of SDRAM.
-       At least OneChipMSX, SX1 and SX-1mini+ all have 32MiB.
+       This requires minimum 16MiB SDRAM.
+       All SM-X MINI (by design) and the first batch (by mistake) of SMX-HB devices have just 8MiB. 
+       All other currently existing devices have 32MiB.
+       Until now, no devices have been produced with 16MiB.
        The SDRAM size can be read from Dynamic Port 4B bit3+4 (when `INP(&H44)` returns 0) -
        0=8MiB, 1=16MiB, 2=32MiB.<br/>
        Not all of that SDRAM is accessible to your MSX; see [MSX++ SD-RAM layout](slot-layout.md#msx-sdram-layout) for more information.<br/>
@@ -419,8 +474,8 @@
      * Use the following commands to select a different RAM size available inside your MSX:
        * `SETSMART -56FC` or `GETRESET /2`: 2048KiB
        * `SETSMART -56FE` or `GETRESET /4`: 4096KiB
-       * `SETSMART -57FC` or `GETRESET /6`: 2048+4096KiB = 6MiB (OCM-PLD 3.9.1+ and SDRAM>16MiB)
-       * `SETSMART -57FE` or `GETRESET /8`: 4096+4096KiB = 8MiB (OCM-PLD 3.9.1+ and SDRAM>16MiB)
+       * `SETSMART -57FC` or `GETRESET /6`: 2048+4096KiB = 6MiB (OCM-PLD 3.9.1+ and SDRAM>=16MiB)
+       * `SETSMART -57FE` or `GETRESET /8`: 4096+4096KiB = 8MiB (OCM-PLD 3.9.1+ and SDRAM>=16MiB)
      * Be aware that you need special software, like `MEMMAN`, to use all that memory, divided over two mappers.
 * Q: **Any reason the VRAM isn't extended to 192KiB?**<br/>
   A: First, a little explanation.<br/>
@@ -436,5 +491,9 @@
      Run the BASIC program in the OCM-EXTRA Pack `samples\vram1024\vramtest.asc` for a demo.<br/>
      `lumshock.asc` in the same location shows how to use this for smooth 16-frame full page animation in SCREEN 12.<br/>
      Note that any software using this would _only_ run correctly on an MSX++; not even the openMSX emulator supports this.
+* Q: **What do the `kanjiutils` in OCM-PLD msxtools do?**<br/>
+  A: these are two BASIC tools:
+  * `jistable.asc` shows the full content of the JIS1 & JIS2 roms; many pages of symbols & characters in various alphabets (Roman, Cyrillic, Greek, Japanese, etc.)<br/>
+  * `kmode2.asc` enables hires Kanji DOS using interlaced screen 1. Note: the directory separator becomes ¥ in this mode.
 * Q: **Where to find more detailed information?**<br/>
   A: Check OCM-PLD Pack `history.txt` or one of the many other textfiles in the Packs.

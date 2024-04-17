@@ -21,7 +21,7 @@ Required hardware:
 
 Required files:
 * SD-BIOS from https://gnogni.altervista.org/
-    * click on the link "OCM-SDBIOS Pack vx.y (YYYY.MM.DD)" (currently "OCM-SDBIOS Pack v3.5 (2022.09.24)")
+    * click on the link "OCM-SDBIOS Pack vx.y (YYYY.MM.DD)" (currently "OCM-SDBIOS Pack v3.7 (2024.01.13)")
       and send an email to receive a download link
     * download the OCM-SDBIOS Pack using the link you receive in the reply email
 
@@ -118,10 +118,12 @@ Steps to take:
 2. enter your SSID
 3. enter password
 4. wait for the connection
-5. download [UNAPI tools](https://github.com/ducasp/MSX-Development/tree/master/UNAPI) - or clone the whole [MSX-Development github repo](https://github.com/ducasp/MSX-Development.git).
+5. Using a modern computer, download [UNAPI tools](https://github.com/ducasp/MSX-Development/tree/master/UNAPI) - 
+or clone the whole [MSX-Development github repo](https://github.com/ducasp/MSX-Development.git), 
+and put the `.COM` files on the μSD-card you use on your MSX++ device, in a directory that is on the `PATH`.
 6. type `HGET https://www.msx.org`
 
-Once you have set up an accesspoint, a bright red LED will light up all the time.
+Once you have set up an access point, a bright red LED will light up all the time.
 A Wi-Fi connection attempt is made at boot.
 When SNTP date/time sync has been enabled, this may take up to 10 seconds.
 To enter the boot menu, e.g., to update accesspoint settings, press&hold F1 - _before_ you see the text "waiting for connection".
@@ -133,7 +135,7 @@ Note that the Wi-Fi ROM is at slot 0-3, so it will load before any cartridge ROM
 A somewhat faint blue LED on the ESP board will blink when data is being transferred.
 
 Wi-Fi connectivity is unstable for me. Home Wi-Fi router connected just once,
-and mobile tethering (in 'maximize compatibility' mode) dropped connection every now and then.
+and mobile tethering (in 'maximize compatibility' mode) drops the connection regularly.
 
 To disable Wi-Fi, enter setup (either via `ESPSETUP.COM` or holding F1 at boot), option 4, choice 3.
 
@@ -141,7 +143,7 @@ All UNAPI tools:
 * `HGET`: like `wget`
 * `INSTAGR8`: Instagram Viewer
 * `MSXHUB`: HUB v1.3 - cmdline [MSX package manager](https://msxhub.com/)
-* `HUBG`: HUBG v0.80 - HUB GUI-based MSX package manager
+* `HUBG`: HUBG v0.80 - HUB GUI-based MSX package manager (type ESC to quit)
 * `SNTP`: retrieve date & time via SNTP servers. Already done automatically at boot.
 * `TELNET`: open an (unencrypted) shell to another machine
 * `TFTP`: trivial FTP client
@@ -153,6 +155,40 @@ For more information, see:
 * https://sourceforge.net/projects/unapi/
 * https://github.com/ducasp/MSX-Development/tree/master/UNAPI
 * https://github.com/ducasp/MSX-Development/blob/master/MSX-SM/WiFi/UNAPI_BIOS_CUSTOM_ESP_FIRMWARE/README.MD
+* the ReadMe.txt in the latest 'OCM-SM Unapi Pack' at https://github.com/ducasp/MSX-Development/releases
+
+For the inquisitive: I/O ports 06-07h (ESP) and F2h (ESP8266 BIOS) are used to interface to the ESP8266 board. 
+
+#### Using Wi-Fi without the ESP8266 BIOS ROM
+Even without the optional ESP8266 BIOS ROM loaded via SDBIOS, the ESP-01 module can be used.
+So Wi-Fi can also be used with the built-in EPBIOS.
+The driver will be loaded into RAM.
+
+Note, dusasp says: _"RAMHELPR is incompatible with Kanji and other stuff."_ 
+The BIOS solution is also easier and faster.
+Using SDBIOS remains the preferred way to enable Wi-Fi.
+
+Steps:
+1. Download an 'OCM-SM Unapi Pack' at https://github.com/ducasp/MSX-Development/releases
+2. Extract the following files:
+   * `CFG8266.com`
+   * `ESP8266.com`
+   * `ramhelpr.com`
+   * `waitwifi.com` (optional)
+   * `sntp.com` (optional)
+3. Run `CFG8266` to configure your access point (only needs to be done once) 
+4. Create a file `ENA_WIFI.BAT` with this content:
+   ```
+   SET PATH=A:\;A:\UNAPI;A:\WIFI  # or other paths where you placed ESP8266.com, waitwifi.com & sntp.com  
+   SET TIMEZONE=-03:00            # edit for your time zone
+   ESP8266
+   waitwifi                       # optional
+   sntp pool.ntp.org -03:00 /v    # optional
+   ```
+5. Add this command to your `AUTOEXEC.BAT` (or type it in manually): `RAMHELPR.COM I ENA_WIFI.BAT`
+   * make sure `RAMHELPR.COM` is on the `PATH`
+
+Now you can use the same tools as described in the previous section.
 
 
 ### how to put multiple SD-BIOS versions on one μSD-card
@@ -196,8 +232,9 @@ Open the Settings menu. Under 'OCM' you're able to set:
 * slot 1 mode: external or SCC
 * slot 2 mode: external or SCC
 
-Unfortunately, it's not possible to enter generic SETSMART commands; only the ones mentioned here.
-If you, for example, want to set Turbo Pana Redirect mode or Vertical Offset, then you'll have to do that before starting SofaRun. 
+Unfortunately, it's not possible to configure generic SETSMART commands; only the ones mentioned here.
+If you, for example, want to enable OPL3 and/or second PSG, set Turbo Pana Redirect mode or Vertical Offset,
+then you'll have to do that before starting SofaRun. 
 
 #### MGLOAD
 Part of the SD-BIOS utilities.
@@ -562,11 +599,22 @@ A Japanese-to-English translation attempt:
 * [MIDRY v1.06 history/changelog](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/midry.his.txt)
 
 The above joystick-to-MIDI-cable setup is described on MRC as [JoyMIDI](https://www.msx.org/wiki/Category:MIDI).
-It is not specific to MSX++; it works on any MSX.
-There are no additional chips, e.g., a serial UART, to do all the data transfer; it relies on the Z80.
+For JoyMIDI, no additional ICs are required, like a serial UART, to do all the data transfer.
+Instead, this setup relies totally on the Z80.
 This simplicity comes at the cost of CPU capacity.
-(MRC calls this 'bitbanging'.)
+MRC calls this 'bitbanging'.
+The JoyMIDI cable is not specific to MSX++.
+Once you have soldered it, you can use it on any MSX.
 
+But wait! Parameter `/i5`, according to the translated documentation, selects: _"MSX-MIDI 1 series [..] or internal"_!
+OCM-PLD indeed implements MSX-MIDI I/O ports E8-E9h, with UART to offload the Z80.
+It is not a full implementation of MSX-MIDI, but appears to be just enough.
+
+Running `MIDRY.COM /i32 <file>.MID` _should_ have the same result (on _any_ MSX!): MIDI played over joystick port 2
+(`/i31` selects joystick port 1).
+Although then, the Z80 is actually doing hard work on bitbanging.
+
+#### JoyMIDI, Tada MIDI & more
 JoyMIDI is also described by Henrik Gilvad (1992) in [the archive of the Dutch MSX Computer Magazine](https://www.msxcomputermagazine.nl/mccm/millennium/milc/hardware/topic_0.htm).
 It mentions the same resistors as the Arduino project, and suggests an optional Zener diode.
 There is [FAC SoundTracker 2 driver software & code available in the Hans Otten archive](https://download.file-hunter.com/Technical/Hans%20Otten/joymidi.pma).
