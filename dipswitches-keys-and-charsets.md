@@ -193,6 +193,7 @@ Fun fact: the DEAD/accents key is partially mapped in this mode:
 * SHIFT+'-' followed by 'a' displays &aacute;
 * SHIFT+F7+'-' followed by 'a' displays &auml;
 * etc.
+
 So of the full set of accents &#96;&#x00B4;^¨ only &#x00B4;¨ can be entered
 (type éë but not èê).
 

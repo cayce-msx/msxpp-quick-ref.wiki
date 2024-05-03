@@ -53,6 +53,11 @@ This FAQ is in no particular order.
   * http://msxbanzai.tni.nl/computers/ese3.html (plaintext HTTP only!)
   * https://www-hat-hi--ho-ne-jp.translate.goog/tujikawa/esepld/index.html?_x_tr_sch=http&_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en-US&_x_tr_pto=wapp
   * http://www.msx.d4e.co.jp/1chipmsx.html (plaintext HTTP only! Also, Google translate seems to have issues translating?)
+* Q: **What revisions of SX2 exist?**<br/>
+  A: In Apr-2024 the following:
+    * Initial (sold in 2021): has power switch on the left of the unit
+    * Revision 2.x (sold in 2023): power switch by the USB connector and a jumper to disable Wi-Fi
+    * Revision 3.x (sold in 2024): (capped/not implemented) FPGA multicore support
 * Q: **What does the SX2 add compared to SX1?**<br/>
   A: SX2 adds a DC power connector, autofire (Ren-Sha Turbo), OPL/YM3526,OPL2/YM3812,OPL3/YMF262, PS/2 mouse port, second PSG,
   separate 3.5mm TRS jack tape in/out connector and 3rd "cartridge slot" IDC connector.
