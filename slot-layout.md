@@ -4,7 +4,11 @@ The 512KiB SD-BIOS can be tailored with a few choices:
 * MSX1, MSX2, MSX2+ or Turbo-R compatible, as well as C-BIOS or custom Main/Sub-ROM
   * note: Windows `make-sdb.cmd` only supports MSX2+ and Turbo-R   
 * charset/font: Yen, Backslash or Western
-* [X-Basic a.k.a. Basic Kun (BASIC'n?) plus v2.0 or turbo v2.1](https://www.msx.org/wiki/Category:X-BASIC)
+* [X-Basic a.k.a. Basic Kun a.k.a. BASIC'n version plus/v2.0, or version turbo/v2.1](https://www.msx.org/wiki/Category:X-BASIC):
+  * [Plus (1989)](https://www.generation-msx.nl/software/ascii-corporation/msx-basic-kun-plus/1615/) supports up to MSX2+. 
+    Is also embedded in Sanyo PHC-70FD and PHC-70FD2 models.
+  * [Turbo (1992)](https://www.generation-msx.nl/software/ascii-corporation/msx-basic-kun-turbo/6450/) supports up to Turbo-R and was (interestingly) released only on floppy disk. 
+    This version is included by default.
 * optional ESP-8266 Wi-Fi driver
 * boot logo: regular MSX, MSX++, SX-1, etc. (n/a for Turbo-R) - contained in the Kanji ROM
 
@@ -48,6 +52,7 @@ Interestingly, the ESE-RAM in slot 3-2 (for MegaSD / Nextor),
 which behaves exactly like an [ASCII 8K ROM mapper](https://www.msx.org/wiki/MegaROM_Mappers#ASCII_8K),
 is not the necessary 16 pages (128KiB) but 64 pages (512KiB) wide,
 giving not just read but also write (!) access to the whole EP/SDBIOS.
+Writing to ESE-RAM is possible by setting bit 7 of the page number, before writing it to the proper ASCII-8 bank address.
 
 #### C-BIOS
 Slot 0 can be set to **unexpanded** ('Primary mode') using `SETSMART -F9` since OCM-PLD v3.5.
@@ -122,7 +127,8 @@ Also, another 2MiB is available for ESE-MegaRAM.
 Note that `ESET.COM` RAMDISK is unsupported, although it is mentioned in the "External memory access" list;
 there is 509KiB allocated for it.
 Like the original ESE-MegaSCSI, ESE-RAM is used to store the DiskROM and `ESET.COM` parameters.
-(Although the original ESE-MegaSCSI used persistent memory, which remains after powering down. OCM-PLD's ESE-RAM is lost after switching off or cold reboot.)
+(Although the original ESE-MegaSCSI used persistent memory, which remains after powering down. 
+OCM-PLD's ESE-RAM is lost after switching off or cold reboot.)
 It is referenced in code using, e.g., `iSltErm` & `ErmAdr` - see OCM-PLD source files `*msx_top.vhd*`.
 The memory block reserved for this completely overlaps the EP/SD-BIOS.
 `megasd.vhd` supports 1MiB (20 bits) of ESE-RAM.
@@ -133,6 +139,10 @@ The following line of code executes the blocking:
 ```
 Without that "0" (and instead using `ErmAdr(19 downto 0)`),
 pages 64-127 of the ESE-RAM at slot3-2 would provide access to the RAMDISK and 3KiB IPL-ROM (together 512KiB).
+
+However: access to MMC/SD and EPCS is arranged via these pages. 
+ESE-MegaSCSI implements SCSI access in another way, and didn't have this limitation. 
+
 
 #### EP/SDBIOS layout 
 In the same order as the "External memory access" comments in `*msx_top.vhd*` files.

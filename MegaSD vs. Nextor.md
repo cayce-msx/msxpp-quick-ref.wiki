@@ -13,9 +13,14 @@ A few notes about using MegaSD vs. Nextor:
 * `ESET.COM` identifies MegaSD as kernel 0, `#8B M2 MEGA-SCSI v2.15` at initiator ID7
 * The ESE MEGA-SCSI tools (see OCM-SDBIOS Pack) only work with MegaSD; not with Nextor:
   * `MGLOAD.COM`, `ESET.COM`, `EP.COM`
-* Nextor is not MegaSCSI compatible. It does have these (and other) advantages compared to MegaSD:
+* Nextor is not MegaSCSI compatible - thus does not support these three tools. It does have these (and other) advantages compared to MegaSD:
   * faster FAT16 support
   * compatible with 4096KiB RAM on Turbo-R
+* Partitions & maximum addressable μSD card size:
+  * MegaSD: one FAT16 of 4GiB, plus 254 FAT12 (32MiB) partitions - about 12GiB total
+  * Nextor: 255 FAT16 (4GiB) partitions - about 1TiB total. 
+    SDXC supports that amount of storage - but it's unknown whether OCM-PLD supports SDXC.
+    SDHC goes up to 32 GiB.
 * The MegaSD kernel can boot with one (A:) or two (A: and B:) drives.
   * one is the default
   * drive B: can be [added dynamically using `ESET.com`](Howtos#mega-scsi-tools)
@@ -28,8 +33,10 @@ A few notes about using MegaSD vs. Nextor:
       \- which is a cartridge by ESE Artists' Factory from 2007 for use on a real MSX - _does_ support two SD-cards!
       The **source code** for MegaSD, which itself is an adaptation of ESE Artists' Factory's [Mega-SCSI](http://www.hat.hi-ho.ne.jp/tujikawa/ese/megascsi.html) from 1995, 
       seems to have been lost, so support for two physical SD cards is still there.
-  * Either way (dynamic or hardwired), drive B: is inaccessible unless `EP.COM` is used to map a floppy disk image into it.
-  * Mapping an SD-card partition onto drive B: is not supported by MegaSD - use Nextor if you need to access multiple partitions.
+    * OCM-PLD only supports MegaSD ID 0, i.e., one μSD card.
+  * Either way (dynamic or hardwired), drive B: is inaccessible unless either: 
+    * `EP.COM` is used to map a floppy disk image into it.
+    * An SD-card FAT12 partition is mapped onto drive B: using [MSDPAR](https://github.com/cayce-msx/msxpp-tools/tree/main/MegaSD-partition).
 * removal / swapping a μSD-card:
   * using MegaSD: unknown what will happen when swapping to another medium. 
     You _can_ insert a card after booting, which will be properly recognized.
@@ -38,5 +45,5 @@ A few notes about using MegaSD vs. Nextor:
     After re-inserting, MegaSD will continue without complaints.
   * using Nextor: supported, although the documentation does not explicitly state what happens when multiple partitions are mapped and the card is removed/swapped.
     * When you're _NOT_ going to remove the card, then, using...:
-      * **DOS**: it's recommended to lock the card using `LOCK.COM` to speed up disk access  
-      * **BASIC**: it's also possible to [map a partition and lock the card at the same time](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3610-the-call-mapdrvl-command)
+      * **DOS**: it's recommended to lock the card using `LOCK.COM` to speed up disk access: `LOCK A: ON`
+      * **BASIC**: it's also possible to [map a partition and lock the card at the same time](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3610-the-call-mapdrvl-command) (`CALL MAPDRVL("A:", <partition 0-255>, 0)`)

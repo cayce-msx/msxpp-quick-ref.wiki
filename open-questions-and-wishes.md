@@ -10,9 +10,6 @@ Please tell me if you have more info about these questions!
      Works fine in openMSX Boosted_MSX2+_JP; results in a 256KiB file `kanji.rom`.
 * Q: **What subset of Turbo-R MSX-MIDI is supported by ports E8-E9h - and why doesn't `_MDR` work?**<br/>
   A: ??
-* Q: **How to access other partitions using MegaSDHC?**<br/>
-  A: Might not be supported?
-  Discussed at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-is-it-vulnerable-of-unsafe-psg-port-directions#comment-445332)
 * Q: **Is OCM/MSX++ safe from the "PSG direction" issue that openMSX warns about?**<br/>
   A: ?? Discussion at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-is-it-vulnerable-of-unsafe-psg-port-directions)
      didn't result in an answer
@@ -45,16 +42,16 @@ Hardware:
 
 Firmware:
 * a (function) key to switch 50/60Hz
-* reset key combo, like Ctrl-Al-Del - with variants for cold, warm and hard reset
+* reset key combo, like Ctrl-Alt-Del - with variants for cold, warm and hard reset
   * solved: v3.9.2 adds [LCTRL+F12] to perform Warm Reset, and [LCTRL+SHIFT+F12] to perform Cold Reset!
-* boot key to skip SD-BIOS
+* keyboard key (or key combo) to skip SD-BIOS at boot
 * R800 LED indicator, e.g., LEDs 8/9 ON/ON
 * 192KiB VRAM
 * mic in - we already have tape in, so should be possible...
 * [printer port](https://www.msx.org/wiki/Printer_port) as built-in [Covox/SIMPL](https://www.msx.org/wiki/SIMPL/Covox)
 * V9990 / Video9000
 * Full Turbo-R support
-* support full 1MiB ESE-RAM and RAMdisk
+* support full 1MiB ESE-RAM and RAMdisk (probably impossible; writing to SD/MMC and EPCS happens through A8 pages #40 and upwards)  
 * full MIDI in/out compatibility with Music Module, FAC MIDI, MIDI Saurus & MSX-MIDI
 * OPL3 and PSG2 volume control
 
@@ -64,7 +61,5 @@ BIOS ROMs:
 
 Tools:
 * show & set audio volume (master + separate devices)
-* update [PARSET by Nestor Soriano aka Konamiman](https://www.konamiman.com/msx/megascsi/psetlist.lzh) to be compatible with MegaSDHC<br/>
-  (for selecting other partitions than the first, using MegaSDHC)
 * update `RTCSAVE.COM` to support `OCM-BIOS.DAT` files stored at any sector 
   * currently hardcoded with the assumption that it starts at the very first sector after the FAT; an assumption that no longer holds since OCM-PLD v3.9.1

@@ -409,7 +409,7 @@ This FAQ is in no particular order.
   part of [FRS's reverse engineering tools](https://frs.badcoffee.info/files/MSX_machine_reverse_engineering_utils.zip);
   it fails with 'Open err:' for all four combinations.
 * Q: **How to safely 'inspect' cartridge ROM contents?**<br/>
-  A: Didn't try myself, but this should work: 
+  A: Follow these steps: 
   * set dip switch 4 to ON (disables physical cartridge slot 1)
   * insert cartridge in slot 1/A (top)
   * boot to MSX-DOS/Nextor; cartridge will be ignored
@@ -424,7 +424,7 @@ This FAQ is in no particular order.
   Volume can be set using master volume (PgUp/Dn).
 * Q: **Can you boot natively to MSX-DOS1?**<br/>
   A: Yes. Start by formatting a partition as FAT12, since MSX-DOS1 only supports FAT12.<br/>
-     That can be done in Nextor Disk BASIC (not sure how to do this in EPBIOS) using `_FDISK` 
+     That can be done in Nextor Disk BASIC (not supported in EPBIOS/MegaSD) using `_FDISK` 
      and then creating a partition of max. 32MiB; FAT12 is then automatically selected.<br/>
      (not sure how to do this on Windows; Linux cmdline example: `sudo mkfs.fat -F 12 -n somelabel /dev/mmcblk0p1`)<br/>
      Make sure to set the 'active' (boot) flag for this partition.<br/>
@@ -452,11 +452,13 @@ This FAQ is in no particular order.
      * Alternative 2: Nextor `MAPDRV` combined with `MAPPER.COM` (or `MAP.COM`) - runs DOS2.x but in a mode more compatible with programs expecting MSX-DOS 1
 * Q: **How to access other partitions?**<br/>
   A: That depends on the Disk ROM:
-     * For Nextor, that is [documented in their getting started guide](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20Getting%20Started%20Guide.md#4-mapping-partitions-and-changing-the-boot-partition).<br/>
+     * For **Nextor**, that is [documented in their getting started guide](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20Getting%20Started%20Guide.md#4-mapping-partitions-and-changing-the-boot-partition).<br/>
        What worked for me: `MAPDRV B: 3 1 0` to map partition 3 (don't for get the ':'!).<br/>
        Others recommend "3-2" (the slot where the Nextor ROM is mapped) instead of "0" - 
        with "0": _"the device is assumed to be controlled by the kernel on the same slot of the currently mapped device"_.<br/>
-     * For MegaSDHC: no clue... Some say it _should_ work automatically. But it might simply be unsupported at the moment.
+     * For **MegaSDHC**: I've developed [`MSDPAR`](https://github.com/cayce-msx/msxpp-tools/tree/main/MegaSD-partition)
+       which is an adaptation of [`PARSET` & `PARLIST` by Konamiman](https://www.konamiman.com/msx/megascsi/psetlist.lzh).
+       Only works for FAT12 partitions. MegaSDHC is limited to only one FAT16 (max 4GiB) which must be the first partition.
 * Q: **Is there a way to show all current settings?**<br/>
   A: Run the BASIC program in the OCM-EXTRA Pack `samples\ocmstat.asc`.
      It shows many settings of your MSX++.<br/>
