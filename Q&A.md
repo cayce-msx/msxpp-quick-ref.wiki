@@ -61,7 +61,7 @@ This FAQ is in no particular order.
 * Q: **What does the SX2 add compared to SX1?**<br/>
   A: SX2 adds a DC power connector, autofire (Ren-Sha Turbo), OPL/YM3526,OPL2/YM3812,OPL3/YMF262, PS/2 mouse port, second PSG,
   separate 3.5mm TRS jack tape in/out connector and 3rd "cartridge slot" IDC connector.
-  And a much more powerful FPGA - which enables the OPL/2/3 and (in the future) TurboR emulation.
+  And a much more powerful FPGA - which enables the OPL/2/3 and (in the future) Turbo-R emulation.
 * Q: **OPL3? Sounds familiar. Who are member of that family tree, and what is supported by OCM-PLD/MSX++ devices?**<br/>
   A: All OPLx sound chips were created by Yamaha. Some were used in MSXes, others in IBM compatible PC sound cards.
 
@@ -136,12 +136,12 @@ This FAQ is in no particular order.
       does not work;
       installing works fine on MSX2+ (but has no function, as `_CHGCPU` only works for R800 - not Pana Turbo mode like `CHGCPU.COM`)
       but halts while installing on Turbo-R SD-BIOS.
-      (It does work on openMSX Turbo-R.)
+      (It _does_ work on openMSX Turbo-R.)
     * Turbo-R timer at I/O ports 0xE6 & 0xE7 is implemented
-    * TurboR Pause at I/O port 0xA7 is implemented
-    * TurboR PCM at I/O ports 0xA4 & 0xA5 is implemented
+    * Turbo-R Pause at I/O port 0xA7 is implemented
+    * Turbo-R PCM at I/O ports 0xA4 & 0xA5 is implemented
     * MSX-MIDI at I/O ports 0xE8-0xEF is partially implemented -- 0xE9 is handled as `midi_dout_s`.
-      But I'm not sure what that does...
+      This is connected to joystick port 2.
     * [Seed of Dragon](https://www.generation-msx.nl/software/riverhill-soft-inc/seed-of-dragon/release/1379/) seems to hang (black screen) after the video/RGB selection
     * [Illusion City](https://www.generation-msx.nl/software/microcabin/illusion-city/release/1544/): starts, but as I can't read Japanese I'm unable to navigate the menus until the point where the game (or even a demo) actually starts ;)
     * [Fray](https://www.generation-msx.nl/software/microcabin/fray-in-magical-adventure/release/1378/): demo runs, but PCM voice output appears too slow (like a walkman with almost-empty batteries, if you're old enough to remember that). Pressing F12 twice for 8.06MHz turbo mode improves this a bit. Apparently this is still slower than the R800 native clock at 7.16MHz. The game itself runs fine!
@@ -468,7 +468,7 @@ This FAQ is in no particular order.
   A: Default, 2MiB in slot 3-0.<br/>
      Set dipswitch 7 to ON before booting to get 4MiB RAM - the maximum that fits in an MSX memory mapper; 256 pages of 16KiB.
      It can also be enabled after a soft reset.<br/>
-     Note: TurboR with 4MiB only works with Nextor; not MegaSDHC. This might be the reason that 4MiB is not the default.<br/>
+     Note: Turbo-R with 4MiB only works with Nextor; not MegaSDHC. This might be the reason that 4MiB is not the default.<br/>
      * Since OCM-PLD 3.9.1, it is possible to enable a 4MiB "Extra-Mapper" which will appear in slot 0-1.
        This requires minimum 16MiB SDRAM.
        All SM-X MINI (by design) and the first batch (by mistake) of SMX-HB devices have just 8MiB. 

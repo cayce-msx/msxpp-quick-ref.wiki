@@ -20,7 +20,10 @@ Please tell me if you have more info about these questions!
 * Q: **Would it be possible/desirable to have machine definitions in openMSX for OneChipMSX, SX1Mini+, SX2, etc?**<br/>
   A: Discussed at [MRC](https://www.msx.org/forum/msx-talk/openmsx/emulating-zemmix-neo-with-openmsx) - not likely
 * Q: **What is required to gain full Turbo-R compatibility?**<br/>
-  A: ??. Note that this won't be possible on Cyclone I devices like OCM and SX1 - 
+  A: After MSX3 is released (and when will that be, we all ask?!), and with it a full FPGA implementation of R800, OCM-PLD might benefit from that.
+     An issue seems to be incomplete documentation of the S1990 controller.
+     Also, Turbo-R DRAM mode may require a new PCB.
+     Note that Turbo-R support won't be possible on Cyclone I devices like OCM and SX1 - 
      already some R800 instructions are scrapped because of FPGA LE (Logic Element) shortage: 
      _"Most of the features of the MSX turboR have not yet been developed and are for testing purposes only. 
       The MULU opcodes and System Timer (S1990) are no longer available on the 1st Gen machines due to the space limit reached."_ (history.txt, v3.9.1 [2022.09.24])<br/>

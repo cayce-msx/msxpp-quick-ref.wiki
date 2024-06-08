@@ -12,11 +12,11 @@ You might miss a few features when comparing with that device.
 
 And for Turbo-R:
 * MIDI in/out
-    * MSX++'s MIDI out on joy2 (Called [JoyMIDI](https://www.msx.org/wiki/Category:MIDI_Interfaces) on MRC)
-      is not compatible with Turbo-R [MSX-MIDI](https://www.msx.org/wiki/MSX-MIDI_BASIC).
-    * port 0xE9 seems implemented, but not documented - and not sure what it actually does.
+  * port 0xE9 MIDI out is implemented, and [outputs to joystick port2](Howtos#how-to-use-midi-out)
+  * but the support is too limited to enable Turbo-R [MSX-MIDI](https://www.msx.org/wiki/MSX-MIDI_BASIC).
 * microphone
 * R800 LED / indicator
+* Turbo-R PCM works, but does not run at R800 frequency
 
 
 ### Comparison to openMSX Boosted_MSX2+
