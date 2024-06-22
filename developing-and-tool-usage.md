@@ -65,7 +65,7 @@ setsmart -36fc               # Unlock Hard Reset Key; warm reset using 2MiB RAM 
 ### MKID PROMO
 ```
 cpuspeed -l            # Lock Turbo Toggles
-extclock -a            # set external bus clock sync - option 'a' is undocumented; possibly typo of 's' which syncs external bus to CPU ??
+extclock -s            # sync external bus clock to CPU
 setaudio -s            # enable pseudo-stereo
 ep mkid.dsk /r /b>nul  # load virtual floppy; set bootable; reset
 ```

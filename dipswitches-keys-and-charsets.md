@@ -155,7 +155,7 @@ A full screenshot:
 
 ![MSX2_EN complete font](images/openMSX_PRT_FONT_MSX2_EN_Western.png "MSX2_EN complete font")
 
-#### keyboard entry with Western font
+#### Keyboard entry with Western font
 Recommended setup:
 * `KEYBOARD.COM /J`: **Japanese-106**
   * might feel counterintuitive, but works!
@@ -165,13 +165,14 @@ Recommended setup:
 * OCM-PLD 3.9.1
 
 The results resemble [the keymap published by KdL](https://raw.githubusercontent.com/gnogni/ocm-pld-dev/master/docs/ocm%20western%20keymap.pdf).
+That keymap is actually an unedited hires scan from the NMS8280 user manual.
 
-That keymap needs some explanation:
+I've [adapted that keymap for ISO105 keyboards](images/ocm-western-keymap.png) to convey the following information:
 * it's only valid in Japanese keyboard mode (`KEYBOARD.COM /J`)
 * the \`~-key maps to MSX 'SELECT' (which MSX++ also maps from F8)
   * fun fact: SELECT (and thus \` in this mode, with or without SHIFT) clears the command line in `COMMAND2.COM` v2.4x.
   (`COMMAND-2.44-TNI/history.txt` mentions a few line editing key combos, but not this one)
-* ` and ~ (and the four symbols as shown on the keymap topleft) must instead be entered using the rightmost \\|-key (which is missing on the keymap!)
+* ` and ~ (and the four symbols as shown on the keymap topleft) must instead be entered using the rightmost \\|-key (which is missing on KdLs keymap)
 * the leftmost \\|-key is the (only) way to enter characters \\ and | (and the two symbols as shown on the keymap bottomleft)
   * ⚠️ my SX1 with OCM-PLD 3.9.0 fails on this. It triggers unmapped MSX key r15b7 ("N/A"), not r1b4. 
     I can't find a bugfix description for 3.9.1, so I'm not sure what causes this.
@@ -183,7 +184,7 @@ Note that this setup does _not_ map the DEAD/accents key (r2b5)!
 A true JP-106 keyboard is required for this (or any other keyboard that generates PS/2 set 2 scancode 51h).
 So you'll need to use (or memorise) the keymap linked above to enter characters like &eacute; and &icirc;.
 
-#### keyboard entry with Western font and non-Japanese keyboard mode
+#### Keyboard entry with Western font and (default) non-Japanese keyboard mode (not recommended)
 At boot, the non-Japanese keyboard mode is set by default. 
 With a Western MainROM that mode will actually remap keys very awkwardly.
 
