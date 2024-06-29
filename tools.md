@@ -66,9 +66,9 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
   See [OCM-PLD msxtools](#ocm-pld-msxtools) for an example, and question 'Does MSX++ support PCM output?' in the [Q&A](Q&A).
 * `NEXBOOT.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3411-nexboot-the-one-time-boot-keys-configuration-tool) for one-time boot key configuration
 * `NSYSVER.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#3410-nsysver-the-nextorsys-version-changer) for specifying `DOSVER` output - to fix some tools that require (MSX-DOS) version 2.20
-* `PLDFLASH.COM`: (see OCM-EXTRA Pack utils) flash a PLD firmware. 
+* `PLDFLASH.COM`: (see OCM-EXTRA Pack utils) flash a PLD firmware to 1chipMSX, Zemmix Neo, SX-1 and SX-1 Mini/Mini+. 
   * **USE WITH EXTREME CAUTION**!
-  * `SMXFLASH.COM`: For SM-X devices.
+  * `SMXFLASH.COM`: the same, for SM-X & SX2 devices.
   * See OCM-PLD Pack `firmware/howto.txt` & `firmware/details.txt` for details
 * `RALLOC.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#346-ralloc-the-reducedzero-allocation-information-mode-tool) to speedup free space calculation by providing a fake answer<br/>
   Did not have a huge effect on my machine; counting up to 32KiB vs. (almost) 2GiB takes almost as long

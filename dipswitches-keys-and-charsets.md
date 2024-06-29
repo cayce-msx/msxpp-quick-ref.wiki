@@ -108,6 +108,7 @@ With `SETSMART -15` (Set Japanese Keyboard Layout) / `SETSMART -16` (Set Non-Jap
 or more conveniently with `KEYBOARD.COM /J` respectively `KEYBOARD.COM /N` - you can switch between key press translation modes:
 * [Japanese](https://kbdlayout.info/kbd106): make it appear like you're typing on a Japanese keyboard
   * For example, when (on my [US-International Ansi104](https://kbdlayout.info/kbdus?arrangement=ANSI104) keyboard) typing shift-2, the keyboard symbol says "@" but a \" appears. I press symbol \] and \[ appears, etc.
+  * this mode is the default (enabled at boot) when flashing a OCM-PLD firmware with JP keyboard
 * Non-Japanese Keyboard: use the layout as hardcoded into your OCM-PLD firmware - which can be BR, ES, FR, IT or US
 
 Note that the above is true only when using a Yen or Backslash MainROM BIOS.
@@ -169,6 +170,8 @@ That keymap is actually an unedited hires scan from the NMS8280 user manual.
 
 I've [adapted that keymap for ISO105 keyboards](images/ocm-western-keymap.png) to convey the following information:
 * it's only valid in Japanese keyboard mode (`KEYBOARD.COM /J`)
+  * only if you flash the Japanese OCM-PLD firmware build, then that mode will be enabled at boot
+  * the US firmware, however (which comes pre-installed with 8bits4ever device), sets the `KEYBOARD /N` layout at boot
 * the \`~-key maps to MSX 'SELECT' (which MSX++ also maps from F8)
   * fun fact: SELECT (and thus \` in this mode, with or without SHIFT) clears the command line in `COMMAND2.COM` v2.4x.
   (`COMMAND-2.44-TNI/history.txt` mentions a few line editing key combos, but not this one)
