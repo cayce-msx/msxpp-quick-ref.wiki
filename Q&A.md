@@ -35,17 +35,20 @@ This FAQ is in no particular order.
   A: There is the original (blue transparent) Japanese [OneChipMSX ("OCM")](https://www.msx.org/wiki/One_Chip_MSX) (2006),
   Korean and Brazilian [Zemmix Neo](https://www.msx.org/wiki/Zemmix_Neo) (2013-2018),
   metal case [SX-1](https://www.msx.org/wiki/8bits4ever_SX-1) (2018),
-  3D printed case [SX-1 mini+](https://www.8bits4ever.net/product-page/sx-1-mini-msx2-fpga) (2020-2023),
+  3D printed case [SX-1 mini+](https://web.archive.org/web/20231204004203/https://www.8bits4ever.net/product-page/sx-1-mini-msx2-fpga) (2020-2023),
   transparent case [SM-X](https://www.msx.org/news/hardware/en/get-in-touch-with-the-new-smx) (2019-?),
-  SM-X Mini (no longer supported by OCM-PLD)
-  and the [SX|2](https://www.8bits4ever.net/product-page/sx2-msx-fpga) (2021-now).
+  SM-X Mini (no longer supported by OCM-PLD),
+  the [SX|2](https://web.archive.org/web/20230612155147/https://www.8bits4ever.net/product-page/sx2-msx-fpga) (2021-2024),
+  [SX-lite](https://www.8bits4ever.net/product-page/sxlite-msx2-fpga-computer) (2024-..)
+  and [SX-E](https://www.8bits4ever.net/product-page/sxe-msx2-fpga-computer) (2024-..).
   I'll use the term MSX++ to describe them all for the remainder of this document.
+  (Note that that's not entire accurate nor license-compliant, as only such a _hardware_ device with _firmware_ OCM-PLD v3.9.1 may be called MSX++.)
   All are supported by KdL's OCM-PLD firmware.<br/>
   The following Machine Ids are defined - displayed by `samples/ocmstat.asc` in the OCM-Extra Pack:
   * 0: 1chipMSX
-  * 1: Zemmix Neo/SX-1 and related
+  * 1: Zemmix Neo/SX-1 and related (also SX-lite?)
   * 2: SM-X/MC2P
-  * 3: SX-2
+  * 3: SX-2 (and probably SX-E)
   * 4: SM-X Mini/SMX-HB
   * 5: Altera DE0/DE1 ("DE0CV")
 * Q: **Is there information about the original OneChipMSX, and its prototype, the ESE MSX3?**<br/>
@@ -100,8 +103,47 @@ This FAQ is in no particular order.
      With EPCS meaning "Erasable Programmable Configurable, Serial" or "Enhanced Programmable Configuration, SPI flash"?<br/>
      It's all MSX BIOS ROMs burned into a (flashable) [EPROM](https://en.wikipedia.org/wiki/Eprom) (e.g. EPCS16) that is part of (or connected to?) the Altera Cyclone FPGA chip.
      The OCM-PLD code mentions EPCS1, EPCS4, EPCS16, EPCS64 & EPCS128, the number referring to the ROM size in Mbit, i.e., 128KiB through 16MiB. 
-     (I'm not sure how EPCS1 with 128KiB would work, given that EPBIOS is 512KiB large...)
+     (note: EPCS1 with 128KiB is too small to contain OCM-PLD; requires minimum 512KiB)
      SDBIOS Pack tool `READSID.COM` will tell you which is inside your device.
+* Q: **How can OCM-PLD firmware + EPBIOS fit in 512KiB? The EPBIOS itself alone is 512KiB!**<br/>
+  A: SX1 and comparable devices are fitted with EPCS4.
+     That has 512KiB available.
+     For those devices, the firmware is compressed with multiple techniques to about 200KiB.
+     The 512KiB EPBIOS uses a reduced mapping (no compression!) to 304KiB.
+     The IPL-ROMv3, which takes care of bootstrapping/starting up the device, uses 3KiB.
+     The `.pld` files targeted at EPCS4 are all padded to 512KiB.<br/>
+     For EPCS16 they are padded to the available 2MiB.
+     Those contain two full EPBIOSes of 512KiB each, which leaves 1MiB for firmware + IPL-ROM.
+* Q: **Two EPBIOSes?**<br/>
+  A: MSX++'s with 2MiB (or more) EPCS FlashROM have enough room to hold two full-sized 512KiB BIOS sets.
+     This applies to SM-X, SX-2 and SX-E.
+     Dipswitch 7 toggles between both EPBIOSes.
+     Switching via software, key combo or reset button click pattern is not supported.
+     EPBIOS2 provides Nextor instead of Mega-SD, and is otherwise the same as EPBIOS1.
+* Q: **Can I flash a new EPBIOS to my device?**<br/>
+  A: Yes. This _does_ require a full firmware flash - tools `PLDFLASH.COM` & `SMXFLASH.COM` (included in the SD-BIOS Pack) only support updating the **entire** EPCS (512KiB or 2MiB).
+     For that purpose, you'd need to build your own firmware, with a custom EPBIOS.
+     Note that for devices based on Cyclone IV-E (SM-X, SX2, SX-E, with EPCS16) the two EPBIOS files are structured as follows:
+     * firmware
+     * about 320KiB unused space (for OCM-PLD 3.9.1)
+     * EPBIOS 1 - with all bits reversed! (bit 7 becomes bit 0, etc.) 
+     * EPBIOS 2 - same
+     * .. so in principe, you could create a new EPBIOS, reverse its bits, _replace_ that contents into an existing `.pld` firmware file from the OCM-PLD Pack, and flash that.
+       **Use extreme caution if you do so, and do it at your own risk!**
+       You'll need special equipment to unbrick your device if anything goes wrong.
+* Q: **How does OCM-PLD boot?**<br/>
+  A: FPGAs like the Altera Cyclone are SRAM-based devices.
+     They do not retain any configuration when unpowered.
+     1. Upon startup, the FPGA loads all configuration from FlashROM, e.g., EPCS4.
+     This is called Active Serial (AS) configuration.
+     2. The firmware is preloaded into the FPGA.
+     It configures all the circuits: counters, SDRAM controller, I/O management, CPU, VDP, etc.
+     3. At the end of the configuration the FPGA operates as an MSX2+.
+     4. The “IPL-ROM loader” circuit starts: data from the IPL-ROMv3 is transferred to MSX SLOT3-3 at address #0000.
+     5. This IPL-ROMv3 loads an SDBIOS (from SD card) or, if that fails, an EPBIOS (from EPCS FlashROM) into SDRAM memory.
+     6. The RST 00 command is executed.
+     This resets the Z80 program counter to the MSX BIOS initialization address #0000.<br/>
+     (The IPL-ROM in slot 3-3 is swapped with Kun/XBASIC by the firmware at that same moment.)
 * Q: **How to enable Wi-Fi?**<br/>
   A: The 8bits4ever site just says "Internal ESP-01 Wi-Fi module (Requires SD-BIOS)", which wasn't much help to me.
      Read on for generic SD-BIOS info, or for Wi-Fi networking directly go to [setup ESP8266 Wi-Fi](Howtos#how-to-enable-wi-fi). 

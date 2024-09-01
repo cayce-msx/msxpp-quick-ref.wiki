@@ -10,15 +10,8 @@ Please tell me if you have more info about these questions!
      Works fine in openMSX Boosted_MSX2+_JP; results in a 256KiB file `kanji.rom`.
 * Q: **What subset of Turbo-R MSX-MIDI is supported by ports E8-E9h - and why doesn't `_MDR` work?**<br/>
   A: ??
-* Q: **Is OCM/MSX++ safe from the "PSG direction" issue that openMSX warns about?**<br/>
-  A: ?? Discussion at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-is-it-vulnerable-of-unsafe-psg-port-directions)
-     didn't result in an answer
 * Q: **Why is 2MiB RAM the default (or even selectable at all; why not 4MiB always)?**<br/>
   A: Might be related to MegaSDHC & Turbo-R?? Or more incompatibility reasons?
-* Q: **Why does dip-sw user manual, switch 4/slot-1 mention "Memo: the CMT toggle is [Scroll Lock] key (disabled by default)"?**<br/>
-  A: ?? Pending question at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-possible-copy-paste-mishap-in-dip-sw-user-manual)
-* Q: **Would it be possible/desirable to have machine definitions in openMSX for OneChipMSX, SX1Mini+, SX2, etc?**<br/>
-  A: Discussed at [MRC](https://www.msx.org/forum/msx-talk/openmsx/emulating-zemmix-neo-with-openmsx) - not likely
 * Q: **What is required to gain full Turbo-R compatibility?**<br/>
   A: After MSX3 is released (and when will that be, we all ask?!), and with it a full FPGA implementation of R800, OCM-PLD might benefit from that.
      An issue seems to be incomplete documentation of the S1990 controller.
@@ -30,6 +23,13 @@ Please tell me if you have more info about these questions!
      But also: _"The main intent of this release is to open the road for OCM to evolve in a MSX turboR machine and which is why
      I deliberately avoided the addition of less-used new components (ESE-RAMdisk, RS-232 and MOUSE PS/2 adapter)."_ (same file, v3.4 [2017.09.18])
      Note that a mouse PS/2 adapter _has_ been realised in SM-X/SX2 by now (7 years later).
+
+## Questions that probably won't get a full answer
+* Q: **Is OCM/MSX++ safe from the "PSG direction" issue that openMSX warns about?**<br/>
+  A: ?? Discussion at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-is-it-vulnerable-of-unsafe-psg-port-directions)
+  didn't result in an answer
+* Q: **Would it be possible/desirable to have machine definitions in openMSX for OneChipMSX, SX1Mini+, SX2, etc?**<br/>
+  A: Discussed at [MRC](https://www.msx.org/forum/msx-talk/openmsx/emulating-zemmix-neo-with-openmsx) - not likely
 
 ## Wishes
 Seeing all that's possible with MSX++, there's just a few things that would make it even better.
@@ -57,6 +57,7 @@ Firmware:
 * support full 1MiB ESE-RAM and RAMdisk (probably impossible; writing to SD/MMC and EPCS happens through A8 pages #40 and upwards)  
 * full MIDI in/out compatibility with Music Module, FAC MIDI, MIDI Saurus & MSX-MIDI
 * OPL3 and PSG2 volume control
+* Music Module ADPCM
 
 BIOS ROMs:
 * support other MSX key matrices, e.g., International, with DEAD/accent key and proper mapping of characters ')', '\\' and '|' for Ansi104 keyboards
@@ -64,5 +65,3 @@ BIOS ROMs:
 
 Tools:
 * show & set audio volume (master + separate devices)
-* update `RTCSAVE.COM` to support `OCM-BIOS.DAT` files stored at any sector 
-  * currently hardcoded with the assumption that it starts at the very first sector after the FAT; an assumption that no longer holds since OCM-PLD v3.9.1

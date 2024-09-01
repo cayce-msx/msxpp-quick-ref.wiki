@@ -528,11 +528,10 @@ This has the effect that the next time you boot up your MSX++, these values are 
 So if you expected to see a new file being created on your μSD-card, like me, then you would have been as confused as I was.
 (I actually had to look into the code to find this out; the documentation doesn't mention this.)
 
-Note that `RTCSAVE.COM` expects to find `OCM-BIOS.DAT` at a specific location on disk.
-It doesn't search for the file name!
-If you have firmware v3.9.1 and use `SDBIOS.BTM` to switch SD-BIOSes, RTCSAVE will not write to the currently active SD-BIOS.
-(It might even damage your files.)
-Wait for an update to both firmware and RTCSAVE - KdL is implementing support for fragmented files, and then will upgrade RTCSAVE as well. 
+Note that `RTCSAVE.COM` V3.0 expects to find `OCM-BIOS.DAT` at a specific location on disk.
+If you have firmware v3.9.1 (or newer) and booted from an `OCM-BIOS.DAi` (i=T,0-9) not stored at the very first cluster, 
+RTCSAVE will damage your files.
+Make sure to use RTCSAVE V3.1, released with OCM-PLD v3.9.2.
 
 OCM-PLD msxtools comes with an example BASIC program that demonstrates the usage:
 
