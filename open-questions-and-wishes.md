@@ -26,8 +26,7 @@ Please tell me if you have more info about these questions!
 
 ## Questions that probably won't get a full answer
 * Q: **Is OCM/MSX++ safe from the "PSG direction" issue that openMSX warns about?**<br/>
-  A: ?? Discussion at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-is-it-vulnerable-of-unsafe-psg-port-directions)
-  didn't result in an answer
+  A: Discussion at [MRC](https://www.msx.org/forum/msx-talk/hardware/ocmsx1-is-it-vulnerable-of-unsafe-psg-port-directions) didn't result in an answer
 * Q: **Would it be possible/desirable to have machine definitions in openMSX for OneChipMSX, SX1Mini+, SX2, etc?**<br/>
   A: Discussed at [MRC](https://www.msx.org/forum/msx-talk/openmsx/emulating-zemmix-neo-with-openmsx) - not likely
 

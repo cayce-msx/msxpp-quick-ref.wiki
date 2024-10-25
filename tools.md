@@ -76,7 +76,7 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `RALLOC.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#346-ralloc-the-reducedzero-allocation-information-mode-tool) to speedup free space calculation by providing a fake answer<br/>
   Did not have a huge effect on my machine; counting up to 32KiB vs. (almost) 2GiB takes almost as long
 * `READSID.COM`: (see OCM-PLD msxtools) identify EPCS1, EPCS4, EPCS16 & EPCS64 devices in 1chipMSX, Zemmix Neo, SX-1, SM-X, Altera DE0, Altera DE1, etc.<br/>
-  Output on my device: `(EPCS4) SiliconID=b'00010010` - no idea what that means, but there you have it...
+  Output on my SX1-mini+: `(EPCS4) SiliconID=b'0001 0010` and SX2: `(EPCS64) SiliconID=b'0001 0110`
 * `ROMLOAD.COM`: [load ROMs into ESE-RAM](http://www.tni.nl/products/romload.html) (⚠ not available as secure HTTPS!) (version 1.99w)
 * `RTCSAVE.COM`: (see OCM-PLD msxtools) [save RTC settings on SD card](Howtos#how-to-save-rtc-data) (v3.0)
 * `RUNIT.COM`: (see OCM-PLD msxtools) [RunIt](https://www.msx.org/forum/msx-talk/software-and-gaming/runit-floppy-emulator) emulates DOS1 diskrom, loading a disk image (.DSK)

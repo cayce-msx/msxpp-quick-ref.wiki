@@ -533,6 +533,9 @@ If you have firmware v3.9.1 (or newer) and booted from an `OCM-BIOS.DAi` (i=T,0-
 RTCSAVE will damage your files.
 Make sure to use RTCSAVE V3.1, released with OCM-PLD v3.9.2.
 
+To verify the update, run `SETSMART -F8FD` (on SX2 and related). 
+Or hold the reset button (>1sec). This will reload the SDBIOS. 
+
 OCM-PLD msxtools comes with an example BASIC program that demonstrates the usage:
 
     10 SCREEN 0,2,0,1,0,0: WIDTH 80: COLOR 15,4,7: LOCATE ,,0
@@ -559,6 +562,11 @@ For those interested: from the code of `RTCSAVE` I read that blocks 1-3, registe
 That RTC data is stored in the Sub-ROM at addresses 3FC6-3FDB (3 * 14 nibbles = 21 Bytes).
 The Sub-ROM has been patched at 037B-037C (hook) and 3F9C-3FE7 (code, jump back, data and marker) for this purpose.
 The active color is _also_ stored in the Main-ROM at 3F90-3F92, unless you run `RTCSAVE.COM /X`.
+
+There are three other command line options:
+* `/A`: save COLOR foregr,border,border as found in RTC memory
+* `/B`: save fixed COLOR white,black,black: (15,0,0)
+* `/C`: save COLOR from System Variables in RAM
 
 Even more detail:
 * As said, date&time are not stored - that makes up block 0.
