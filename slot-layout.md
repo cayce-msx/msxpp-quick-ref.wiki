@@ -22,7 +22,7 @@ This is how SD-BIOS blocks map to the MSX++:<br/>
 3-3 (4000h)   16kB  XBASIC2 .ROM  / XBASIC21.ROM*                 block  11
 0-2 (4000h)   16kB  MSX2PMUS.ROM* / MSXTRMUS.ROM                  block  12
 3-1 (0000h)   16kB  MSX2PEXT.ROM* / MSXTREXT.ROM                  block  13
-3-1 (4000h)   32kB  MSXKANJI.ROM*                                 blocks 14-15
+3-1 (4000h)   32kB  MSXKANJI.ROM* / KNCUSTOM.ROM                  blocks 14-15
 0-3 (4000h)   16kB  FREE16KB.ROM* / MSXTROPT.ROM / ESP8266 .ROM   block  16
 I/O D8-D9    128kB  JIS1    .ROM*                                 blocks 17-24
 I/O DA-DB    128kB  JIS2    .ROM*                        (512kB)  blocks 25-32

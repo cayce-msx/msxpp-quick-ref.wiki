@@ -43,14 +43,17 @@ This FAQ is in no particular order.
   and [SX-E](https://www.8bits4ever.net/product-page/sxe-msx2-fpga-computer) (2024-..).
   I'll use the term MSX++ to describe them all for the remainder of this document.
   (Note that that's not entire accurate nor license-compliant, as only such a _hardware_ device with _firmware_ OCM-PLD v3.9.1 may be called MSX++.)
-  All are supported by KdL's OCM-PLD firmware.<br/>
+  All are supported by the OCM-PLD firmware available from KdL.
+  Except SX-Lite: its firmware - a variant of KdL's OCM-PLD - is available solely from 8bits4ever.<br/>
+  See [SX comparison](images/SX-comparison.jpeg) for more details about the four models from 8bits4ever.<br/>
   The following Machine Ids are defined - displayed by `samples/ocmstat.asc` in the OCM-Extra Pack:
   * 0: 1chipMSX
-  * 1: Zemmix Neo/SX-1 and related (also SX-lite?)
+  * 1: Zemmix Neo/SX-1 and related
   * 2: SM-X/MC2P
-  * 3: SX-2 (and probably SX-E)
+  * 3: SX-2, and SX-Lite (firmware 2024)
   * 4: SM-X Mini/SMX-HB
   * 5: Altera DE0/DE1 ("DE0CV")
+  * 6: SX-E (2024+), SX-Lite (firmwares 2025+)
 * Q: **Is there information about the original OneChipMSX, and its prototype, the ESE MSX3?**<br/>
   A: Yes, check out, e.g.:
   * http://msxbanzai.tni.nl/computers/ese3.html (plaintext HTTP only!)
@@ -65,6 +68,10 @@ This FAQ is in no particular order.
   A: SX2 adds a DC power connector, autofire (Ren-Sha Turbo), OPL/YM3526,OPL2/YM3812,OPL3/YMF262, PS/2 mouse port, second PSG,
   separate 3.5mm TRS jack tape in/out connector and 3rd "cartridge slot" IDC connector.
   And a much more powerful FPGA - which enables the OPL/2/3 and (in the future) Turbo-R emulation.
+* Q: **What does the SX-E add compared to SX2?**<br/>
+  A: 55K Logic Elements (from 22K), 64MiB SDRAM (from 32), 2MiB SRAM (new), 2340Kbits FPGA RAM (from 594), dual flash firmware (new).
+     Mini-USB power is dropped.
+     The dual firmware feature supports other consoles, including a few cores with adapterless Megadrive pad support. 
 * Q: **OPL3? Sounds familiar. Who are member of that family tree, and what is supported by OCM-PLD/MSX++ devices?**<br/>
   A: All OPLx sound chips were created by Yamaha. Some were used in MSXes, others in IBM compatible PC sound cards.
 
@@ -102,7 +109,7 @@ This FAQ is in no particular order.
   A: An abbreviation for "[EPCS](https://community.intel.com/t5/Programmable-Devices/What-exactly-does-EPCS-and-EPCQ-stand-for-on-Altera-devices/m-p/134461) BIOS".
      With EPCS meaning "Erasable Programmable Configurable, Serial" or "Enhanced Programmable Configuration, SPI flash"?<br/>
      It's all MSX BIOS ROMs burned into a (flashable) [EPROM](https://en.wikipedia.org/wiki/Eprom) (e.g. EPCS16) that is part of (or connected to?) the Altera Cyclone FPGA chip.
-     The OCM-PLD code mentions EPCS1, EPCS4, EPCS16, EPCS64 & EPCS128, the number referring to the ROM size in Mbit, i.e., 128KiB through 16MiB. 
+     The OCM-PLD code mentions EPCS1, EPCS4, EPCS16, EPCS64 & EPCS128, the number referring to the FlashROM size in Mbit, i.e., 128KiB through 16MiB. 
      (note: EPCS1 with 128KiB is too small to contain OCM-PLD; requires minimum 512KiB)
      SDBIOS Pack tool `READSID.COM` will tell you which is inside your device.
 * Q: **How can OCM-PLD firmware + EPBIOS fit in 512KiB? The EPBIOS itself alone is 512KiB!**<br/>
