@@ -230,6 +230,14 @@ This FAQ is in no particular order.
        However, directly after boot you'll have to press Shift-F12/Shift-ScrollLock to enable the external slot(s).
      * Doing the above without a ROM cartridge ends with a C-BIOS 'hang' mentioning _"Init ROM in slot: 3.2"_.
        C-BIOS might think the MegaSDHC ESE-RAM at slot 3-2 is a ROM cartridge?
+* Q: **What is the difference between ESE-MegaSCC+ and ESE-MegaRAM?**<br/>
+  A: Both refer to [separate but closely related products created by ESE Artists' Factory](https://www.msx.org/wiki/ESE-RAM).
+     (The MegaSD feature in OCM-PLD is actually a derivative of [ESE-MegaSCSI](https://www.msx.org/wiki/ESE_MegaSCSI), which itself is based on ESE-MegaRAM.)
+     OCM-PLD emulates both.<br/>
+     The maximum amount of supported memory depends on configuration and OCM-PLD version.
+     * ESE-MegaRAM can be enabled in slot 2 with ASCII 8k or 16k ROM mapper mode - max. 1, 2 or 4MiB.
+     * ESE-MegaSCC+ can be enabled in slots 1 and/or 2, 
+       and supports the Konami SCC+ ROM mapper (also known as "Konami 5" or "K5") - max. 1MiB or 2MiB.
 * Q: **What tools are available?**<br/>
   A: that deserves its [own section](tools#what-tools-are-available)
 * Q: **What contents is available at [KdL's site](https://gnogni.altervista.org/)?**<br/>
@@ -255,7 +263,7 @@ This FAQ is in no particular order.
     * ESP8266 Wi-Fi Support Pack - Wi-Fi custom firmware by ducasp - useful only for developers or if your MSX++ device does not come with ESP8266 built-in
     * Monitor ratiofix
     * Software tools to build & flash your own firmware
-* Q: **Which cartridge slot is 1/A, and which is 2/B?**<br/>
+* Q: **Which SX1 cartridge slot is 1/A, and which is 2/B?**<br/>
   A: top = 1/A, back/side = 2/B
 * Q: **How to use MIDI out?**<br/>
   A: see [howto](Howtos#how-to-use-midi-out)
@@ -547,6 +555,13 @@ This FAQ is in no particular order.
      Run the BASIC program in the OCM-EXTRA Pack `samples\vram1024\vramtest.asc` for a demo.<br/>
      `lumshock.asc` in the same location shows how to use this for smooth 16-frame full page animation in SCREEN 12.<br/>
      Note that any software using this would _only_ run correctly on an MSX++; not even the openMSX emulator supports this.
+* Q: **Any known incompatibilities?**
+  A: Apart from what's already documented elsewhere, I've noticed only one:
+     * TRH9000 (a GFX9000/V9990 derivative) doesn't work in slot 2 of my SX2. In whatever configuration.
+       Note that the TRH9000 is confirmed not to work on the 8bits4ever SlotX4 due to use of HC decoding chips in TRH9000.
+       Possibly a similar problem occurs here as well?
+     * [Turbo MegaSD (higher bus speed)](cpu-speeds.md) is not compatible with some cartridges, notably Philips Music Module.
+     * See also [open questions & wishes](open-questions-and-wishes.md).
 * Q: **What do the `kanjiutils` in OCM-PLD msxtools do?**<br/>
   A: these are two BASIC tools:
   * `jistable.asc` shows the full content of the JIS1 & JIS2 roms; many pages of symbols & characters in various alphabets (Roman, Cyrillic, Greek, Japanese, etc.)<br/>

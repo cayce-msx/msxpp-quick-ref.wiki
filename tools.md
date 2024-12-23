@@ -90,12 +90,13 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `SLOTMODE.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ cartridge slot 1/2 mode - see also [Shft-F12/Shft-ScrLck keyboard mapping](dipswitches-keys-and-charsets#keyboard-mapping) (v1.5)
   * param `/0`..`/7` binary-encodes two values:
     * b0=0: slot 1 external cartridge
-    * b0=1: slot 1 SCC-I/SCC+
+    * b0=1: slot 1 SCC-I/SCC+ (ESE-MegaSCC+)
     * b2-1=0: slot 2 external cartridge
-    * b2-1=1: slot 2 SCC-I/SCC+
-    * b2-1=2: slot 2 ASCII 8k
-    * b2-1=3: slot 2 ASCII 16k
+    * b2-1=1: slot 2 SCC-I/SCC+ (ESE-MegaSCC+)
+    * b2-1=2: slot 2 ASCII 8k (ESE-MegaRAM)
+    * b2-1=3: slot 2 ASCII 16k (ESE-MegaRAM)
   * param `l`/`u`: (un)lock keyboard toggles Shft-F12/Shft-ScrLck
+  * 🚀 I/O-only cartridges like GFX9000 or Moonsound (or derivatives) work even with "external cartridge" mode disabled. This might save you from requiring a slot expander!   
 * `SPLITIT.COM`: (see OCM-PLD msxtools) split/extract a file into disk images (probably intended for use with `EP.COM`) (v1.0, 2009)
 * `SWAPEIDI.COM`: (see OCM-PLD msxtools) speed up batch files by disabling the interrupt used by input peripherals. No further documentation; handle with care!
 * `TED.COM`: TED v2.66d (Text Editor)
