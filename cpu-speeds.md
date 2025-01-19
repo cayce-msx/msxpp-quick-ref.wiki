@@ -30,6 +30,14 @@ A few notes on CPU speeds & frequencies, clocks and bus/cartridge frequencies.
   * ON by default; `SETSMART -0B` turns it OFF
   * Automatically activates 8.06MHz fast loading even with CPU at 3.58MHz or 5.37MHz
   * some cartridges are incompatible with this
+  * Technical info from KdL:
+    * Reference Signal _MmcEna_ indicates whether we are using MegaSD.
+    * Activation: 
+      * If _MmcEna_ is active for at least 48ms, Turbo MegaSD is also activated.
+      * Turbo MegaSD remains active for the duration of MmcEna being active plus an additional 96ms timeout.
+    * Implications:
+      * When T80 operates at 3.58 MHz, 5.37MHz is activated along with VDP Fast Speed.
+      * When T80 operates above 3.58MHz, only VDP Fast Speed is activated.
 * for better compatibility, cartridge slots can run at 3.58MHz - `SETSMART -40`
   * E.g., [Philips Music Module](https://www.msx.org/wiki/Philips_NMS_1205) does not support tMegaSD; requires 3.58MHz
     * `SETSMART -030B40` will set CPU & bus at 3.58MHz and switch TurboMegaSD off
