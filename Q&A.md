@@ -202,6 +202,39 @@ This FAQ is in no particular order.
      * MegaSDHC does not support MSX1; Nextor does.
      * SD-BIOS has a [fixed slot layout](slot-layout#msx-bios-rom-layout); the romset you use must support that
        * C-BIOS must be booted in a special way because of this - read on 
+* Q: **How does the System ROM set of the original OneChipMSX compare to OCM-PLD's EP-BIOS/SD-BIOS?**<br/>
+  A: This [ESE MSX System 3 description](http://msxbanzai.tni.nl/computers/ese3.html) sums up the ROMs.
+     (Note that ESE MSX3 was marketed as OneChipMSX; this is the same system).
+     At 256KiB, it's half the size of EP/SD-BIOS.<br/>
+     First and foremost, the OneChipMSX conforms to MSX2 only.<br/>
+     These ROMs are described:
+     * `MEGA-SD.ROM`
+       * 64 kB, sha1 `e38d54432ca51e709866667ec2b718475706ae13`
+       * these two variants also exist:
+         * `5e3d44c9b06cf8cd5629f57eadb9cd2181c9797d` `MSX2 - Ascii One Chip MSX__MSX2 - Ascii One Chip MSX__ocm2dos2.rom` (2008?)
+         * `bcaaabee35a6da89dbf096c64fef378004a35b5b` `MSX2 - Ascii One Chip MSX West__MSX2 - Ascii One Chip MSX West__ocm2xdos2.rom` (2015?) also known under other names
+       * OCM-PLD reserves 128KiB to accommodate Nextor.
+       * OneChipMSX contains a _slightly_ different (older?) version of MegaSD, when compared to OCM-PLD. Possibly some jump tables, 4 code blocks and some configuration.
+     * `MSX2BIOS.ROM`
+       * 32 kB, sha1 `4ce41fcc1a603411ec4e99556409c442078f0ecf`, a.k.a. `MSX2 - Ascii One Chip MSX__MSX2 - Ascii One Chip MSX__ocm2bios.rom` 
+       * equals that of, e.g., Sanyo PHC-23*/77 and Sony HB-F1XD(mk2) - both MSX2
+     * `MSX2SUB.ROM`
+       * 16 kB, sha1 `b02a3079173ef50cd9ccf7f75c71a8c6fb2d38fc`, a.k.a. `MSX2 - Ascii One Chip MSX__MSX2 - Ascii One Chip MSX__ocm2ext.rom`
+       * slightly different from those Sanyo/Sony models, a.o. contains _"Copyright 2002 by MSX Association"_ (!)
+     * `MSXMUSIC.ROM`
+       * 16 kB, sha1 `daff0206ad0db3810c98ac90a6bde1cd1ef71853`, a.k.a. `MSX2 - Ascii One Chip MSX__MSX2 - Ascii One Chip MSX__ocm2mus.rom`
+       * the block `0x3700`-`0x3fff` contains data (or code?) whereas regular internal MSX-MUSIC contains almost entirely `0xff` there
+       * [RuMSX](https://www.lexlechz.at/en/software/RuMSX.html) also appears to use this version
+     * `KANJIFNT.ROM`
+       * 128 kB, sha1 `f9e66b464fdd91efd0827092e9cb003b479d41dd`, known under three names:
+         * `MSX2 - Ascii One Chip MSX__MSX2 - Ascii One Chip MSX__ocm2kfn.rom`
+         * `MSX2 - Ascii One Chip MSX West__MSX2 - Ascii One Chip MSX West__ocm2kfn.rom`
+         * `MSX2 - Ascii One Chip MSX East__MSX2 - Ascii One Chip MSX East__ocm2kfn.rom` 
+       * JIS level 1 Kanji font. Appears to be different from [any other MSX JIS1 font](https://www.msx.org/wiki/Kanji-ROM#Computers_with_built-in_Kanji). 
+     * there is no room for Kun/X-BASIC, the MSX2+ Kanji/logo ROM, Wi-Fi BIOS nor JIS2 using the original OneChipMSX firmware.
+     * Use `make-sdbios.sh` (Linux/macOS) option 9 to create an `OCM-BIOS.DAT` file using original OneChipMSX setup.
+       Supply the actual ROMs yourself.
+       Boots fine on my SX1 to this prompt: _"MSX BASIC version 2.0//Copyright 2002 by MSX Association//Copyright 1985 by Microsoft//25298 Bytes free//Disk BASIC version 2.01//Ok"_
 * Q: **How to boot C-BIOS?**<br/>
   A: (Beware: this process is a bit cumbersome. Nice to see that it's possible - but it's not very practical.)<br/>
      Note that [C-BIOS](https://cbios.sourceforge.net/) is an Open Source implementation of the MSX BIOSes.
@@ -288,7 +321,7 @@ This FAQ is in no particular order.
   It will take some work to compile it, inject it into a `kn*.rom` and bundle an `OCM-BIOS.DAT`.
   Note that the code for the other 11 is not provided.
 * Q: **What is the function of the yellow jumper on the bottom of the SX1Mini+?**<br/>
-  A: To disable the Wi-Fi module
+  A: To disable the Wi-Fi module.
 * Q: **What is the VGA/RGB DB15 connector pinout?**<br/>
   A: for SX1-mini+ rev 6.5 - others may differ:<br/>
   1=R<br/>
@@ -438,7 +471,7 @@ This FAQ is in no particular order.
   A: No, according to [this MRC discussion](https://www.msx.org/forum/msx-talk/revival/ocm-questions-and-answers?page=17) (page 17 and onwards).
   For the missing CMOS, there [is an alternative](Howtos#how-to-save-rtc-data).
 * Q: **Given the former question, why does the SX1 say it has 32MiB SRAM on board?**<br/>
-  A: It does, but [SRAM](https://en.wikipedia.org/wiki/Static_random-access_memory) does not retain its data after power is off.
+  A: It does, but [SRAM](https://en.wikipedia.org/wiki/Static_random-access_memory) ("Static RAM") does not retain its data after power is off.
   I never realized, but also the [FM-PAC](https://www.msx.org/wiki/Panasoft_SW-M004) contains a battery.
   When it is empty, the SRAM data is lost.
   I always thought it meant Save RAM. Never too old to learn something!
@@ -450,8 +483,8 @@ This FAQ is in no particular order.
      All other MSX++-compatible devices have a micro-SD card slot - and FlashAir is only available as full size SD card.
      See [OCM-PLD msxtools](tools#ocm-pld-msxtools) for some information.
 * Q: **Can the FM-PAC ROM program be invoked with `_FMPAC`?**<br/>
-  A: No. That is specific to the PanaSoft SW-M004 FMPAC. If you include your ROM dump in a custom SD-BIOS, it would.   
-  _Does_ work on openMSX `Boosted_MSX2_EN`, for example.
+  A: No. That is specific to the PanaSoft SW-M004 FMPAC. It requires a 64KiB ROM; four pages of 16KiB.
+     OCM-PLD only supports one page of 16KiB.
 * Q: **Is it possible to dump the SDBIOS or EPBIOS?**<br/>
   A: Yes. Use `SAVEROM.COM <file> /S` - part of the SD-BIOS utils.<br/>
   You _can_ dump all roms separately using the [MSX++ slot layout](slot-layout#msx-bios-rom-layout).
@@ -473,7 +506,7 @@ This FAQ is in no particular order.
   * run `SETSMART -0D` (enables physical cartridge slot 1)
   * run `SAVEROM.COM <file>` and select slot 1
 * Q: **Does MSX++ support PCM output?**<br/>
-  A: Yes! That is, my SX1 implements the Turbo-R PCM.<br/>
+  A: Yes! That is, my SX1 implements the Turbo-R PCM. This does not require a Turbo-R SD-BIOS.<br/>
   See [OCM-PLD pack msxtools](tools#ocm-pld-msxtools) - just run `AROID.BAT`.<br/>
   I kinda was expecting it to support Covox/SIMPL since we don't have a physical printer port.
   Alas, `MPCM <file> /P` stays silent.<br/>
@@ -560,8 +593,21 @@ This FAQ is in no particular order.
      * TRH9000 (a GFX9000/V9990 derivative) doesn't work in slot 2 of my SX2. In whatever configuration.
        Note that the TRH9000 is confirmed not to work on the 8bits4ever SlotX4 due to use of HC decoding chips in TRH9000.
        Possibly a similar problem occurs here as well?
+       But see next question - an SX2 hardware design flaw might also be the cause. 
      * [Turbo MegaSD (higher bus speed)](cpu-speeds.md) is not compatible with some cartridges, notably Philips Music Module.
      * See also [open questions & wishes](open-questions-and-wishes.md).
+* Q: **Any hardware design flaws?**
+  A: As discussed on MRC Aug~Oct-2020, ["pin-10 (BUSDIR_n) of the external slots must be isolated"](https://www.msx.org/news/en/hardware-patch-20200819-for-ocm-machines-aka-busdir-n-patch).
+     Affected devices have a _single_ trace connecting busdir to _both_ slots.
+     The MRC topic suggests multiple fixes/workarounds.<br/>
+     SX-2, SX-E and SX-LITE are designed to have the busdir pin disconnected on slot 2/B.
+     Which might explain my observation with TRH9000 in the question directly above?
+     However, unbuffered MSX cartridge slots (like those in SX2) don't need busdir, so it's not a full explanation.<br/>
+     These devices are affected:
+     * original OneChipMSX
+     * Korean & Brazilian Zemmix Neo
+     * 8bits4ever SX-1 & SX-1 Mini (all revisions, up to 2023)
+     * SM-X
 * Q: **What do the `kanjiutils` in OCM-PLD msxtools do?**<br/>
   A: these are two BASIC tools:
   * `jistable.asc` shows the full content of the JIS1 & JIS2 roms; many pages of symbols & characters in various alphabets (Roman, Cyrillic, Greek, Japanese, etc.)<br/>

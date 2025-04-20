@@ -23,6 +23,27 @@ Please tell me if you have more info about these questions!
      But also: _"The main intent of this release is to open the road for OCM to evolve in a MSX turboR machine and which is why
      I deliberately avoided the addition of less-used new components (ESE-RAMdisk, RS-232 and MOUSE PS/2 adapter)."_ (same file, v3.4 [2017.09.18])
      Note that a mouse PS/2 adapter _has_ been realised in SM-X/SX2 by now (7 years later).
+* Q: **What is the history of MegaSD?**<br/>
+  A: A few things are already touched upon elsewhere in this quick ref.
+     * See, e.g., at Q&A: "System ROM set of the original OneChipMSX" and [MegaSD vs Nextor](MegaSD%20vs.%20Nextor.md)
+     * It's a patch of Turbo-R FS-A1GT's MSX-DOS2.31 (1991),
+       first by ESE Artists' Factory for their Mega-SCSI (1999)
+       and later extended by [OKEI for FAT16](https://web.archive.org/web/20240127155206/http://www.ucatv.ne.jp/~kmizuo/) (2006),
+       then by [Yuukun for 4GiB support](https://miyako-asablo-jp.translate.goog/blog/2017/02/20/8370696?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en-US&_x_tr_pto=wapp) (2017).
+       * The latter version is also known as 'MegaSDHC', matching the name of the [SDHC format](https://en.wikipedia.org/wiki/SD_card#SDHC) which increases max SD card size from 2GiB to 32GiB. MegaSDHC only supports up to 4GiB.
+       * Note that SDHC was defined in 2006 already
+     * MegaSD supports just one FAT16 partition, which must also be the first partition.
+       FAT16 supports max 4GiB per partition; matches with the ~4GiB max size of SD cards available in 2006.
+       (Although only 2GiB was accessible using MegaSD until 2017.) 
+       Apparently, in the 2017 SDHC patch, supporting multiple partitions was not implemented. 
+     * MegaSD supports _"a subset of [MegaSCSI](https://konamiman.com/msx/megascsi/meguide.txt)"_ - but what subset?
+     * Potential source code, in Konamiman's github repo for Nextor:
+       * [SD3a](https://github.com/Konamiman/Nextor/blob/v2.1/source/kernel/megasdrom/SD3a.ASM), [translated](https://github-com.translate.goog/Konamiman/Nextor/blob/v2.1/source/kernel/megasdrom/SD3a.ASM?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en-US&_x_tr_pto=wapp) -
+         is that the original source code, or a derivative, of MegaSD? I'm not sure where the '3a' comes from. It could also be an annotated decompile, given labels like [`CEFD_3`](https://github.com/Konamiman/Nextor/blob/v2.1/source/kernel/megasdrom/SD3a.ASM#L151)...
+       * [ESE-16J](https://github.com/Konamiman/Nextor/blob/v2.1/source/kernel/ocmsxrom/ESE-16J.ASM), [translated](https://github-com.translate.goog/Konamiman/Nextor/blob/v2.1/source/kernel/ocmsxrom/ESE-16J.ASM?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en-US&_x_tr_pto=wapp) - is that an annotated decompile, or original source code, and from whom / which version? What's the significance of "16J"?
+     * There is also a relation to [MegaFlashROM SCC+ SD](https://www.msx.org/wiki/MSX_Cartridge_Shop_MegaFlashROM_SCC%2B_SD) - which now uses Nextor exclusively.
+       The relation _might_ be purely the hardware interface; that's unclear to me.
+     * That's all I know. Any further info is appreciated!
 
 ## Questions that probably won't get a full answer
 * Q: **Is OCM/MSX++ safe from the "PSG direction" issue that openMSX warns about?**<br/>
