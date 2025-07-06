@@ -189,7 +189,7 @@ This FAQ is in no particular order.
     * Turbo-R timer at I/O ports 0xE6 & 0xE7 is implemented
     * Turbo-R Pause at I/O port 0xA7 is implemented
     * Turbo-R PCM at I/O ports 0xA4 & 0xA5 is implemented
-    * MSX-MIDI at I/O ports 0xE8-0xEF is partially implemented -- 0xE9 is handled as `midi_dout_s`.
+    * MSX-MIDI at I/O ports 0xE8-0xEF is partially implemented -- 0xE8 is handled as `midi_dout_s`.
       This is connected to joystick port 2.
     * [Seed of Dragon](https://www.generation-msx.nl/software/riverhill-soft-inc/seed-of-dragon/release/1379/) seems to hang (black screen) after the video/RGB selection
     * [Illusion City](https://www.generation-msx.nl/software/microcabin/illusion-city/release/1544/): starts, but as I can't read Japanese I'm unable to navigate the menus until the point where the game (or even a demo) actually starts ;)

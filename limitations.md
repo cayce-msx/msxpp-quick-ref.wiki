@@ -12,7 +12,7 @@ You might miss a few features when comparing with that device.
 
 And for Turbo-R:
 * MIDI in/out
-  * port 0xE9 MIDI out is implemented, and [outputs to joystick port2](Howtos#how-to-use-midi-out)
+  * port 0xE8 MIDI out is implemented, and [outputs to joystick port2](Howtos#how-to-use-midi-out)
   * but the support is too limited to enable Turbo-R [MSX-MIDI](https://www.msx.org/wiki/MSX-MIDI_BASIC).
 * microphone
 * R800 LED / indicator

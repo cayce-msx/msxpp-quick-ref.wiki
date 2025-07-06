@@ -34,7 +34,8 @@ All but RAM mapper size & microSD can be changed at runtime using keyboard.
 |          | 1 flash on R/W   |                               |           | **ON**        |            | **Enabled** (default)                                                                                         |
 
 Note: dipswitch 7 is shared; EP-BIOS 1 always selects 2048kB RAM and EP-BIOS 2 always selects 4096kB RAM.
-This can be overridden by holding right-CTRL during boot; that will enable 4096kB RAM even when dipswitch 7 is OFF (thus EPBIOS 1 is loaded).
+See below for [an option to enable 6MiB RAM with EP-BIOS 1](#startup-keys) (requires OCM-PLD 3.9.2).
+The RAM size can also be changed using `SETSMART -FC/-FE` but that requires a warm reset.
 
 ### Keyboard mapping
 On SX1 & related, LEDs 2-9 show new volume briefly after changes, as a volume bar.
@@ -69,7 +70,7 @@ Note: the volume bar goes _right to left_ (volume 2 lights LEDs 8&9, etc).<br/>
 | left-CTRL + SHIFT + PGDOWN                        |                    | Cyclone IV-E  | Autofire ON/OFF toggle                                                                               |     
 | left-CTRL + SHIFT + PGUP                          | main               | Cyclone IV-E  | Autofire Status LED OFF                                                                              |     
 | left-CTRL + PGUP/DOWN                             |                    | Cyclone IV-E  | Autofire Speed                                                                                       |
-| left-CTRL + F12                                   |                    | OCM-PLD 3.9.2 | Warm Reset (`GETRESET`)                                                                                           |
+| left-CTRL + F12                                   |                    | OCM-PLD 3.9.2 | Warm Reset (`GETRESET`)                                                                              |
 | left-CTRL + SHIFT + F12                           |                    | OCM-PLD 3.9.2 | Cold reset (`GETRESET /C`)                                                                           |
 | Hard reset key - short click <1s                  |                    | OCM-PLD 3.9+  | Quick reset                                                                                          |
 | Hard reset key - long click >1s                   |                    | OCM-PLD 3.9+  | Reload SDBIOS / EPBIOS                                                                               |
@@ -91,10 +92,10 @@ A few keys can be held at startup.
 This will reconfigure the MSX++.
 Note: this is supported since version 3.9.2.
 
-| Key        | Version       | Function                                               |
-|------------|---------------|--------------------------------------------------------|
-| right-ALT  | OCM-PLD 3.9.2 | set Slot0 in Primary mode (to boot C-BIOS)             |
-| right-CTRL | OCM-PLD 3.9.2 | enable Extra-Mapper 4096KB (to boot EPBIOS1 with 4MiB) |
+| Key        | Version       | Function                                                 |
+|------------|---------------|----------------------------------------------------------|
+| right-ALT  | OCM-PLD 3.9.2 | set Slot0 in Primary mode (to boot C-BIOS)               |
+| right-CTRL | OCM-PLD 3.9.2 | enable Extra-Mapper 4096KB (to boot EPBIOS1 with 4+2MiB) |
 
 These two settings can not be combined; Extra-Mapper is located in Slot0-1.
 
