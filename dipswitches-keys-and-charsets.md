@@ -70,8 +70,8 @@ Note: the volume bar goes _right to left_ (volume 2 lights LEDs 8&9, etc).<br/>
 | left-CTRL + SHIFT + PGDOWN                        |                    | Cyclone IV-E  | Autofire ON/OFF toggle                                                                               |     
 | left-CTRL + SHIFT + PGUP                          | main               | Cyclone IV-E  | Autofire Status LED OFF                                                                              |     
 | left-CTRL + PGUP/DOWN                             |                    | Cyclone IV-E  | Autofire Speed                                                                                       |
-| left-CTRL + F12                                   |                    | OCM-PLD 3.9.2 | Warm Reset (`GETRESET`)                                                                              |
-| left-CTRL + SHIFT + F12                           |                    | OCM-PLD 3.9.2 | Cold reset (`GETRESET /C`)                                                                           |
+| left-CTRL + F12                                   |                    | OCM-PLD 3.9.2 | Cold Reset (`GETRESET /C`)                                                                           |
+| left-CTRL + SHIFT + F12                           |                    | OCM-PLD 3.9.2 | Full reset (`GETRESET /F`)                                                                           |
 | Hard reset key - short click <1s                  |                    | OCM-PLD 3.9+  | Quick reset                                                                                          |
 | Hard reset key - long click >1s                   |                    | OCM-PLD 3.9+  | Reload SDBIOS / EPBIOS                                                                               |
 | Hard reset key - click during initial blinking ** |                    | OCM-PLD 3.9+  | Cancel loading of SDBIOS; start EPBIOS instead                                                       |
@@ -92,12 +92,13 @@ A few keys can be held at startup.
 This will reconfigure the MSX++.
 Note: this is supported since version 3.9.2.
 
-| Key        | Version       | Function                                                 |
-|------------|---------------|----------------------------------------------------------|
-| right-ALT  | OCM-PLD 3.9.2 | set Slot0 in Primary mode (to boot C-BIOS)               |
-| right-CTRL | OCM-PLD 3.9.2 | enable Extra-Mapper 4096KB (to boot EPBIOS1 with 4+2MiB) |
+| Key        | Version       | Function                                                     |
+|------------|---------------|--------------------------------------------------------------|
+| right-ALT  | OCM-PLD 3.9.2 | set Slot0 in Primary mode, i.e., unexpanded (to boot C-BIOS) |
+| right-CTRL | OCM-PLD 3.9.2 | enable Extra-Mapper 4096KB (to boot EPBIOS1 with 4+2MiB)     |
+| DEL        | OCM-PLD 3.9.2 | Safe Mode                                                    |
 
-These two settings can not be combined; Extra-Mapper is located in Slot0-1.
+Right-ALT and right-CTRL can not be combined; Extra-Mapper must be located in Slot0-1 which requires an expanded slot.
 
 ### Keyboards, keyboards
 So, you thought because you can tailor the OCM-PLD firmware to a few keyboard types (BR, ES, FR, IT, US, JP),
