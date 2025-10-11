@@ -17,6 +17,8 @@ Since Autumn 2023 I also own an SX2 with firmware 3.9.1.
 For the others I had to go by documentation.
 Corrections/PRs are welcome!
 
+This Wiki is updated for OCM-PLD 3.9.2 released 29 June 2025.
+
 ## Contents
 * [Q&A](Q&A#qa)
 * [Howtos](Howtos#howtos)

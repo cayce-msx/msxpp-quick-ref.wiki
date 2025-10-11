@@ -25,7 +25,7 @@ These MSX++-specific tools are used:
 The following more generic tools are used to start the programs:
 * `ROMLOAD`
 * `EP`
-* `MGLOAD`
+* `MGLOAD` & `MGLOAD2`
 * `MGLOCM`
 * `SRI`
 
@@ -116,6 +116,19 @@ reset                        # warm reset using DOS2 built-in command
 ```
 cpuspeed -1              # CPU 4.10MHz; Turbo MegaSD & Turbo Pana redirect ON
 sri f13d1.dsk f13d2.dsk  # load & run two virtual floppies using SofaRunIt
+```
+
+### Maiden’s Extreme Fist “BUN-GA-RUA”
+```
+setsmart -0a0e                # 8MHz, internal slot 1
+mgload2 bungarua.rom /s1>nul
+setsmart -03fd                # 3.58MHz, warm reset
+```
+
+### ZANAC EX enhanced Version 1.03
+```
+setsmart -400a5b              # external bus 3.58MHz, CPU 8.06MHz, sprite limit to 8
+mglocm zanex103.rom>nul
 ```
 
 

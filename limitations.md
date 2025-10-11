@@ -22,20 +22,22 @@ And for Turbo-R:
 ### Comparison to openMSX Boosted_MSX2+
 Listing all special features the one has, but not the other.
 
-** = SM-X/SX-2 _does_ have it<br/>
-*** = SM-X/SX-2 has it partially
+\** = SM-X/SX-2 _does_ have it<br/>
+\*** = SM-X/SX-2 has it partially
+! = cannot be added to an MSX++ device by inserting a cartridge - although you would need ~5 cartridges...
+(!) = technically possible to add as cartridge, but not available on the market
 
-| SX1 with MSX2+ firmware & BIOS  | Boosted_MSX2+          |
-|---------------------------------|------------------------|
-| Physical device!                | RenShaTurbo **         |
-| Wi-Fi                           | 192KiB VRAM            |
-| 4(+2/4) MiB RAM Mapper          | Second PSG **          |
-| MicroSD Card with (Nextor) DOS2 | Printer port           |
-| 9 status LEDs ***               | RTC saved to CMOS      |
-| 8 dip switches                  | MSX-AUDIO ***          |
-| Pause, execute and cancel keys  | MusicModuleMIDI        |
-| Volume per audio device         | MoonSound OPL4 ***     |
-| TurboR PCM out                  | V9990 / Video9000      |
-| 1MiB VRAM                       | Floppy disk drive      |
-| MSX-MIDI out                    | A1 firmware incl. SRAM |
-|                                 | Matsushita device (?)  |
+| SX1 with MSX2+ firmware & BIOS  | Boosted_MSX2+            |
+|---------------------------------|--------------------------|
+| Physical device!                | RenShaTurbo **           |
+| 1MiB VRAM                       | 192KiB VRAM !            |
+| 4(+2/4) MiB RAM Mapper          | Second PSG **            |
+| MicroSD Card with (Nextor) DOS2 | Floppy disk drive        |
+| RTC saved to SD-BIOS            | RTC saved to CMOS (!)    |
+| 9 status LEDs ***               | V9990 / Video9000        |
+| 8 dip switches                  | MSX-AUDIO ***            |
+| Pause, execute and cancel keys  | MoonSound OPL4 ***       |
+| Volume per audio device         | Matsushita device !      |
+| TurboR PCM out                  | A1 firmware incl. SRAM ! |
+| Wi-Fi                           | Printer port (!)         |
+| MSX-MIDI out                    | MusicModuleMIDI          |

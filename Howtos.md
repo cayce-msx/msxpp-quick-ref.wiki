@@ -103,7 +103,7 @@ I hope to find a fix in the near future.
     2. ⚠ does not work yet! Somehow, the Linux fat filesystem insists on placing the first file in cluster 3,
        leaving cluster 2 empty.
        Which is _not_ where the firmware IPL (Initial Program Loader) looks for it.
-       Not a problem if you have firmware v3.9.1 - that firmware looks for the file by name.
+       Not a problem if you have firmware v3.9.1+ - that firmware looks for the file by name.
 
 
 ### how to enable Wi-Fi
@@ -192,7 +192,7 @@ Now you can use the same tools as described in the previous section.
 
 
 ### how to put multiple SD-BIOS versions on one μSD-card
-Requires OCM-PLD firmware v3.9.1.
+Requires OCM-PLD firmware v3.9.1+.
 
 Store SD-BIOS variants on the μSD-card using filenames `OCM-BIOS.DA0` through `.DA9`.
 
@@ -201,13 +201,12 @@ where <number> selects `OCM-BIOS.DA<number>`
 and specifying `-r` reboots after enabling the selected variant.
 
 Note that the script will rename all `OCM-BIOS.DAi` files _except the one you selected_ to `ALT-BIOS.DAi`.
-The 'magic' behind this is that OCM-PLD firmware v3.9.1 looks for OCM-BIOS.DAT, OCM-BIOS.DA0, .., OCM-BIOS.DA9,
+The 'magic' behind this is that OCM-PLD firmware v3.9.1+ looks for OCM-BIOS.DAT, OCM-BIOS.DA0, .., OCM-BIOS.DA9,
 starting the first one it finds.
 
 
 ### How to upgrade Nextor inside SD-BIOS
-SD-BIOS Pack 3.9.1 comes with Nextor 2.1.1.
-This quickref is updated to 2.1.2 (Dec 1, 2023).
+SD-BIOS Pack 3.9.1 comes with Nextor 2.1.1; 3.9.2 with Nextor 2.1.3.
 
 Follow these steps:
 1. [download Nextor release](https://github.com/Konamiman/Nextor/releases) - you'll need
@@ -244,11 +243,13 @@ Part of the SD-BIOS utilities.
 3. run `getreset /w`
 4. game should start. Not all do. In that case, try another slotmode or use SofaRun.
 
-Note: `SLOTMODE /1^MGLOAD <file>.ROM /S1^getreset /w` will also work - loads in slot 1.
+Note: 
+* `SLOTMODE /1^MGLOAD <file>.ROM /S1^getreset /w` will also work - loads in slot 1.
+* since OCM-PLD 3.9.2, `MGLOAD2.COM` is provided, supporting ROMs up to 2MiB (A8 mapper) and 4MiB (A16 mapper)
 
 #### mglOCM
-Version 2.3b is part of the SD-BIOS utilities.
-It has 16 Mbit (2MiB) ROM support.
+Version v2.4c is part of the SD-BIOS utilities.
+It has 16 Mbit (2MiB) & 32 Mbit (4MiB) ROM support.
 
 To use:
 1. run `MGLOCM <file>.ROM`
@@ -256,10 +257,10 @@ To use:
 That's it - program will autostart! Mapper should be autodetected, and no slotmode hassle like with MGLOAD.
 
 
-Note, a [new version of mglOCM is available](https://github.com/ToughkidDev/mglOcm).
+The [latest version of mglOCM is (also) available on github](https://github.com/ToughkidDev/mglOcm).
 Includes documentation and code.
 
-Documentation for 2.3b is available in OCM-PLD msxtools:
+Documentation is available in OCM-PLD msxtools:
 
     msxtools\mglunch\mglocme.txt
     msxtools\mglunch\mglunche.txt

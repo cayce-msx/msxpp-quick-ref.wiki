@@ -49,10 +49,10 @@ This FAQ is in no particular order.
   The following Machine Ids are defined - displayed by `samples/ocmstat.asc` in the OCM-Extra Pack:
   * 0: 1chipMSX
   * 1: Zemmix Neo/SX-1 and related
-  * 2: SM-X/MC2P
+  * 2: SM-X (regular) / MC2P
   * 3: SX-2, and SX-Lite (firmware 2024)
-  * 4: SM-X Mini/SMX-HB
-  * 5: Altera DE0/DE1 ("DE0CV")
+  * 4: SM-X Mini / SM-X HB / u2-SX
+  * 5: Altera DE0/DE1 ("DE0CV") and DEOCM
   * 6: SX-E (2024+), SX-Lite (firmwares 2025+)
 * Q: **Is there information about the original OneChipMSX, and its prototype, the ESE MSX3?**<br/>
   A: Yes, check out, e.g.:
@@ -105,6 +105,30 @@ This FAQ is in no particular order.
   The others run on a Cyclone I series FPGA.
   You can build the firmware yourself, and upload it via a μSD card.
   But that voids all warranty and might brick your device, so be sure you know what you're doing!
+* Q: **What is new in OCM-PLD firmware v3.9.2?**<br/>
+  A: For full info, see the [announcement on MRC](https://www.msx.org/news/en/ocm-pld-v392-is-the-new-official-msx-firmware)
+    and the [changelog on github](https://github.com/gnogni/ocm-pld-dev/blob/master/history.txt).
+    These packages comprise the full release: (2025.06.29) OCM-PLD Pack v3.9.2, OCM-EXTRA Pack v3.1, OCM-SDBIOS Pack v3.8; (2025.07.06) OCM-WIFI Pack v1.2
+    A summary:
+    * SMART I/O rev12: a few new commands
+      * e.g., the ESP8266 F2 device can be switched ON or OFF for SuperSoniqs PlaySoniq compatibility
+      * MSX1 sprite limit 4 or 8
+      * single or duplicate field interlacing in VGA
+    * `SETSMART.COM` & `SETSMART.HLP` have been updated to support & document flashing SMART commands into EPCS - these are then applied at _every_ boot
+    * `GETRESET.COM` has been updated to support Full Reset mode (`/f`)
+    * ESE-MegaRAM support for 2048 KB with ASCII-8K mapper and 4096 KB with ASCII-16K mapper. Use `MGLOAD2.COM`.
+    * improved VDP accuracy & reliability
+    * modules rewritten to enable updating 1st Gen OCM devices
+    * 2nd Gen access to external device indicator (seems to require extra hardware?)
+    * extra firmware support for C-BIOS, including C-BIOS v0.29b patched for MSX++
+    * many updated & new tools: ++Logo Toolkit by KdL; M File Manager by Yeongman Seo; VGMPlay & FM PCM by Grauw; mglOcm by ToughkidCST; MGLOAD2 by K.Tsujikawa/Jipe; Runit Adapt by Michel Shuqair; OCMINFO, FH & Z80bench by NataliaPC; fa_time by Yuukun; MSDPAR & RTCSAVE by Cayce (that's me!)
+      * some are moved/duplicated across the three OCM Packs (PLD, SDBIOS & Extra) 
+    * upgrade to Nextor 2.1.3 (Jun 2, 2025)
+    * logo ROMs:
+      * removed folder `make/roms/extra` previously containing logos `kn2000un`, `kn8bi4ev`, `knmisxer`, `knmsx3pl`, `knmsx3un`, `knsx-1v1`
+      * renamed all logo ROM files
+      * added two new logos: KNPANAV1 (Panasonic), KNSX-EV7 (SX-E)
+    * some minor (bug)fixes in examples scripts
 * Q: **What does EPBIOS mean?**<br/>
   A: An abbreviation for "[EPCS](https://community.intel.com/t5/Programmable-Devices/What-exactly-does-EPCS-and-EPCQ-stand-for-on-Altera-devices/m-p/134461) BIOS".
      With EPCS meaning "Erasable Programmable Configurable, Serial" or "Enhanced Programmable Configuration, SPI flash"?<br/>
@@ -154,6 +178,11 @@ This FAQ is in no particular order.
 * Q: **How to enable Wi-Fi?**<br/>
   A: The 8bits4ever site just says "Internal ESP-01 Wi-Fi module (Requires SD-BIOS)", which wasn't much help to me.
      Read on for generic SD-BIOS info, or for Wi-Fi networking directly go to [setup ESP8266 Wi-Fi](Howtos#how-to-enable-wi-fi). 
+* Q: **How to disable Wi-Fi?**<br/>
+  A: You might need to do this to enable SuperSoniqs PlaySoniq because of a clash on I/O port $F2.
+     The required action depends on hardware & firmware:
+     * 8bits4ever devices (SX1, SX2, SX-E): remove yellow jumper at the bottom
+     * 3.9.2+: Run `SETSMART -89`
 * Q: **What's this SD-BIOS?**<br/>
   A: An alternative BIOS ROM set for your MSX++. It is 512KiB large. As the name implies, you load it onto a μSD-card.
   And you can customize it!
@@ -201,7 +230,7 @@ This FAQ is in no particular order.
      There are a few limitations:
      * MegaSDHC does not support MSX1; Nextor does.
      * SD-BIOS has a [fixed slot layout](slot-layout#msx-bios-rom-layout); the romset you use must support that
-       * C-BIOS must be booted in a special way because of this - read on 
+       * C-BIOS must be booted in a special way because of this - read the question after next one 
 * Q: **How does the System ROM set of the original OneChipMSX compare to OCM-PLD's EP-BIOS/SD-BIOS?**<br/>
   A: This [ESE MSX System 3 description](http://msxbanzai.tni.nl/computers/ese3.html) sums up the ROMs.
      (Note that ESE MSX3 was marketed as OneChipMSX; this is the same system).
@@ -235,18 +264,33 @@ This FAQ is in no particular order.
      * Use `make-sdbios.sh` (Linux/macOS) option 9 to create an `OCM-BIOS.DAT` file using original OneChipMSX setup.
        Supply the actual ROMs yourself.
        Boots fine on my SX1 to this prompt: _"MSX BASIC version 2.0//Copyright 2002 by MSX Association//Copyright 1985 by Microsoft//25298 Bytes free//Disk BASIC version 2.01//Ok"_
-* Q: **How to boot C-BIOS?**<br/>
-  A: (Beware: this process is a bit cumbersome. Nice to see that it's possible - but it's not very practical.)<br/>
+* Q: **How to boot C-BIOS with OCM-PLD v3.9.2?**<br/>
+  A: Additional features have been added in this version to make it far easier than before.
+     Steps:
+     * from OCM-SDBIOS Pack 3.8, copy `sdbios-392\c-bios\392cbios.yen` to the root of your μSD card with name `OCM-BIOS.DAT`
+       * this is C-BIOS v0.29b, patched by KdL. It has no mass storage nor Wi-Fi support. It does show the C-BIOS logo.
+       * it identifies as MSX2+ with V9958 VDP, at 60Hz and full Japanese locale (character set, date Y-M-D, keyboard & BASIC)
+     * optionally run `SETSMART #F90D` 
+       * enables **at boot from then on**: Slot 0 in Primary Mode, and set both cartridge slots to external
+       * note: the FM-PAC rom will be in slot 3-2 (standard: 0-2, which is disabled by Primary Mode)
+       * this step is optional; OCM-SDBIOS Pack documentation states: _"Slot0 switches automatically to Primary Mode when detecting C-BIOS logo"_
+       * when skipping this step, ensure dip switches 4, 5 & 6 are in the OFF state
+     * power off
+     * insert game cartridge(s)
+     * power on & enjoy the game!
+* Q: **How to boot C-BIOS with OCM-PLD v3.9.1?**<br/>
+  A: (Beware: this process is a bit cumbersome. Best upgrade to 3.9.2!)<br/>
      Note that [C-BIOS](https://cbios.sourceforge.net/) is an Open Source implementation of the MSX BIOSes.
      In OpenMSX, it only supports ROM-based software - which translates to _real_ cartridges inserted onto your MSX++.
      [C-BIOS still is in need of developers](https://www.msx.org/news/emulation/en/c-bios-developers-wanted) to support BASIC and Disk.
      (C-BIOS 0.29a, 2018, does contain a basic & disk ROM. Not sure what the status of that is...)<br/>
-     The following requires firmware 3.9.1.<br/>
+     The following requires firmware 3.9.1 - earlier versions do not support C-BIOS at all.<br/>
      Steps:
      * Use `make-sdbios.sh` (Linux/macOS) option 8 to create an OCM-BIOS.DAT file for C-BIOS, with MSX-MUSIC and MegaSDHC or Nextor.
        Wi-Fi, the C-BIOS logo and Kanji ROM are not supported due to slot mapping limitations.<br/>
      * Put this SD-BIOS on the card, together with some utils (at least `SETSMART.COM`).<br/>
      * DO NOT insert the μSD card
+     * ensure power is off
      * insert a ROM cartridge
      * set dip switches 4-5-6 to ON to disable the external slots
      * boot your MSX++
@@ -257,6 +301,7 @@ This FAQ is in no particular order.
        `0D` enables both external cartridge slots, overriding the dip switches.
      * switched io ports documentation states about command `F9`: "internal OPLL disabled" (refers to FM-PAC) but that should not be the case.
        Instead, Wi-Fi & Kanji ROMs are inaccessible, thus disabled.
+       The FM-PAC rom will be in slot 3-1.
      * Starting from OCM-PLD v3.9.2, booting with right-ALT held replaces this `F9` command.
        The above process then becomes easier; the μSD card can already be inserted before booting.
        `_SYSTEM`/`SETSMART` is then not necessary.
@@ -285,7 +330,7 @@ This FAQ is in no particular order.
             * startup processing explanation, including how the SD-BIOS boots
             * switched I/O-ports explanation
     * OCM-EXTRA Pack - "Utilities to make the most of OCM-PLD" - mostly just a subset of SDBIOS pack, 
-      adding (in `samples\scripts`) example starter scripts for a few games (using tools `EP.COM`, `MGLOAD.COM`, `MGLOCM.COM` and `SRI.COM` (SofaRunIt))
+      adding (in `samples\scripts`) example starter scripts for a few games (using tools `EP.COM`, `MGLOAD.COM`/`MGLOAD2.COM`, `MGLOCM.COM` and `SRI.COM` (SofaRunIt))
       and in `samples` a few BASIC (ASCII) examples how to interface with the OCM-PLD firmware.
       Plus assembly sources for the utils that interface with the OCM-PLD firmware.
     * OCM-SDBIOS Pack (private link) - many precreated BIOSes, plus scripting to create your own

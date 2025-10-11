@@ -62,25 +62,30 @@ Hardware:
 * USB-C power
 * [printer port](https://www.msx.org/wiki/Printer_port) support as GPIO (9 digital out, 1 digital in)
 * MIDI in/out connectors
+* RS232 and/or USB connectors
 
 Firmware:
 * a (function) key to switch 50/60Hz
-* reset key combo, like Ctrl-Alt-Del - with variants for cold, warm and hard reset
+* ✔️ reset key combo, like Ctrl-Alt-Del - with variants for cold, warm and hard reset
   * solved: v3.9.2 adds [LCTRL+F12] to perform Warm Reset, and [LCTRL+SHIFT+F12] to perform Cold Reset!
 * keyboard key (or key combo) to skip SD-BIOS at boot
-* R800 LED indicator, e.g., LEDs 8/9 ON/ON
 * 192KiB VRAM
 * mic in - we already have tape in, so should be possible...
 * [printer port](https://www.msx.org/wiki/Printer_port) as built-in [Covox/SIMPL](https://www.msx.org/wiki/SIMPL/Covox)
 * V9990 / Video9000
-* Full Turbo-R support
-* support full 1MiB ESE-RAM and RAMdisk (probably impossible; writing to SD/MMC and EPCS happens through A8 pages #40 and upwards)  
 * full MIDI in/out compatibility with Music Module, FAC MIDI, MIDI Saurus & MSX-MIDI
 * OPL3 and PSG2 volume control
 * Music Module ADPCM
 
+KdL has indicated these firmware wishes have low priority and/or wait on other activities:
+* support ESE-RAMdisk (may be impossible; writing to SD/MMC and EPCS happens through A8 pages #40 and upwards)
+* RS232
+* Full Turbo-R support (HRA! is working on MSX3)
+  * including R800 LED indicator, e.g., LEDs 8/9 ON/ON
+
 BIOS ROMs:
-* support other MSX key matrices, e.g., International, with DEAD/accent key and proper mapping of characters ')', '\\' and '|' for Ansi104 keyboards
+* support Ansi104 keyboard mapping to MSX key matrices, e.g., International, with DEAD/accent key and proper mapping of characters ')', '\\' and '|'
+  * OCM-PLD 3.9.2: documentation improved
 * Wi-Fi improved & included by default
 
 Tools:

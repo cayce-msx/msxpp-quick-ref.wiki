@@ -41,47 +41,57 @@ The RAM size can also be changed using `SETSMART -FC/-FE` but that requires a wa
 On SX1 & related, LEDs 2-9 show new volume briefly after changes, as a volume bar.
 Note: the volume bar goes _right to left_ (volume 2 lights LEDs 8&9, etc).<br/>
 
-| Key                                               | LED (where avail.) | Series        | Function / MSX key                                                                                   |
-|---------------------------------------------------|--------------------|---------------|------------------------------------------------------------------------------------------------------|
-| left-CTRL                                         |                    |               | CTRL                                                                                                 |
-| Home                                              |                    |               | CLS/HOME                                                                                             |
-| End                                               |                    |               | STOP                                                                                                 |
-| Win                                               |                    |               | SPACE                                                                                                |
-| F6 or left-ALT                                    |                    |               | GRAPH                                                                                                |
-| F7 or Menu/App                                    | Num Lock           |               | KANA/Code/Country lock                                                                               |
-| F8                                                |                    |               | SELECT                                                                                               |
-| F9                                                | temp. volume bar   |               | PSG vol+                                                                                             |
-| SHIFT + F9                                        | temp. volume bar   |               | PSG vol-                                                                                             |
-| F10                                               | temp. volume bar   |               | SCC vol+                                                                                             |
-| SHIFT + F10                                       | temp. volume bar   |               | SCC vol-                                                                                             |
-| F11                                               | temp. volume bar   |               | FM vol+                                                                                              |
-| SHIFT + F11                                       | temp. volume bar   |               | FM vol-                                                                                              |
-| PAGE UP                                           | temp. volume bar   |               | vol+                                                                                                 |
-| PAGE DOWN                                         | temp. volume bar   |               | vol-                                                                                                 |
-| F12                                               |                    |               | Toggle CPU speed 3.58MHz > 5.37MHz > 8.06MHz (or custom)                                             |
-| (SHIFT +) PRINTSCREEN                             |                    |               | Toggle CVBS/S-Video > SCART RGB 15kHz > VGA TV 31kHz > VGA+ CRT 31kHz                                |
-| SCROLL LOCK                                       | Scroll Lock        | Cyclone I     | Toggle tape in/out ('CMT') on the red/right channel. Makes a 'tick' sound on any connected speakers. |
-| SCROLL LOCK                                       | Scroll Lock        | Cyclone IV-E  | Toggle OPL3                                                                                          |
-| SHIFT + F12                                       |                    |               | Toggle slotmode of cartridge Slot-1: external > SCC+ 1M                                              |
-| SHIFT + SCROLL LOCK                               | Scroll Lock! *     |               | Toggle slotmode of cartridge Slot-2: external > MegaRAM ASCII8 1M > SCC+ 2M > MegaRAM ASCII16 2M     |
-| right-CTRL                                        |                    |               | Turbo-R & FS-A1W(S)X 実行/Jikkou/Execute/Yes (right of space bar)                                      |
-| right-ALT                                         |                    |               | Turbo-R & FS-A1W(S)X 取消/Torikeshi/Cancel/No (left of space bar)                                      |
-| Pause / break                                     | all off exc. Wi-Fi |               | Turbo-R & FS-A1*X Pause key (`firmware/details.txt` calls this "Blackout Mode")                      |
-| left-CTRL + SHIFT + PGDOWN                        |                    | Cyclone IV-E  | Autofire ON/OFF toggle                                                                               |     
-| left-CTRL + SHIFT + PGUP                          | main               | Cyclone IV-E  | Autofire Status LED OFF                                                                              |     
-| left-CTRL + PGUP/DOWN                             |                    | Cyclone IV-E  | Autofire Speed                                                                                       |
-| left-CTRL + F12                                   |                    | OCM-PLD 3.9.2 | Cold Reset (`GETRESET /C`)                                                                           |
-| left-CTRL + SHIFT + F12                           |                    | OCM-PLD 3.9.2 | Full reset (`GETRESET /F`)                                                                           |
-| Hard reset key - short click <1s                  |                    | OCM-PLD 3.9+  | Quick reset                                                                                          |
-| Hard reset key - long click >1s                   |                    | OCM-PLD 3.9+  | Reload SDBIOS / EPBIOS                                                                               |
-| Hard reset key - click during initial blinking ** |                    | OCM-PLD 3.9+  | Cancel loading of SDBIOS; start EPBIOS instead                                                       |
+| Key                                                | LED (where avail.) | Series        | Function / MSX key                                                                                   |
+|----------------------------------------------------|--------------------|---------------|------------------------------------------------------------------------------------------------------|
+| left-CTRL                                          |                    |               | CTRL                                                                                                 |
+| Home                                               |                    |               | CLS/HOME                                                                                             |
+| End                                                |                    |               | STOP                                                                                                 |
+| Win                                                |                    |               | SPACE                                                                                                |
+| F6 or left-ALT                                     |                    |               | GRAPH                                                                                                |
+| F7 or Menu/App                                     | Num Lock           |               | KANA/Code/Country lock                                                                               |
+| F8                                                 |                    |               | SELECT                                                                                               |
+| F9                                                 | temp. volume bar   |               | PSG vol+                                                                                             |
+| SHIFT + F9                                         | temp. volume bar   |               | PSG vol-                                                                                             |
+| F10                                                | temp. volume bar   |               | SCC vol+                                                                                             |
+| SHIFT + F10                                        | temp. volume bar   |               | SCC vol-                                                                                             |
+| F11                                                | temp. volume bar   |               | FM vol+                                                                                              |
+| SHIFT + F11                                        | temp. volume bar   |               | FM vol-                                                                                              |
+| PAGE UP                                            | temp. volume bar   |               | vol+                                                                                                 |
+| PAGE DOWN                                          | temp. volume bar   |               | vol-                                                                                                 |
+| F12                                                |                    |               | Toggle CPU speed 3.58MHz > 5.37MHz > 8.06MHz (or custom)                                             |
+| (SHIFT +) PRINTSCREEN                              |                    |               | Toggle CVBS/S-Video > SCART RGB 15kHz > VGA TV 31kHz > VGA+ CRT 31kHz                                |
+| SCROLL LOCK                                        | Scroll Lock        | Cyclone I     | Toggle tape in/out ('CMT') on the red/right channel. Makes a 'tick' sound on any connected speakers. |
+| SCROLL LOCK                                        | Scroll Lock        | Cyclone IV-E  | Toggle OPL3                                                                                          |
+| SHIFT + F12                                        |                    |               | Toggle slotmode of cartridge Slot-1: external > SCC+ 1M                                              |
+| SHIFT + SCROLL LOCK                                | Scroll Lock! *     |               | Toggle slotmode of cartridge Slot-2: external > MegaRAM ASCII8 1M > SCC+ 2M > MegaRAM ASCII16 2M     |
+| right-CTRL                                         |                    |               | Turbo-R & FS-A1W(S)X 実行/Jikkou/Execute/Yes (right of space bar)                                      |
+| right-ALT                                          |                    |               | Turbo-R & FS-A1W(S)X 取消/Torikeshi/Cancel/No (left of space bar)                                      |
+| Pause / break                                      | all off exc. Wi-Fi |               | Turbo-R & FS-A1*X Pause key (`firmware/details.txt` calls this "Blackout Mode")                      |
+| left-CTRL + SHIFT + PGDOWN                         |                    | Cyclone IV-E  | Autofire ON/OFF toggle                                                                               |     
+| left-CTRL + SHIFT + PGUP                           | main               | Cyclone IV-E  | Autofire Status LED OFF                                                                              |     
+| left-CTRL + PGUP/DOWN                              |                    | Cyclone IV-E  | Autofire Speed                                                                                       |
+| left-CTRL + F12                                    |                    | OCM-PLD 3.9.2 | Cold Reset (`GETRESET /C`)                                                                           |
+| left-CTRL + SHIFT + F12                            |                    | OCM-PLD 3.9.2 | Full reset (`GETRESET /F`)  **                                                                       |
+| Hard reset key - short click <1s                   |                    | OCM-PLD 3.9+  | Quick reset                                                                                          |
+| Hard reset key - long click >1s                    |                    | OCM-PLD 3.9+  | Reload SDBIOS / EPBIOS                                                                               |
+| Hard reset key - click during initial blinking *** |                    | OCM-PLD 3.9+  | Cancel loading of SDBIOS; start EPBIOS instead                                                       |
 
-*) pressing Shift-Scroll Lock, to flip through slot-2 modes on my USB keyboard (with Adder USB-to-PS/2 converter) actually enables the Scroll Lock LED!
+⚠ Autofire key combos (only available in devices based on Cyclone IV-E) are slightly different in OCM-PLD 3.9.1 and earlier:
+
+| Function            | Key                | Remarks                                                  |
+|---------------------|--------------------|----------------------------------------------------------|
+| Autofire ON/OFF     | CTRL+SHIFT+PGUP/DN |                                                          |
+| Autofire Speed      | CTRL+PGUP/PGDN     | LCTRL and RCTRL keys are available for Autofire.         |
+| Autofire Status LED | PAUSE              | Main LED blinks if Autofire is ON; off in Blackout Mode. |
+
+\*) Pressing Shift-Scroll Lock, to flip through slot-2 modes on my USB keyboard (with Adder USB-to-PS/2 converter) actually enables the Scroll Lock LED!
 This is a bit awkward, because MSX++ signals "CMT mode", i.e., tape input enabled, with that LED.
 So in this case, the LED is on, but CMT mode is off.
 Not sure if this works the same on all keyboards.
 
-**) On OCM-PLD 3.9.0 and higher, to force loading of EPBIOS even though there is an SDBIOS on the inserted μSD card: 
+\**) On 1st Gen machines (1chipMSX, Zemmix Neo & SX-1) the keyboard reset & `GETRESET` ignore cartridges due to hardware design; a hard reset is required
+
+\***) On OCM-PLD 3.9.0 and higher, to force loading of EPBIOS even though there is an SDBIOS on the inserted μSD card: 
 first hard reset the machine by holding the reset button longer than a second.
 Then wait until the MicroSD slot R/W indicator (SX1: leftmost, SX2: main LED) starts flashing, and click the reset button again.
 (A regular short click will do.)
@@ -96,7 +106,7 @@ Note: this is supported since version 3.9.2.
 |------------|---------------|--------------------------------------------------------------|
 | right-ALT  | OCM-PLD 3.9.2 | set Slot0 in Primary mode, i.e., unexpanded (to boot C-BIOS) |
 | right-CTRL | OCM-PLD 3.9.2 | enable Extra-Mapper 4096KB (to boot EPBIOS1 with 4+2MiB)     |
-| DEL        | OCM-PLD 3.9.2 | Safe Mode                                                    |
+| DEL        | OCM-PLD 3.9.2 | Safe Mode: skip SMART commands in EPCS                       |
 
 Right-ALT and right-CTRL can not be combined; Extra-Mapper must be located in Slot0-1 which requires an expanded slot.
 
@@ -167,7 +177,7 @@ Recommended setup:
 * Physical keyboard: **ISO105**
   * When using a (Dutch) Ansi104 keyboard, you'll not be able to enter the | and \\ characters!
     PS/2 set 2 scancode 61h will be missing.
-* OCM-PLD 3.9.1
+* OCM-PLD 3.9.1 or higher
 
 The results resemble [the keymap published by KdL](https://raw.githubusercontent.com/gnogni/ocm-pld-dev/master/docs/ocm%20western%20keymap.pdf).
 That keymap is actually an unedited hires scan from the NMS8280 user manual.

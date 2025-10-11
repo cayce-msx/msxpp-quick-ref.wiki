@@ -36,7 +36,8 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `FIRMINFO.COM`: (see OCM-EXTRA Pack utils) print OCM-PLD firmware version (OCM-EXTRA Pack `samples\firminfo.asc` shows the same as `firminfo /rt`) (1.2)
   * with param `/r`/`-r`: also print I/O revision number
   * with param `/t`/`-t`: also print MSX++ system type ("computer" or "compatible")
-* `GETRESET.COM`: (see OCM-EXTRA Pack utils) without parameters, performs a warm reset. Can also lock reset button (!), cold reset or warm reset to 2, 4, 6 or 8MiB RAM. (v1.3)
+* `GETRESET.COM`: (see OCM-EXTRA Pack utils) without parameters, performs a warm reset. Can also lock reset button (!), full, cold or warm reset to 2, 4, 6 or 8MiB RAM. (v1.4)
+  * param `/f`/`-f`: full reset (since 3.9.2)
   * param `/c`/`-c`: cold reset
   * param `/w`/`-w`: warm reset
   * param `/2`/`-2`: warm reset to 2MiB RAM mode
@@ -56,7 +57,8 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `MAPPER.COM`: (see OCM-PLD msxtools) disable MSX-DOS2 memory mapper to enable running MSX-DOS1 software
 * `MC.COM`: (see OCM-PLD msxtools) [MSX Commander](https://www.msx.org/wiki/MSX_Commander), 'feels' like Norton Commander, Midnight Commander, etc. (v1.1.05)
 * `MGLOAD.COM`: ESE utils - MegaROM loader for MegaRAM/MegaSCC+
-* `MGLOCM.COM`: (see OCM-PLD msxtools) MGLunch MegaRAM loader for MSX++ (v2.3b)
+* `MGLOAD2.COM`: (since 3.9.2) ESE utils - MegaROM loader for MegaRAM/MegaSCC+ up to 2MiB (A8 mapper) / 4 MiB (A16 mapper)
+* `MGLOCM.COM`: (see OCM-PLD msxtools) MGLunch MegaRAM loader for MSX++, also supporting 2/4MiB ROMs (v2.4c)
 * `MGSAVE.COM`: ESE utils - MegaROM to File convert tool - creates a ROM image from a real cartridge.
 * `MIDPLAY.BAT`: (see OCM-PLD msxtools) play a MIDI file through joystick port 2 using `MIDRY.COM /i5 %1`
 * `MIDRY.COM`: (see OCM-PLD msxtools) MIDI player - unfortunately all documentation is in Japanese, and [hardly any information on the internet](https://www.msx.org/wiki/MIDI_Players).
@@ -71,22 +73,24 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
     The flash tools do not check to see if the right firmware file is supplied.
     You'll need special equipment to unbrick your device if anything goes wrong.
   * `SMXFLASH.COM`: the same, for SM-X, SX2 & SX-E devices. The only check this does is whether EPCS16, EPCS64 or EPCQ64 (with enough FlashROM space) is available.
+  * `FLASH.BAT` & `XFLASH.BAT`: helper scripts
   * It's unclear whether fragmented PLD firmware files are supported. To be on the safe side, first run `CONCLUS.COM` to prevent nasty surprises.
-  * See OCM-PLD Pack `firmware/howto.txt` & `firmware/details.txt` for details.
+  * See OCM-PLD Pack `firmware/howto_update.txt` & `firmware/firmware_list.txt` for details.
   * Special note about SX-Lite: 8bits4ever recommends to use a USB-Blaster programmer! `SMXFLASH` "should" work - no guarantees; `PLDFLASH` will most certainly NOT work.
     * reason: SX-Lite is based on EPCQ64/Cyclone IV, same as the SX-E but smaller FPGA
+  * Since 3.9.2 it's possible to have up to 59 SMART commands executed at boot. Simply by adding them as second parameter to `(X)FLASH.BAT`. Press DEL at boot ("safe mode") to skip them. 
 * `RALLOC.COM`: [Nextor tool](https://github.com/Konamiman/Nextor/blob/v2.1/docs/Nextor%202.1%20User%20Manual.md#346-ralloc-the-reducedzero-allocation-information-mode-tool) to speedup free space calculation by providing a fake answer<br/>
   Did not have a huge effect on my machine; counting up to 32KiB vs. (almost) 2GiB takes almost as long
 * `READSID.COM`: (see OCM-PLD msxtools) identify EPCS1, EPCS4, EPCS16 & EPCS64 devices in 1chipMSX, Zemmix Neo, SX-1, SM-X, Altera DE0, Altera DE1, etc.<br/>
   Output on my SX1-mini+: `(EPCS4) SiliconID=b'0001 0010` and SX2: `(EPCS64) SiliconID=b'0001 0110`
 * `ROMLOAD.COM`: [load ROMs into ESE-RAM](http://www.tni.nl/products/romload.html) (⚠ not available as secure HTTPS!) (version 1.99w)
-* `RTCSAVE.COM`: (see OCM-PLD msxtools) [save RTC settings on SD card](Howtos#how-to-save-rtc-data) (v3.0)
+* `RTCSAVE.COM`: (see OCM-PLD msxtools) [save RTC settings on SD card](Howtos#how-to-save-rtc-data) (v3.1)
 * `RUNIT.COM`: (see OCM-PLD msxtools) [RunIt](https://www.msx.org/forum/msx-talk/software-and-gaming/runit-floppy-emulator) emulates DOS1 diskrom, loading a disk image (.DSK)
     * `EMUDSK.ROM`: (see OCM-PLD msxtools) floppy disk emulation ROM loaded by `RUNIT.COM`
 * `SAVEROM.COM`: Enables you to save your (EP-/SD-)BIOS ROMs to disk, or (more useful) the BIOS of your real MSX (v1.2 2009)
-* `SDBIOS.BTM`: switch SD-BIOS version, optionally rebooting. Requires OCM-PLD firmware v3.9.1.
+* `SDBIOS.BTM`: switch SD-BIOS version, optionally rebooting. Requires OCM-PLD firmware v3.9.1+.
 * `SETAUDIO.COM`: (see OCM-EXTRA Pack utils) show (no params) or set audio output to mono (`/m`/`-m`) or pseudo-stereo (`/s`/`-s`). Not for volume - neither master volume nor per device. (v1.6)
-* `SETSMART.COM`: (see OCM-EXTRA Pack utils) send SMART commands to MSX++ for live reconfiguring. See `switched io ports revision xx.pdf` for all commands. Run without params to see usage. (v1.4)
+* `SETSMART.COM`: (see OCM-EXTRA Pack utils) send SMART commands to MSX++ for live reconfiguring. See `switched io ports revision xx.pdf` for all commands. Run without params to see usage. (v1.5)
 * `SLOTMODE.COM`: (see OCM-EXTRA Pack utils) show, change or lock MSX++ cartridge slot 1/2 mode - see also [Shft-F12/Shft-ScrLck keyboard mapping](dipswitches-keys-and-charsets#keyboard-mapping) (v1.5)
   * param `/0`..`/7` binary-encodes two values:
     * b0=0: slot 1 external cartridge
@@ -106,8 +110,8 @@ Note that these tools come from multiple sources; it's a bit of a mixed grab-bag
 * `TYPEWW.COM`: Displays data from a file. A variant of `TYPE` that features word wrap. Type `HELP TYPEWW` for usage information.
 * `UNDEL.COM`: Recovers a previously deleted file. Type `HELP UNDEL` for usage information.
 * `VDPSPEED.COM`: (see OCM-EXTRA Pack utils) show (no params) or change VDP mode: normal (`/n`/`-n`) or fast (`/f`/`-f`; MSX2+ 9958 only) (v1.4)
-* `VGARATIO.COM`: (see OCM-EXTRA Pack utils) visual tool to help you adjust your LCD to get 1:1 pixel ratio on MSX++ (v1.5)
-* `VGMPLAY.COM`: (see OCM-PLD msxtools) play [VGM and VGZ](https://www.msx.org/downloads/msx-vgm) music - supports many many sound chips (v1.3)
+* `VGARATIO.COM`: (see OCM-EXTRA Pack utils) visual tool to help you adjust your LCD to get 1:1 pixel ratio on MSX++ (v1.6)
+* `VGMPLAY.COM`: (see OCM-PLD msxtools) play [VGM and VGZ](https://www.msx.org/downloads/msx-vgm) music - supports many, many sound chips (v1.4)
 * `VSFT.COM`: disk [Volume Size Fix Tool V1.0](https://github.com/Konamiman/MSX/blob/master/SRC/NEXTOR/VSFT.C) by Konamiman
 * `WAITWIFI.COM`: (from UNAPI tools) waits until Wi-Fi connection is available
 * `XCOPY.COM`: Copies files and directories from one disk to another. Type `HELP XCOPY` for usage information.
@@ -120,10 +124,10 @@ Note:
 * The same with OCM-PLD msxtools - also there, not all tools made it into this set.
 
 ### OCM-PLD msxtools
-OCM-PLD Pack v3.9.1 contains a folder `msxtools` with another set of tools, partially overlapping with SD-BIOS Pack tools.
+OCM-PLD Pack v3.9.x contains a folder `msxtools` with another set of tools, partially overlapping with SD-BIOS Pack tools.
 All overlapping files are of the same version.
 
-Ignoring files ending in `txt|doc|1st|md|jpg|asc|src|zip|asm|lzh|mac|gen|mnu|hlp|pcm|nfo|his`,
+Ignoring files ending in `txt|doc|1st|md|jpg|asc|src|zip|asm|lzh|mac|gen|mnu|hlp|pcm|nfo|pdf|his|raw|license|copying`,
 these are mostly also included in the SD-BIOS Pack.
 Only the 8 unique ones are described here.
 
@@ -135,14 +139,24 @@ Note that these msxtools come _with_ documentation and a folder structure; SD-BI
 * `eseutils/fdload.com`
 * `eseutils/fdsave.com`
 * `eseutils/mgload.com`
+* `eseutils/mgload2.com` (new in 3.9.2)
 * `eseutils/mgsave.com`
+* `ocm-pld/msxtools/fh/fh.com` (new in 3.9.2)
+* `ocm-pld/msxtools/fmpcm/fmpcm.com` (new in 3.9.2)
 * `mapper/mapper.com`
 * `vgmplay/vgmplay.com`
 * `mc/mc.com`
 * `rtcsave/rtcsave.com`
 * `zexall/zexall.com`: Z80 instruction set exerciser - test tool for OCM-PLD developers. Seems to either halt or run (uninterruptably!) very long on my device.
+* `midry/midry.com` (new in 3.9.2)
+* `m/_m_.bat` (new in 3.9.2)
+* `m/m.com` (new in 3.9.2)
+* `m/m.ini` (new in 3.9.2)
+* `m/m.ovl` (new in 3.9.2)
 * `mpcm/aroid.bat`: `MPCM AROID.PCM /T /W1A`
 * `mpcm/mpcm.com`
+* `msdpar/msdpar.com` (new in 3.9.2)
+* `ocminfo/ocminfo.com` (new in 3.9.2)
 * `mglunch/mglcook.exe`: rom file scanner _for Windows_
 * `mglunch/mglocm.com`
 * `mglunch/mglunch.com`: MSX ROM launcher for MSX++ - requires a romlist file (from `mglcook.exe`) to run
@@ -156,6 +170,10 @@ Note that these msxtools come _with_ documentation and a folder structure; SD-BI
 * `midry/midplay.bat`
 * `midry/midry.com`
 * `flashair/fa_reg_v.com`: FlashAIR - no documentation
-* `flashair/fa_time.com`: FlashAir RTC SET Tool v0.01 - [translation attempt](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/fa_time.txt)
+* `flashair/fa_time.com`: FlashAir RTC SET Tool v0.07 - [translation attempt](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/fa_time.txt)
 * `flashair/fa_clock.com`: FlashAir RTC Synchronize Tool v0.03 - [translation attempt](https://raw.githubusercontent.com/wiki/cayce-msx/msxpp-quick-ref/translations/fa_clock.txt)
 * `yenslash/yenslash.com`
+* `scripts/mapdrive.bat` (new in 3.9.2)
+* `scripts/timeis.bat` (new in 3.9.2)
+* `scripts/xsys.bat`
+* `z80bench/z80bench.com` (new in 3.9.2)
