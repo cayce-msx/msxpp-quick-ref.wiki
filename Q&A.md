@@ -548,7 +548,7 @@ This FAQ is in no particular order.
   * set dip switch 4 to ON (disables physical cartridge slot 1)
   * insert cartridge in slot 1/A (top)
   * boot to MSX-DOS/Nextor; cartridge will be ignored
-  * run `SETSMART -0D` (enables physical cartridge slot 1)
+  * run `SETSMART -0D` (enables physical cartridge slots 1 & 2)
   * run `SAVEROM.COM <file>` and select slot 1
 * Q: **Does MSX++ support PCM output?**<br/>
   A: Yes! That is, my SX1 implements the Turbo-R PCM. This does not require a Turbo-R SD-BIOS.<br/>
